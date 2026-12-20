@@ -1,0 +1,43 @@
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/LiCh4444"]
+[Date "2026.11.20"]
+[White "StubPlayer"]
+[Black "OpponentOngoing"]
+[Result "*"]
+[UTCDate "2026.11.20"]
+[UTCTime "11:00:00"]
+[Variant "Standard"]
+
+1. e4 e5 *
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/LiCh1111"]
+[Date "2026.11.20"]
+[White "StubPlayer"]
+[Black "OpponentA"]
+[Result "1-0"]
+[UTCDate "2026.11.20"]
+[UTCTime "10:00:00"]
+[WhiteElo "1600"]
+[BlackElo "1580"]
+[Variant "Standard"]
+[TimeControl "180+2"]
+
+1. e4 { [%clk 0:03:00] } 1... e5 { [%clk 0:03:00] } 2. Qh5 { [%clk 0:02:59] } 2... Nc6 { [%clk 0:02:58] } 3. Bc4 { [%clk 0:02:58] } 3... Nf6 { [%clk 0:02:57] } 4. Qxf7# { [%clk 0:02:57] } 1-0
+
+
+[Event "Rated Rapid game"]
+[Site "https://lichess.org/LiCh2222"]
+[Date "2026.11.19"]
+[White "OpponentB"]
+[Black "StubPlayer"]
+[Result "0-1"]
+[UTCDate "2026.11.19"]
+[UTCTime "12:00:00"]
+[WhiteElo "1550"]
+[BlackElo "1610"]
+[Variant "Standard"]
+[TimeControl "600+0"]
+
+1. f3 e5 2. g4 Qh4# 0-1

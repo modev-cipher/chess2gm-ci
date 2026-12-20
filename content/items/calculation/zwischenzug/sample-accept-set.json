@@ -1,0 +1,63 @@
+{
+  "itemId": "sample-calc-accept-set-01",
+  "pool": "TRAINING",
+  "skill": "CALCULATION",
+  "theme": "opening-initiative",
+  "depth": "DECISION",
+  "truthSourceType": "ACCEPT_SET",
+  "defaultReviewPolicy": "IMMEDIATE",
+  "interaction": "SINGLE",
+  "answerKind": "ONE_PLY",
+  "difficultyBand": 2,
+  "reviewForm": "EXACT_POSITION",
+  "mustKnow": false,
+  "drill": "FIND_THE_WIN",
+  "position": {
+    "positionId": "sample-calc-accept-set-01-pos",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "history": {
+      "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [],
+      "completeness": "COMPLETE"
+    }
+  },
+  "prompt": {
+    "question": "Select a sound classical opening advance.",
+    "closedAnswer": null,
+    "reasons": [
+      { "id": "control_center", "text": "Claims central e4/d5 space" },
+      { "id": "develop_space", "text": "Opens queen and bishop lines" }
+    ],
+    "freeTextReason": false
+  },
+  "truth": {
+    "kind": "ACCEPT_SET",
+    "members": [
+      { "move": "e2e4", "level": "FULL", "reasonId": "control_center" },
+      { "move": "d2d4", "level": "PARTIAL", "reasonId": "develop_space" }
+    ],
+    "verification": {
+      "verificationId": "kv-sample-as-01",
+      "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "depth": 12,
+      "marginCp": 50,
+      "readings": []
+    },
+    "explanation": "Both 1.e4 and 1.d4 stake immediate central presence."
+  },
+  "explanation": "Both central pawn advances fight for central squares and open piece diagonals.",
+  "temptingNonMembers": ["g2g4"],
+  "source": {
+    "sourceId": "c2gm-synthetic-calc",
+    "rightsTag": "CC0",
+    "locator": "Standard opening seed"
+  },
+  "readings": {
+    "authorKey": ["e2e4", "d2d4"],
+    "independent": {
+      "route": "SECOND_REVIEWER",
+      "reviewer": "IM Content Reviewer",
+      "key": ["e2e4", "d2d4"]
+    }
+  }
+}

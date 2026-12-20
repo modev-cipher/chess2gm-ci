@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progress · specimen F</title>
+<script>try { const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studies/v2/lit.css">
+<style>
+/* Specimen F refines E: the same structure with less reading. Every figure carries a small visual
+   (range, trend, share), secondary explanations move into ⓘ tooltips, and essential facts
+   (counts, sources, ranges) stay visible. */
+.pd { --gap: 20px; max-width: 1240px; margin: 0 auto; padding: 36px var(--gap) 80px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 14px; }
+.span12 { grid-column: 1 / -1; } .span7 { grid-column: span 7; } .span5 { grid-column: span 5; }
+.pagehead { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 16px; margin-bottom: 6px; }
+.pagehead h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+.pagehead .when { margin: 0 0 7px 4px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.pagehead .seg { margin-left: auto; }
+.sec-t { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 40px 0 2px; }
+.sec-t h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.card { display: grid; gap: 18px; align-content: start; }
+.ch { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.ch h3 { font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.ch .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.more { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--ink-3); background: none; border: 0; cursor: pointer; padding: 4px 0; }
+.more:hover { color: var(--ink); }
+.more svg { width: 14px; height: 14px; transition: transform 160ms var(--ease); }
+.card.open .more svg { transform: rotate(90deg); }
+.extra { display: none; padding-top: 16px; border-top: 1px solid var(--line); }
+.card.open .extra { display: block; }
+.mono { font-family: var(--mono); }
+
+/* Tooltip: secondary explanation, reachable by hover, focus or tap. */
+.tip { position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -2px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-3); cursor: help; flex: none; }
+.tip:hover, .tip:focus-visible { color: var(--ink); background: var(--raised-2); }
+.tip > svg { width: 15px; height: 15px; }
+.tip [role=tooltip] { position: absolute; z-index: 30; bottom: calc(100% + 8px); left: 50%; width: max-content; max-width: 250px; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: var(--room); font: 500 12.5px/1.45 var(--ui); letter-spacing: 0; text-transform: none; text-align: left; white-space: normal; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); display: none; transform: translate(calc(-50% + var(--dx, 0px)), 0); pointer-events: none; }
+.tip.r [role=tooltip] { left: auto; right: -6px; transform: translateX(var(--dx, 0px)); }
+.tip.below [role=tooltip] { bottom: auto; top: calc(100% + 8px); }
+.tip.l [role=tooltip] { left: -6px; transform: translateX(var(--dx, 0px)); }
+.tip:hover [role=tooltip], .tip:focus-visible [role=tooltip], .tip.on [role=tooltip] { display: block; }
+
+.src { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); background: var(--raised-2); border: 1px solid var(--line); white-space: nowrap; }
+.src.in { color: var(--you-ink); background: var(--you-wash); border-color: transparent; }
+.src::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
+.src.in::before { border-radius: 50%; }
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.chip.ok { color: var(--ok); background: var(--ok-wash); }
+.chip.flat { color: var(--ink-2); background: var(--raised-2); }
+.chip svg { width: 12px; height: 12px; }
+
+/* At a glance */
+.glance { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0; padding: 0; }
+.goalp { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 14px; padding: 26px 28px 24px; background: var(--raised-2); border-right: 1px solid var(--line); border-radius: var(--r-4) 0 0 var(--r-4); }
+.goalp .k { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.goalp .k > svg { width: 15px; height: 15px; color: var(--you); }
+.goalp .k .end { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.goalp h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.goalp h2 span { color: var(--ink-3); font-weight: 600; }
+.dist { display: flex; align-items: baseline; gap: 12px; margin-top: 4px; }
+.gtrend { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; min-height: 52px; align-self: stretch; padding-top: 8px; }
+.gtrend svg { width: 100%; height: 44px; overflow: visible; display: block; }
+.gtrend .ln { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.gtrend .ln.in { stroke: var(--you); }
+.gtrend circle { fill: var(--ink-2); } .gtrend circle.in { fill: var(--you); }
+.gtrend span { font: 600 12px var(--mono); color: var(--ok); white-space: nowrap; }
+.dist .now { font: 500 48px/1 var(--mono); letter-spacing: -0.04em; }
+.dist .now small { font-size: 20px; color: var(--ink-3); }
+.dist .lab { font-size: 15px; font-weight: 700; color: var(--you-ink); }
+.dist .lab small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.track { position: relative; height: 38px; }
+.track .rail { position: absolute; left: 0; right: 0; top: 8px; height: 8px; border-radius: 4px; background: var(--line); }
+.track .fill { position: absolute; left: 0; top: 8px; height: 8px; border-radius: 4px; background: var(--you); }
+.track .dot { position: absolute; top: 3px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--you); box-shadow: 0 0 0 4px var(--raised-2); }
+.track .flag { position: absolute; right: 0; top: 0; width: 4px; height: 24px; border-radius: 2px; background: var(--ink-2); }
+.track span { position: absolute; top: 26px; font: 500 11px var(--mono); color: var(--ink-3); white-space: nowrap; }
+.track .s0 { left: 0; } .track .s1 { right: 0; color: var(--ink-2); }
+.goalp .none { display: grid; gap: 14px; justify-items: start; align-self: center; }
+.goalp .none p { margin: 0; font-size: 14px; color: var(--ink-3); line-height: 1.45; }
+
+.sump { display: grid; gap: 18px; align-content: start; padding: 24px 28px 26px; }
+.sump .k { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tile { display: grid; grid-template-rows: auto auto 1fr; gap: 10px; padding: 16px 16px 14px; border-radius: var(--r-3); background: var(--raised-2); }
+.tile .l { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .l .chip { margin-left: auto; }
+.tile .v { font: 500 34px/1 var(--mono); letter-spacing: -0.04em; }
+.tile .v small { font-size: 15px; color: var(--ink-3); margin-left: 3px; letter-spacing: 0; }
+.tile .viz { align-self: end; display: grid; gap: 5px; }
+.tile .cap { display: flex; justify-content: space-between; font: 500 11px var(--mono); color: var(--ink-3); }
+.rng { position: relative; height: 10px; border-radius: 5px; background: var(--line); }
+.rng i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--you-wash); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--you) 40%, transparent); }
+.rng b { position: absolute; top: -3px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--you); }
+.rng s { position: absolute; top: 1px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--ink-3); }
+.share { display: flex; gap: 2px; }
+.share i { flex: 1; height: 10px; border-radius: 2px; background: var(--line); }
+.share i.on { background: var(--you); }
+svg.sp { width: 100%; height: 28px; overflow: visible; display: block; }
+.sp .ln { fill: none; stroke: var(--you); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sp .ln.flat { stroke: var(--ink-3); }
+.sp .end { fill: var(--you); } .sp .end.flat { fill: var(--ink-3); }
+.sp .st { fill: var(--raised-2); stroke: var(--ink-3); stroke-width: 1.5; }
+
+.act { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr); align-items: stretch; border-radius: var(--r-3); border: 1px solid var(--line); }
+.act > div { display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-width: 0; }
+.act .ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; flex: none; }
+.act .ic svg { width: 18px; height: 18px; }
+.act .bad .ic { background: var(--error-wash); color: var(--error); }
+.act .t { display: grid; gap: 2px; min-width: 0; }
+.act .t small { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.act .bad small { color: var(--error); }
+.act .t b { font-size: 15px; }
+.act .t span { font-size: 12px; color: var(--ink-3); }
+.act .t span .mono { color: var(--ink-2); }
+.act .arrow { display: grid; place-items: center; padding: 0 2px; color: var(--ink-3); }
+.act .arrow svg { width: 18px; height: 18px; }
+.act .nx { background: var(--you-wash); border-radius: 0 calc(var(--r-3) - 1px) calc(var(--r-3) - 1px) 0; }
+.act .nx small { color: var(--you-ink); }
+.act .nx .go { margin-left: auto; height: 42px; padding: 0 18px; font-size: 14px; flex: none; }
+
+/* Charts */
+svg.chart { width: 100%; height: auto; overflow: visible; display: block; }
+.chart .grid { stroke: var(--line); }
+.chart .goal { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.chart .ln { fill: none; stroke: var(--you); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .ln.ext { stroke: var(--ink-2); }
+.chart .band { fill: var(--you-wash); }
+.chart .pt { fill: var(--raised); stroke: var(--you); stroke-width: 2; }
+.chart .pt.ext { stroke: var(--ink-2); }
+.chart .now { fill: var(--you); } .chart .now.ext { fill: var(--ink); }
+.chart .t { font: 500 11px var(--mono); fill: var(--ink-3); }
+.chart .tl { font: 600 12px var(--ui); fill: var(--ink-2); }
+.chart .ty { font: 700 12px var(--ui); fill: var(--you-ink); }
+.headnum { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.headnum .big { font: 500 36px/1 var(--mono); letter-spacing: -0.04em; }
+.headnum .big small { font-size: 16px; color: var(--ink-3); margin-left: 3px; letter-spacing: 0; }
+.headnum > span:not(.big) { font: 500 12px var(--mono); color: var(--ink-3); }
+
+.calc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; padding: 28px; }
+.then-now { display: flex; align-items: flex-end; justify-content: center; gap: 32px; padding-top: 6px; }
+.then-now figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.then-now .tree { height: 172px; width: auto; }
+.then-now .past .tree .br.m, .then-now .past .tree .n.m { stroke: var(--ink-3); }
+.then-now .past .tree .lf.m { fill: var(--ink-3); }
+.then-now figcaption { display: grid; justify-items: center; gap: 3px; font: 500 12px var(--mono); color: var(--ink-3); }
+.then-now figcaption b { font: 700 13px var(--ui); color: var(--ink-2); }
+.then-now .now figcaption b { color: var(--you-ink); }
+.then-now .arrow { align-self: center; color: var(--ink-3); margin-bottom: 44px; }
+.then-now .arrow svg { width: 22px; height: 22px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; }
+.kpi { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: end; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.kpi:nth-child(odd) { padding-right: 22px; border-right: 1px solid var(--line); }
+.kpi:nth-child(even) { padding-left: 22px; }
+.kpi:nth-last-child(-n+2) { border-bottom: 0; }
+.calc > div:last-child { align-self: center; }
+.kpi .l { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-3); }
+.kpi .v { font: 500 30px/1 var(--mono); letter-spacing: -0.03em; }
+.kpi .v small { font-size: 14px; color: var(--ink-3); margin-left: 2px; letter-spacing: 0; }
+.kpi .from { grid-column: 1 / -1; font: 500 11px var(--mono); color: var(--ink-3); }
+
+.work3 { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.mist { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px 18px; align-content: start; padding: 22px; }
+.mist .board { width: 104px; padding: 5%; border-radius: var(--r-2); }
+.mist .t { align-self: center; display: grid; gap: 6px; justify-items: start; }
+.mist .t b { font-size: 16px; line-height: 1.25; }
+.mist .t span { font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+.mist .row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); }
+.mist.top { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--you) 55%, transparent); }
+.mist .pin { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--you-ink); }
+.ba { display: grid; gap: 6px; }
+.ba div { display: grid; grid-template-columns: 46px 1fr 40px; align-items: center; gap: 8px; font-size: 11px; color: var(--ink-3); }
+.ba i { height: 8px; border-radius: 4px; background: var(--line-2); }
+.ba .r i { background: var(--you); }
+.ba .r.bad i { background: var(--error); }
+.ba b { font: 500 12px var(--mono); color: var(--ink); text-align: right; }
+.ba b small { color: var(--ink-3); font-size: 11px; }
+
+.sq-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; }
+.sq-row + .sq-row { padding-top: 16px; border-top: 1px solid var(--line); }
+.sq-row .l { font-size: 15px; font-weight: 600; }
+.sq-row .n { font: 500 22px var(--mono); text-align: right; }
+.sq-row .n small { font-size: 13px; color: var(--ink-3); }
+.cells { grid-column: 1 / -1; display: flex; gap: 5px; }
+.cells i { width: 28px; height: 28px; border-radius: 5px; background: var(--sq-d); opacity: 0.25; }
+.cells i:nth-child(even) { background: var(--sq-l); }
+.cells i.on { opacity: 1; background: var(--you); }
+.cells i.on::after { content: ""; display: block; width: 100%; height: 100%; background: no-repeat center / 14px url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m4.5 10.5 3.5 3.5 7.5-8' fill='none' stroke='%231b1406' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.conf { display: grid; gap: 14px; }
+.conf div { display: grid; grid-template-columns: 76px 1fr 56px; gap: 12px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.conf .bar { position: relative; height: 12px; border-radius: 6px; background: var(--raised-2); overflow: hidden; }
+.conf .bar i { display: block; height: 100%; border-radius: 6px; background: var(--line-2); }
+.conf .bar.sure i { background: var(--you); }
+.conf b { font: 500 13px var(--mono); color: var(--ink); text-align: right; }
+.verdict { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+
+.cons { grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 20px 24px; }
+.cons .fl { display: flex; align-items: center; gap: 12px; }
+.cons .fl span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--you-wash); color: var(--you-ink); }
+.cons .fl svg { width: 20px; height: 20px; }
+.cons .fl b { display: block; font-size: 18px; font-weight: 800; }
+.cons .fl small { font: 500 12px var(--mono); color: var(--ink-3); }
+.wbars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.wbars div { display: grid; gap: 6px; justify-items: center; }
+.wbars i { width: 100%; height: 10px; border-radius: 5px; background: var(--line); }
+.wbars .met i { background: var(--you); }
+.wbars .now i { background: linear-gradient(90deg, var(--you) 66%, var(--line) 66%); }
+.wbars span { font: 500 11px var(--mono); color: var(--ink-3); white-space: nowrap; }
+.wbars .now span { color: var(--you-ink); font-weight: 600; }
+.cons .side { font: 600 14px var(--ui); text-align: right; }
+.cons .side small { display: block; font: 500 12px var(--mono); color: var(--ink-3); }
+
+.tb { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tb th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 0 0 6px; }
+.tb td { padding: 7px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.tb td + td, .tb th + th { text-align: right; font-family: var(--mono); }
+
+@media (max-width: 1099px) {
+  .glance { grid-template-columns: 1fr; }
+  .goalp { border-right: 0; border-bottom: 1px solid var(--line); border-radius: var(--r-4) var(--r-4) 0 0; }
+  .work3 { grid-template-columns: 1fr; }
+  .mist { grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1fr); }
+  .mist .row { grid-column: 3; grid-row: 1; grid-template-columns: 1fr; padding-top: 0; border-top: 0; }
+}
+@media (max-width: 1023px) {
+  .span7, .span5 { grid-column: 1 / -1; }
+  .calc { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .pd { padding: 18px 12px 64px; row-gap: 12px; }
+  .pagehead { flex-wrap: wrap; } .pagehead h1 { font-size: 32px; }
+  .pagehead .seg { margin-left: 0; width: 100%; } .pagehead .seg a { flex: 1; justify-content: center; padding: 0 6px; }
+  .sec-t { margin-top: 30px; }
+  .tip [role=tooltip] { max-width: calc(100vw - 32px); }
+  .then-now { gap: 18px; } .then-now figcaption { white-space: nowrap; } .sec-t h2 { font-size: 19px; }
+  .goalp { padding: 20px; gap: 12px; } .dist .now { font-size: 42px; }
+  .sump { padding: 18px 16px 18px; gap: 14px; }
+  .tiles { grid-template-columns: 1fr; gap: 8px; }
+  .tile { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px 20px; align-items: center; padding: 14px; }
+  .tile .l { grid-column: 1 / -1; } .tile .v { font-size: 28px; } .tile .viz { align-self: center; }
+  .act { grid-template-columns: 1fr; }
+  .act .arrow { display: none; }
+  .act .bad { border-bottom: 1px solid var(--line); }
+  .act .nx { flex-wrap: wrap; border-radius: 0 0 calc(var(--r-3) - 1px) calc(var(--r-3) - 1px); }
+  .act .nx .go { width: 100%; margin-left: 0; }
+  .calc { padding: 20px; gap: 24px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi { grid-template-columns: 1fr; }
+  .kpi:nth-child(odd) { padding-right: 14px; } .kpi:nth-child(even) { padding-left: 14px; }
+  .kpi .v { font-size: 26px; }
+  .mist { grid-template-columns: 76px minmax(0, 1fr); padding: 16px; gap: 14px; }
+  .mist .board { width: 76px; }
+  .mist .row { grid-column: 1 / -1; grid-row: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+  .cons { grid-template-columns: 1fr auto; gap: 16px; }
+  .cons .wbars { grid-column: 1 / -1; grid-row: 2; }
+  .wbars { gap: 5px; } .wbars div:not(.now):not(:first-child) span { visibility: hidden; }
+  .cells i { width: 24px; height: 24px; }
+  .appbar { grid-template-columns: auto 1fr auto; padding: 0 12px; } .appbar .nav { justify-content: center; } .nav a { padding: 8px; font-size: 13px; } .wordmark span { display: none; }
+}
+</style>
+</head>
+<body class="lamp">
+<div id="root"></div>
+<script type="module">
+import { I, appbar, board, modeGlyph, MODE, tree, mock, params } from './studies/v2/kit.js';
+
+const q = params();
+const theme = q.get('theme') ?? 'dark';
+const open = q.get('open');
+const kind = q.get('goal') ?? 'online';
+const CH = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>';
+const UP = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 5l3.5 3.5"/></svg>';
+const more = (label = 'Details') => `<button class="more" type="button">${label}${CH}</button>`;
+const narrow = matchMedia('(max-width: 700px)');
+narrow.addEventListener('change', () => location.reload());
+const isOpen = (id) => (open === id || open === 'all' ? 'open' : '');
+let tipN = 0;
+const tip = (text, side = '') => { const id = `tip${++tipN}`; return `<button class="tip ${side}" type="button" aria-describedby="${id}" aria-label="More about this">${I.question}<span role="tooltip" id="${id}">${text}</span></button>`; };
+const EXT = (t) => `<span class="src">${t}</span>`;
+const INT = '<span class="src in">chess2gm</span>';
+
+const GOALS = {
+  online: {
+    k: 'Online rating', tag: EXT('Lichess'), tip: 'Fetched Oct 25 from your Lichess username. chess2gm shows it but doesn’t measure or promise it.',
+    title: 'Rapid 1900', where: '', now: 1712, start: 1664, target: 1900, unit: '', startL: 'Sep 7', why: 'rapid goal',
+    hist: { title: 'Rating history', pts: [[1664, 'Sep 7'], [1671], [1668, 'Sep 21'], [1685], [1693, 'Oct 5'], [1701], [1712, 'Oct 25']], step: 100, tip: 'Ratings depend on games, opponents and form. Not on the same scale as chess2gm’s estimate.' },
+  },
+  fide: {
+    k: 'FIDE rating', tag: EXT('Self-reported'), tip: 'You entered this rating. It isn’t checked against FIDE.',
+    title: 'FIDE 2000', where: '', now: 1745, start: 1720, target: 2000, unit: '', startL: 'Aug', why: 'FIDE goal',
+    hist: { title: 'Rating history', pts: [[1720, 'Aug'], [1731, 'Sep'], [1745, 'Oct']], step: 100, tip: 'Updated when you enter a new monthly rating. No rating change is promised.' },
+  },
+  title: {
+    k: 'Title', tag: EXT('Self-reported'), tip: 'FM needs a FIDE rating of 2300. Rating entered by you; titles are awarded by FIDE.',
+    title: 'FM title', where: 'FIDE 2300', now: 2041, start: 2030, target: 2300, unit: '', startL: 'Aug', why: 'title goal',
+    hist: { title: 'Rating history', pts: [[2030, 'Aug'], [2022, 'Sep'], [2041, 'Oct']], step: 100, tip: 'Updated when you enter a new monthly rating. No title is promised.' },
+  },
+  training: {
+    k: 'Training goal', tag: INT, tip: 'Share of your recent Strict OTB first attempts held. 22 so far, so it still moves a lot.',
+    title: 'Hold 70%', where: 'Strict OTB', now: 41, start: 30, target: 70, unit: '%', startL: 'Sep', why: 'Strict OTB goal', count: '9 of 22',
+    hist: { title: 'Held over time', pts: [[30, 'Sep'], [33], [38, 'Oct'], [41, 'Now']], step: 20, pct: true, tip: 'Each point is your recent Strict OTB first attempts. Small samples swing; read the trend.' },
+  },
+};
+const G = GOALS[kind];
+
+function goalPane() {
+  if (!G) return `<div class="goalp"><span class="k">${I.star}Goal</span>
+    <div class="none"><h2>No goal yet</h2><p>Optional. Rating, title or a training target.</p><button class="btn">${I.plus}Set a goal</button></div></div>`;
+  const p = Math.max(0, Math.min(1, (G.now - G.start) / (G.target - G.start)));
+  return `<div class="goalp">
+    <span class="k">${I.star}Goal<span class="end">${G.tag}${tip(G.tip, 'r')}</span></span>
+    <h2>${G.title}${G.where ? ` <span>· ${G.where}</span>` : ''}</h2>
+    <div class="dist"><span class="now">${G.now}<small>${G.unit}</small></span><span class="lab">${G.target - G.now}${G.unit ? ' pts' : ''} to go${G.count ? `<small>${G.count}</small>` : ''}</span></div>
+    ${goalTrend()}
+    <div class="track" role="img" aria-label="From ${G.start}${G.unit} in ${G.startL} to ${G.now}${G.unit} now; goal ${G.target}${G.unit}.">
+      <span class="rail"></span><span class="fill" style="width:${p * 100}%"></span><span class="dot" style="left:${p * 100}%"></span><span class="flag"></span>
+      <span class="s0">${G.start}${G.unit} · ${G.startL}</span><span class="s1">${G.target}${G.unit}</span></div></div>`;
+}
+function goalTrend() {
+  const v = G.hist.pts.map(([x]) => x), W = 200, H = 44, lo = Math.min(...v), hi = Math.max(...v), inn = !!G.hist.pct;
+  const x = (i) => (i * W) / (v.length - 1), y = (a) => H - 4 - ((a - lo) / Math.max(1, hi - lo)) * (H - 8);
+  const dv = v.at(-1) - v[0];
+  return `<div class="gtrend"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="ln ${inn ? 'in' : ''}" vector-effect="non-scaling-stroke" d="${v.map((a, i) => `${i ? 'L' : 'M'}${x(i)} ${y(a)}`).join(' ')}"/></svg><span>${dv >= 0 ? '+' : '−'}${Math.abs(dv)}${G.unit ? ' pts' : ''} since ${G.startL}</span></div>`;
+}
+
+function spark(vals, { flat = false, W = 160, H = 28 } = {}) {
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const x = (i) => (i * W) / (vals.length - 1), y = (v) => (flat ? H / 2 : H - 4 - ((v - lo) / Math.max(1e-9, hi - lo)) * (H - 8));
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="ln ${flat ? 'flat' : ''}" vector-effect="non-scaling-stroke" d="${vals.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join(' ')}"/></svg>`;
+}
+const rangeBar = (lo, hi, now, was, min, max) => { const pc = (v) => ((v - min) / (max - min)) * 100;
+  return `<span class="rng" aria-hidden="true"><i style="left:${pc(lo)}%;right:${100 - pc(hi)}%"></i><s style="left:${pc(was)}%"></s><b style="left:${pc(now)}%"></b></span>`; };
+const share = (n, of) => `<span class="share" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+
+function summaryPane() {
+  return `<div class="sump">
+    <span class="k">Standard · last 6 weeks</span>
+    <div class="tiles">
+      <div class="tile"><span class="l">Estimated level${tip('chess2gm’s estimate of your calculation, weighted by how hard each position was. Not a Lichess or FIDE rating. The bar shows the likely range; the grey dot is September. The ranges still overlap, so read it as likely, not certain.')}<span class="chip ok">${UP}Likely up</span></span>
+        <span class="v">1404<small>±122</small></span>
+        <span class="viz">${rangeBar(1282, 1526, 1404, 1307, 1100, 1600)}<span class="cap"><span>Sep 1307</span><span>1282–1526</span></span></span></div>
+      <div class="tile"><span class="l">Moves deep<span class="chip ok">${UP}Improving</span></span>
+        <span class="v">5.2</span>
+        <span class="viz">${spark([2.8, 3.1, 3.6, 4.0, 4.6, 5.2])}<span class="cap"><span>Sep 2.8</span><span>38 positions</span></span></span></div>
+      <div class="tile"><span class="l">Solved first try${tip('About the same share as September, while the positions got harder (difficulty ~1290 → ~1420).')}<span class="chip flat">Steady</span></span>
+        <span class="v">13<small>/38</small></span>
+        <span class="viz">${share(13, 38)}<span class="cap"><span>34%</span><span>harder positions</span></span></span></div>
+    </div>
+    <div class="act">
+      <div class="bad"><span class="ic">${I.target}</span><span class="t"><small>Holding you back</small><b>Stopping too early</b><span><span class="mono">6/19</span> recent positions</span></span></div>
+      <span class="arrow">${I.next}</span>
+      <div class="nx"><span class="t"><small>Next</small><b>Finish every forcing line</b><span>10 min · 5 of your positions${G ? ` · ${G.why}` : ''}</span></span><button class="go">${I.play}Start</button></div>
+    </div></div>`;
+}
+
+function lineChart(pts, { W = 560, H = 200, lo, hi, step, target, ext = false, unit = '', band } = {}) {
+  const n = pts.length, R = W - 56;
+  const x = (i) => (i * R) / (n - 1), y = (v) => H - 24 - ((v - lo) / (hi - lo)) * (H - 44);
+  const d = pts.map(([v], i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join(' ');
+  const last = pts.at(-1)[0];
+  const ticks = []; for (let v = Math.ceil((lo + 1) / step) * step; v < hi; v += step) if (v !== target) ticks.push(v);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">
+    ${ticks.map((v) => `<line class="grid" x1="0" x2="${R}" y1="${y(v)}" y2="${y(v)}"/><text class="t" x="${W}" y="${y(v) + 4}" text-anchor="end">${v}${unit}</text>`).join('')}
+    ${target != null ? `<line class="goal" x1="0" x2="${R}" y1="${y(target)}" y2="${y(target)}"/><text class="tl" x="${W}" y="${y(target) + 4}" text-anchor="end">Goal ${target}${unit}</text>` : ''}
+    ${band ? `<path class="band" d="${pts.map(([v], i) => `${i ? 'L' : 'M'}${x(i)} ${y(v + band[i])}`).join(' ')} ${pts.map(([v], i) => [i, v]).reverse().map(([i, v]) => `L${x(i)} ${y(v - band[i])}`).join(' ')} Z"/>` : ''}
+    <path class="ln ${ext ? 'ext' : ''}" d="${d}"/>
+    ${pts.slice(0, -1).map(([v], i) => `<circle class="pt ${ext ? 'ext' : ''}" cx="${x(i)}" cy="${y(v)}" r="3.5"/>`).join('')}
+    <circle class="now ${ext ? 'ext' : ''}" cx="${R}" cy="${y(last)}" r="6"/><text class="${ext ? 'tl' : 'ty'}" x="${R - 10}" y="${y(last) - 12}" text-anchor="end">${last}${unit}</text>
+    ${pts.map(([, l], i) => (l ? `<text class="t" x="${x(i)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${l}</text>` : '')).join('')}</svg>`;
+}
+const ba = (a, b, of) => { const m = Math.max(a, b, 1); return `<div class="ba" aria-label="${a} of ${of} before, ${b} of ${of} recently">
+  <div><span>before</span><i style="width:${(a / m) * 100}%"></i><b>${a}<small>/${of}</small></b></div>
+  <div class="r ${b > a ? 'bad' : ''}"><span>recent</span><i style="width:${(b / m) * 100}%"></i><b>${b}<small>/${of}</small></b></div></div>`; };
+const cells = (n, of) => `<span class="cells" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+
+const MISTAKES = [
+  ['7K/8/k1P5/7p/8/8/8/8 w - - 0 1', 'Stopping too early', 'A check or capture was still on.', 7, 6, 'Drill', true],
+  ['8/8/1KP5/3r4/8/8/8/k7 w - - 0 1', 'Missing their best reply', 'You expected a weaker answer.', 1, 3, 'Drill'],
+  ['1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1', 'Right line, wrong verdict', 'Misjudged the final position.', 3, 2, 'Review'],
+];
+
+function goalHistory() {
+  if (!G) return '';
+  const h = G.hist, vals = h.pts.map(([v]) => v);
+  const lo = h.pct ? 20 : Math.min(...vals) - 30, hi = h.pct ? 80 : G.target + 20;
+  return `<section class="card span5" aria-label="${h.title}">
+    <div class="ch"><h3>${h.title}</h3><span class="end">${G.tag}${tip(h.tip, 'r')}</span></div>
+    ${lineChart(h.pts, { W: narrow.matches ? 340 : 440, H: 200, lo, hi, step: h.step, target: G.target, ext: !h.pct, unit: h.pct ? '%' : '' })}</section>`;
+}
+
+const goalLinks = [['online', 'Online'], ['fide', 'FIDE'], ['title', 'Title'], ['training', 'Training'], ['none', 'No goal']];
+const url = (o) => { const s = new URLSearchParams({ theme, goal: kind, ...(open ? { open } : {}), ...o }); if (!s.get('open')) s.delete('open'); return `studies/v2/progress-f.html?${s}`; };
+
+document.getElementById('root').innerHTML = `${appbar('Progress')}
+<main class="pd">
+  <header class="pagehead"><h1>Progress</h1>
+    <nav class="seg" aria-label="Mode">${Object.entries(MODE).map(([k, m]) => `<a href="#" ${k === 'standard' ? 'aria-current="page"' : ''}>${modeGlyph(k, 22)}${m.name}</a>`).join('')}</nav></header>
+
+  <section class="card span12 glance" aria-label="At a glance">${goalPane()}${summaryPane()}</section>
+
+  <div class="sec-t"><h2>How you calculate</h2>${tip('Measured from the analysis trees you submit in Standard mode: 38 positions over six weeks.', 'l')}</div>
+  <section class="card span12 calc ${isOpen('calc')}" aria-label="How you calculate">
+    <div class="then-now" role="img" aria-label="Typical tree in September: one line, three moves deep. Now: three first moves, the main line six moves deep with side lines.">
+      <figure class="past">${tree([{ d: 3, m: 1 }], { u: 26, g: 22, r: 5 })}<figcaption><b>September</b>1 line · 3 deep</figcaption></figure>
+      <span class="arrow">${I.next}</span>
+      <figure class="now">${tree([{ d: 6, m: 1, side: [[3, 2]] }, { d: 3, side: [[1, 2]] }, { d: 2 }], { u: 26, g: 22, r: 5 })}<figcaption><b>Now</b>3 lines · 6 deep</figcaption></figure>
+    </div>
+    <div>
+      <div class="kpis">
+        <div class="kpi"><span class="l">First moves tried</span><span class="v">2.5</span>${spark([1.4, 1.6, 1.9, 2.1, 2.3, 2.5])}<span class="from">from 1.4</span></div>
+        <div class="kpi"><span class="l">Side lines checked</span><span class="v">1.2</span>${spark([0.4, 0.5, 0.7, 0.9, 1.0, 1.2])}<span class="from">from 0.4</span></div>
+      </div>
+      <div class="ch" style="margin-top:8px"><span class="end">${more('Week by week')}</span></div>
+      <div class="extra"><table class="tb"><tr><th>Week of</th><th>Positions</th><th>Deep</th><th>First moves</th><th>Side lines</th><th>First try</th></tr>
+        ${[['Sep 14', 6, 2.8, 1.4, 0.4, '2/6'], ['Sep 21', 7, 3.1, 1.6, 0.5, '2/7'], ['Sep 28', 5, 3.6, 1.9, 0.7, '2/5'], ['Oct 5', 7, 4.0, 2.1, 0.9, '2/7'], ['Oct 12', 8, 4.6, 2.3, 1.0, '3/8'], ['This week', 5, 5.2, 2.5, 1.2, '2/5']].map((r) => `<tr>${r.map((c, i) => `<td>${typeof c === 'number' && i > 1 ? c.toFixed(1) : c}</td>`).join('')}</tr>`).join('')}</table></div>
+    </div>
+  </section>
+
+  <div class="sec-t"><h2>What to work on</h2>${tip('Patterns found in your receipts: your last 19 positions against the 19 before.', 'l')}</div>
+  <div class="work3">
+    ${MISTAKES.map(([fen, t, s, a, b, cta, top]) => `<section class="card mist ${top ? 'top' : ''}" aria-label="${t}">${board(fen, { coords: false, label: `Your position: ${t}` })}<div class="t">${top ? '<span class="pin">In your next drill</span>' : ''}<b>${t}</b><span>${s}</span></div><div class="row">${ba(a, b, 19)}<button class="btn sm">${cta}</button></div></section>`).join('')}
+  </div>
+
+  <div class="sec-t"><h2>Where you stand</h2></div>
+  <section class="card ${G ? 'span7' : 'span12'}" aria-label="Estimated level">
+    <div class="ch"><h3>Estimated level</h3><span class="end">${INT}${tip('A provisional model of your calculation in Standard mode, weighted by position difficulty. Updates after each first attempt; reviews don’t count.', 'r')}</span></div>
+    ${lineChart([[1307, 'Sep 14'], [1330], [1352, 'Sep 28'], [1368], [1391, 'Oct 12'], [1404, 'Now']], { W: narrow.matches ? 340 : 600, H: narrow.matches ? 200 : 180, lo: 1100, hi: 1600, step: 200, band: [180, 168, 150, 140, 130, 122] })}
+  </section>
+  ${goalHistory()}
+
+  <div class="sec-t"><h2>What sticks</h2>${tip('Positions that came back 1, 3, 7 or 21 days later. 5 are waiting now.', 'l')}</div>
+  <section class="card span7" aria-label="What sticks">
+    <div class="sq-row"><span class="l">Same position, later</span><span class="n">3<small>/9 held</small></span>${cells(3, 9)}</div>
+    <div class="sq-row"><span class="l">Related new position</span><span class="n">3<small>/5 held</small></span>${cells(3, 5)}</div>
+  </section>
+  <section class="card span5" aria-label="When you feel sure">
+    <div class="ch"><h3>Held, by how sure you felt</h3>${tip('Few positions yet, so treat this as a hint, not a verdict.', 'r')}</div>
+    <div class="conf">
+      <div><span>Sure</span><span class="bar sure"><i style="width:27%"></i></span><b>4/15</b></div>
+      <div><span>Fairly</span><span class="bar"><i style="width:36%"></i></span><b>5/14</b></div>
+      <div><span>Not sure</span><span class="bar"><i style="width:33%"></i></span><b>3/9</b></div>
+    </div>
+    <p class="verdict">Feeling sure isn’t paying off yet. Check their best reply.</p>
+  </section>
+
+  <div class="sec-t"><h2>Consistency</h2>${tip('Showing up, kept apart from learning. A missed week never lowers a learning number.', 'l')}</div>
+  <section class="card span12 cons" aria-label="Consistency">
+    <div class="fl"><span>${I.flame}</span><div><b>2 weeks in a row</b><small>best 3</small></div></div>
+    <div class="wbars" role="img" aria-label="6 of the last 7 weeks reached 3 training days. This week 2 of 3 so far.">
+      ${[['Sep 7', 'met'], ['Sep 14', 'met'], ['Sep 21', 'met'], ['Sep 28', ''], ['Oct 5', 'met'], ['Oct 12', 'met'], ['This week', 'now']].map(([l, c]) => `<div class="${c}"><i></i><span>${l}</span></div>`).join('')}
+    </div>
+    <div class="side">2 of 3 days<small>this week</small></div>
+  </section>
+</main>
+${mock([goalLinks.map(([k, l]) => [url({ goal: k }), l, kind === k]),
+  [[url({ open: '' }), 'Default', !open], [url({ open: 'all' }), 'Details open', open === 'all']],
+  [[url({ theme: theme === 'dark' ? 'light' : 'dark' }), theme === 'dark' ? 'Light' : 'Dark', false]]])}`;
+const tips = [...document.querySelectorAll('.tip')];
+const closeTips = (except) => tips.forEach((t) => t !== except && t.classList.remove('on'));
+const place = (t) => { const tt = t.querySelector('[role=tooltip]'); tt.style.setProperty('--dx', '0px'); t.classList.remove('below'); let r = tt.getBoundingClientRect(); if (!r.width) return;
+  if (r.top < 72) { t.classList.add('below'); r = tt.getBoundingClientRect(); }
+  tt.style.setProperty('--dx', `${r.left < 12 ? 12 - r.left : r.right > innerWidth - 12 ? innerWidth - 12 - r.right : 0}px`); };
+tips.forEach((t) => {
+  t.addEventListener('click', (e) => { e.stopPropagation(); closeTips(t); t.classList.toggle('on'); place(t); });
+  t.addEventListener('mouseenter', () => requestAnimationFrame(() => place(t)));
+  t.addEventListener('focus', () => requestAnimationFrame(() => place(t)));
+});
+document.addEventListener('click', () => closeTips());
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTips(); });
+document.querySelectorAll('.more').forEach((b) => b.addEventListener('click', () => b.closest('.card').classList.toggle('open')));
+</script>
+</body>
+</html>

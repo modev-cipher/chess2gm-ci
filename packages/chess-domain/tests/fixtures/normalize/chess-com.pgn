@@ -1,0 +1,13 @@
+[Event "Synthetic rapid fixture"]
+[Site "Chess.com"]
+[Link "https://www.chess.com/game/live/123456789"]
+[White "FixtureWhite"]
+[Black "FixtureBlack"]
+[Result "1-0"]
+[WhiteElo "1520"]
+[BlackElo "?"]
+[TimeControl "300+5"]
+
+1. e4 { [%clk 0:04:59.7] } (1. invalidSAN {ignored ) text} (1... anotherSAN))
+1... e5 { this comment contains (parentheses) }
+2. Nf3 { [%clk 0:04:53] } Nc6 1-0

@@ -1,0 +1,139 @@
+.check-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: start;
+  margin-block: 1.8rem;
+}
+
+.fixed-stage {
+  width: min(100%, 29rem);
+}
+
+.check-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  aspect-ratio: 1;
+  padding: clamp(4px, 1.3vw, 12px);
+  background: var(--frame-a);
+  border-radius: var(--r-2);
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.check-square {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: var(--sq-d);
+  color: #21170f;
+}
+
+.light-square {
+  background: var(--sq-l);
+}
+
+.check-square img {
+  width: 80%;
+  height: 80%;
+}
+
+.rank,
+.file {
+  position: absolute;
+  font: 650 clamp(8px, 1vw, 12px) / 1 var(--ui);
+}
+
+.rank {
+  top: 3px;
+  left: 3px;
+}
+.file {
+  bottom: 3px;
+  right: 3px;
+}
+
+.check-notebook {
+  padding: var(--study-pad);
+  background: var(--sheet);
+  border: var(--study-border);
+  border-top: 2px solid var(--coach);
+  border-radius: var(--r-3);
+}
+
+.check-meta,
+.check-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.check-notebook h2 {
+  margin-block: 0.9rem 0.5rem;
+}
+
+.check-notebook p {
+  max-width: 58ch;
+  color: var(--ink-2);
+}
+
+.check-evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.75rem;
+  border-block: var(--study-border);
+  padding-block: 0.65rem;
+  margin-block: 1rem;
+  font-size: 0.9rem;
+}
+
+.check-evidence > span {
+  color: var(--ink-2);
+}
+
+.check-actions .btn {
+  white-space: normal;
+}
+
+.line-options {
+  margin-top: 0.85rem;
+  min-width: 0;
+  border: var(--study-border);
+  border-radius: var(--r-1);
+}
+
+.line-options label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.55rem;
+}
+
+.line-options input {
+  accent-color: var(--coach);
+}
+
+.receipt-pair {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  background: var(--coach-wash);
+}
+
+.receipt-pair dt {
+  font-weight: 700;
+}
+.receipt-pair dd {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .check-layout {
+    grid-template-columns: 1fr;
+  }
+  .fixed-stage {
+    width: min(100%, 23rem);
+  }
+}

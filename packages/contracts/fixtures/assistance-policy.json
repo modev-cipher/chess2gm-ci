@@ -1,0 +1,26 @@
+{
+  "GUIDED": {
+    "validateLegality": true,
+    "destinationAuto": true,
+    "legalMenu": true,
+    "verifyCheckpoint": true,
+    "preCommitReminder": true,
+    "visualAssistance": "LEARNING_AIDS"
+  },
+  "STANDARD": {
+    "validateLegality": true,
+    "destinationAuto": true,
+    "legalMenu": true,
+    "verifyCheckpoint": false,
+    "preCommitReminder": true,
+    "visualAssistance": "TRANSIENT_TRACE"
+  },
+  "STRICT_OTB": {
+    "validateLegality": false,
+    "destinationAuto": false,
+    "legalMenu": false,
+    "verifyCheckpoint": false,
+    "preCommitReminder": false,
+    "visualAssistance": "REGISTRATION_ONLY"
+  }
+}

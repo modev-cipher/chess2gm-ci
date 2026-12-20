@@ -1,0 +1,100 @@
+[
+  {
+    "id": "knight-left-b1",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": [
+      "b1c3",
+      "e7e5",
+      "b1a3"
+    ],
+    "legalPlies": 2,
+    "status": "OBSERVED",
+    "evidence": [
+      [
+        "n1",
+        "n3"
+      ]
+    ]
+  },
+  {
+    "id": "pawn-left-e2",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": [
+      "e2e4",
+      "e7e5",
+      "e2e3"
+    ],
+    "legalPlies": 2,
+    "status": "OBSERVED",
+    "evidence": [
+      [
+        "n1",
+        "n3"
+      ]
+    ]
+  },
+  {
+    "id": "castling-vacates-king-origin",
+    "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+    "line": [
+      "e1g1",
+      "a8a7",
+      "e1e2"
+    ],
+    "legalPlies": 2,
+    "status": "OBSERVED",
+    "evidence": [
+      [
+        "n1",
+        "n3"
+      ]
+    ]
+  },
+  {
+    "id": "legitimate-knight-return",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": [
+      "b1c3",
+      "e7e5",
+      "c3b1"
+    ],
+    "legalPlies": 3,
+    "status": "OBSERVED",
+    "evidence": []
+  },
+  {
+    "id": "pinned-rook-moves-along-pin",
+    "fen": "k3r3/8/8/8/8/8/4R3/4K3 w - - 0 1",
+    "line": [
+      "e2e3"
+    ],
+    "legalPlies": 1,
+    "status": "OBSERVED",
+    "evidence": []
+  },
+  {
+    "id": "legal-bishop-sacrifice",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": [
+      "e2e4",
+      "e7e5",
+      "f1c4",
+      "b8c6",
+      "c4f7",
+      "e8f7"
+    ],
+    "legalPlies": 6,
+    "status": "OBSERVED",
+    "evidence": []
+  },
+  {
+    "id": "empty-origin-without-a-recorded-vacating-move",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": [
+      "e3e4"
+    ],
+    "legalPlies": 0,
+    "status": "NOT_ASSESSED",
+    "evidence": []
+  }
+]

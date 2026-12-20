@@ -1,0 +1,273 @@
+{
+  "preparedWithReply": {
+    "truth": {
+      "kind": "PREPARED_SOLUTION",
+      "move": "d5c7",
+      "keyReply": "e8d7",
+      "verification": {
+        "verificationId": "key-v1",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": 14,
+        "marginCp": 150,
+        "readings": [{ "sourceId": "sf17", "result": "AGREED" }]
+      },
+      "explanation": "The knight forks king and queen."
+    },
+    "full": {
+      "schemaVersion": "2.1.0",
+      "treeId": "t1",
+      "runId": "r1",
+      "positionId": "p1",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1", "firstCorruptionPly": null, "corruption": null, "children": ["n1"], "enteredAtMs": 0, "input": "ROOT" },
+        "n1": { "nodeId": "n1", "parentId": "root", "ply": 1, "mode": "STANDARD", "move": "d5c7", "declaredEval": null, "strictlyLegal": true, "strictFen": "q3k3/2N5/8/8/8/8/8/6K1 b - - 1 1", "firstCorruptionPly": null, "corruption": null, "children": ["n2"], "enteredAtMs": 500, "input": "DRAG" },
+        "n2": { "nodeId": "n2", "parentId": "n1", "ply": 2, "mode": "STANDARD", "move": "e8d7", "declaredEval": null, "strictlyLegal": true, "strictFen": "q7/2Nk4/8/8/8/8/8/6K1 w - - 2 2", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 1000, "input": "DRAG" }
+      },
+      "history": { "startFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1200,
+      "candidateIds": ["n1"],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": { "kind": "TREE" },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "missingReply": {
+      "schemaVersion": "2.1.0",
+      "treeId": "t2",
+      "runId": "r2",
+      "positionId": "p1",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1", "firstCorruptionPly": null, "corruption": null, "children": ["n1"], "enteredAtMs": 0, "input": "ROOT" },
+        "n1": { "nodeId": "n1", "parentId": "root", "ply": 1, "mode": "STANDARD", "move": "d5c7", "declaredEval": null, "strictlyLegal": true, "strictFen": "q3k3/2N5/8/8/8/8/8/6K1 b - - 1 1", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 500, "input": "DRAG" }
+      },
+      "history": { "startFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1200,
+      "candidateIds": ["n1"],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": { "kind": "TREE" },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "wrongReply": {
+      "schemaVersion": "2.1.0",
+      "treeId": "t3",
+      "runId": "r3",
+      "positionId": "p1",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1", "firstCorruptionPly": null, "corruption": null, "children": ["n1"], "enteredAtMs": 0, "input": "ROOT" },
+        "n1": { "nodeId": "n1", "parentId": "root", "ply": 1, "mode": "STANDARD", "move": "d5c7", "declaredEval": null, "strictlyLegal": true, "strictFen": "q3k3/2N5/8/8/8/8/8/6K1 b - - 1 1", "firstCorruptionPly": null, "corruption": null, "children": ["n2"], "enteredAtMs": 500, "input": "DRAG" },
+        "n2": { "nodeId": "n2", "parentId": "n1", "ply": 2, "mode": "STANDARD", "move": "e8f7", "declaredEval": null, "strictlyLegal": true, "strictFen": "q7/2N2k2/8/8/8/8/8/6K1 w - - 2 2", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 1000, "input": "DRAG" }
+      },
+      "history": { "startFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1200,
+      "candidateIds": ["n1"],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": { "kind": "TREE" },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "wrongMoveWithKeyReply": {
+      "schemaVersion": "2.1.0",
+      "treeId": "t4",
+      "runId": "r4",
+      "positionId": "p1",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1", "firstCorruptionPly": null, "corruption": null, "children": ["n1"], "enteredAtMs": 0, "input": "ROOT" },
+        "n1": { "nodeId": "n1", "parentId": "root", "ply": 1, "mode": "STANDARD", "move": "d5f6", "declaredEval": null, "strictlyLegal": true, "strictFen": "q3k3/8/5N2/8/8/8/8/6K1 b - - 1 1", "firstCorruptionPly": null, "corruption": null, "children": ["n2"], "enteredAtMs": 500, "input": "DRAG" },
+        "n2": { "nodeId": "n2", "parentId": "n1", "ply": 2, "mode": "STANDARD", "move": "e8d7", "declaredEval": null, "strictlyLegal": true, "strictFen": "q7/3k4/5N2/8/8/8/8/6K1 w - - 2 2", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 1000, "input": "DRAG" }
+      },
+      "history": { "startFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1200,
+      "candidateIds": ["n1"],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": { "kind": "TREE" },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    }
+  },
+  "castlingAndPromotion": {
+    "castleTruth": {
+      "kind": "PREPARED_SOLUTION",
+      "move": "e1g1",
+      "keyReply": null,
+      "verification": { "verificationId": "v-c", "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "depth": 10, "marginCp": 100, "readings": [] },
+      "explanation": "Castle kingside."
+    },
+    "castleSnapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "tc",
+      "runId": "rc",
+      "positionId": "pc",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4", "firstCorruptionPly": null, "corruption": null, "children": ["n1"], "enteredAtMs": 0, "input": "ROOT" },
+        "n1": { "nodeId": "n1", "parentId": "root", "ply": 1, "mode": "STANDARD", "move": "e1g1", "declaredEval": null, "strictlyLegal": true, "strictFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 500, "input": "DRAG" }
+      },
+      "history": { "startFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1000,
+      "candidateIds": ["n1"],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": { "kind": "TREE" },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "promoTruth": {
+      "kind": "PREPARED_SOLUTION",
+      "move": "e7e8q",
+      "keyReply": null,
+      "verification": { "verificationId": "v-p", "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "depth": 10, "marginCp": 100, "readings": [] },
+      "explanation": "Promote to queen."
+    },
+    "promoSnapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "tp",
+      "runId": "rp",
+      "positionId": "pp",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "7k/4P3/8/8/8/8/8/6K1 w - - 0 1",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "7k/4P3/8/8/8/8/8/6K1 w - - 0 1", "firstCorruptionPly": null, "corruption": null, "children": ["n1"], "enteredAtMs": 0, "input": "ROOT" },
+        "n1": { "nodeId": "n1", "parentId": "root", "ply": 1, "mode": "STANDARD", "move": "e7e8q", "declaredEval": null, "strictlyLegal": true, "strictFen": "4Q2k/8/8/8/8/8/8/6K1 b - - 0 1", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 500, "input": "DRAG" }
+      },
+      "history": { "startFen": "7k/4P3/8/8/8/8/8/6K1 w - - 0 1", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1000,
+      "candidateIds": ["n1"],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": { "kind": "TREE" },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    }
+  },
+  "acceptSet": {
+    "truth": {
+      "kind": "ACCEPT_SET",
+      "members": [
+        { "move": "c1f4", "level": "FULL", "reasonId": "develop-bishop" },
+        { "move": "c2c4", "level": "PARTIAL", "reasonId": "take-space" }
+      ],
+      "verification": { "verificationId": "v-a", "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "depth": 12, "marginCp": 50, "readings": [] },
+      "explanation": "Bishop outside chain is cleanest; space gain is playable."
+    },
+    "partialMatch": {
+      "schemaVersion": "2.1.0",
+      "treeId": "ta1",
+      "runId": "ra1",
+      "positionId": "pa1",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3", "firstCorruptionPly": null, "corruption": null, "children": ["n1"], "enteredAtMs": 0, "input": "ROOT" },
+        "n1": { "nodeId": "n1", "parentId": "root", "ply": 1, "mode": "STANDARD", "move": "c2c4", "declaredEval": null, "strictlyLegal": true, "strictFen": "rnbqkb1r/ppp1pppp/5n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 0 3", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 500, "input": "DRAG" }
+      },
+      "history": { "startFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1000,
+      "candidateIds": ["n1"],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": { "kind": "TREE" },
+      "reasonChoiceId": "take-space",
+      "freeTextReason": null
+    },
+    "outsideWithReason": {
+      "schemaVersion": "2.1.0",
+      "treeId": "ta2",
+      "runId": "ra2",
+      "positionId": "pa1",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3", "firstCorruptionPly": null, "corruption": null, "children": ["n1"], "enteredAtMs": 0, "input": "ROOT" },
+        "n1": { "nodeId": "n1", "parentId": "root", "ply": 1, "mode": "STANDARD", "move": "h2h3", "declaredEval": null, "strictlyLegal": true, "strictFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N1P/PPP1PPP1/RNBQKB1R b KQkq - 0 3", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 500, "input": "DRAG" }
+      },
+      "history": { "startFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1000,
+      "candidateIds": ["n1"],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": { "kind": "TREE" },
+      "reasonChoiceId": "develop-bishop",
+      "freeTextReason": null
+    }
+  },
+  "keyedAnswer": {
+    "planTruth": {
+      "kind": "KEYED_ANSWER",
+      "answer": { "type": "PLAN", "optionId": "minority-attack" },
+      "verification": { "verificationId": "v-k", "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "depth": null, "marginCp": null, "readings": [] },
+      "explanation": "Target the queenside pawns."
+    },
+    "squareAnswerSnapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "tk1",
+      "runId": "rk1",
+      "positionId": "pk1",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
+      "drill": "QUESTION",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 0, "input": "ROOT" }
+      },
+      "history": { "startFen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1000,
+      "candidateIds": [],
+      "committedNodeId": null,
+      "question": null,
+      "response": { "kind": "CLOSED_ANSWER", "answer": { "type": "SQUARE", "square": "d5" } },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "planMatchSnapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "tk2",
+      "runId": "rk2",
+      "positionId": "pk1",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
+      "drill": "QUESTION",
+      "nodes": {
+        "root": { "nodeId": "root", "parentId": null, "ply": 0, "mode": "STANDARD", "move": null, "declaredEval": null, "strictlyLegal": true, "strictFen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1", "firstCorruptionPly": null, "corruption": null, "children": [], "enteredAtMs": 0, "input": "ROOT" }
+      },
+      "history": { "startFen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1", "moves": [], "completeness": "PARTIAL" },
+      "elapsedMs": 1000,
+      "candidateIds": [],
+      "committedNodeId": null,
+      "question": null,
+      "response": { "kind": "CLOSED_ANSWER", "answer": { "type": "PLAN", "optionId": "minority-attack" } },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    }
+  }
+}

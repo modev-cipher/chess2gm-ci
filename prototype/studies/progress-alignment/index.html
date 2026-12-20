@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-board="walnut">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Progress · chess2gm design study</title>
+    <link rel="stylesheet" href="../../css/tokens.css" />
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="study.css" />
+    <link rel="stylesheet" href="progress.css" />
+  </head>
+  <body class="alignment progress-study">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="shell"></div>
+    <main id="main" class="page" tabindex="-1">
+      <header class="study-heading">
+        <h1>Progress</h1>
+        <label class="select-field scenario"
+          >Sample history
+          <select id="scenario">
+            <option value="mixed">Established learner</option>
+            <option value="new">New learner</option>
+            <option value="sparse">Limited history</option>
+            <option value="variable">Ordinary variation</option>
+            <option value="decline">Measured decline</option>
+            <option value="mismatch">Incomparable conditions</option>
+            <option value="interrupted">Interrupted activity</option>
+          </select>
+        </label>
+      </header>
+      <nav class="jump-nav" aria-label="On this page">
+        <a href="#training">Training</a>
+        <a href="#next-step">Next step</a>
+        <a href="#details">Evidence</a>
+      </nav>
+      <p id="announcement" class="sr-only" role="status"></p>
+      <div class="overview">
+        <section
+          class="ledger-section"
+          id="games"
+          aria-labelledby="games-title"
+        >
+          <header class="section-heading">
+            <h2 id="games-title">Real games</h2>
+            <select
+              id="game-source"
+              class="scope-select"
+              aria-label="Game source"
+            >
+              <option value="rapid">Lichess Rapid</option>
+              <option value="blitz">Lichess Blitz</option>
+            </select>
+          </header>
+          <div id="game-result"></div>
+        </section>
+        <section
+          class="ledger-section"
+          id="benchmarks"
+          aria-labelledby="benchmarks-title"
+        >
+          <header class="section-heading">
+            <h2 id="benchmarks-title">Benchmark tests</h2>
+            <select
+              id="mode"
+              class="scope-select"
+              aria-label="Benchmarks &amp; training mode"
+            >
+              <option value="standard">Standard</option>
+              <option value="guided">Guided</option>
+              <option value="strict">Strict OTB</option>
+            </select>
+          </header>
+          <div id="benchmark-result"></div>
+        </section>
+        <section
+          class="ledger-section"
+          id="training"
+          aria-labelledby="training-title"
+        >
+          <header class="section-heading">
+            <h2 id="training-title">Training</h2>
+            <span class="context" id="training-mode"></span>
+          </header>
+          <div id="training-result"></div>
+        </section>
+        <aside id="next-step" class="next-sheet" aria-labelledby="next-title">
+          <h2 id="next-title">Next step</h2>
+          <div id="next-result"></div>
+        </aside>
+      </div>
+      <section
+        id="details"
+        class="study-details"
+        aria-labelledby="details-title"
+      >
+        <h2 id="details-title">Review &amp; evidence</h2>
+        <div id="detail-result"></div>
+      </section>
+      <footer class="study-footer">
+        <a href="self-check.html">Open the blind self-check study</a
+        ><a href="../../progress.html"
+          >Compare with the previous Progress study</a
+        >
+      </footer>
+    </main>
+    <dialog id="action-dialog" aria-labelledby="action-title">
+      <form method="dialog">
+        <button class="btn sm close-dialog" value="close" aria-label="Close">
+          ×
+        </button>
+      </form>
+      <div id="action-body"></div>
+    </dialog>
+    <script type="module" src="progress.js"></script>
+  </body>
+</html>

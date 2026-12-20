@@ -1,0 +1,284 @@
+[
+  {
+    "id": "F-01",
+    "kind": "CHESS",
+    "purpose": "Legal branching-prefix replay",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6"
+    ],
+    "expected": {
+      "firstIllegalPly": null
+    }
+  },
+  {
+    "id": "F-02",
+    "kind": "CHESS",
+    "purpose": "Ghost origin after a previously moved knight",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves": [
+      "g1f3",
+      "b8c6",
+      "g1h3"
+    ],
+    "expected": {
+      "firstIllegalPly": 3
+    }
+  },
+  {
+    "id": "F-03",
+    "kind": "CHESS",
+    "purpose": "Pinned rook exposes own king",
+    "rootFen": "k3r3/8/8/8/8/8/4R3/4K3 w - - 0 1",
+    "moves": [
+      "e2f2"
+    ],
+    "expected": {
+      "firstIllegalPly": 1
+    }
+  },
+  {
+    "id": "F-04",
+    "kind": "CHESS",
+    "purpose": "Blocked rook ray",
+    "rootFen": "4k3/8/8/8/8/8/7P/4K2R w - - 0 1",
+    "moves": [
+      "h1h4"
+    ],
+    "expected": {
+      "firstIllegalPly": 1
+    }
+  },
+  {
+    "id": "F-05",
+    "kind": "CHESS",
+    "purpose": "Move fails to evade existing check",
+    "rootFen": "k3r3/8/8/8/8/8/8/4K2R w - - 0 1",
+    "moves": [
+      "h1h2"
+    ],
+    "expected": {
+      "firstIllegalPly": 1
+    }
+  },
+  {
+    "id": "F-06",
+    "kind": "CHESS",
+    "purpose": "Castling moves king and rook",
+    "rootFen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1",
+    "moves": [
+      "e1g1"
+    ],
+    "expected": {
+      "firstIllegalPly": null,
+      "pieceAt": {
+        "g1": "wk",
+        "f1": "wr",
+        "h1": null
+      }
+    }
+  },
+  {
+    "id": "F-07",
+    "kind": "CHESS",
+    "purpose": "En passant removes the captured pawn",
+    "rootFen": "4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",
+    "moves": [
+      "d7d5",
+      "e5d6"
+    ],
+    "expected": {
+      "firstIllegalPly": null,
+      "pieceAt": {
+        "d6": "wp",
+        "d5": null
+      }
+    }
+  },
+  {
+    "id": "F-08",
+    "kind": "CHESS",
+    "purpose": "Queen promotion identity",
+    "rootFen": "4k3/P7/8/8/8/8/8/4K3 w - - 0 1",
+    "moves": [
+      "a7a8q"
+    ],
+    "expected": {
+      "firstIllegalPly": null,
+      "pieceAt": {
+        "a8": "wq"
+      }
+    }
+  },
+  {
+    "id": "F-09",
+    "kind": "CHESS",
+    "purpose": "Underpromotion identity without a claim it is optimal",
+    "rootFen": "4k3/P7/8/8/8/8/8/4K3 w - - 0 1",
+    "moves": [
+      "a7a8n"
+    ],
+    "expected": {
+      "firstIllegalPly": null,
+      "pieceAt": {
+        "a8": "wn"
+      }
+    }
+  },
+  {
+    "id": "F-10",
+    "kind": "CHESS",
+    "purpose": "Legal terminal checkmate",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves": [
+      "f2f3",
+      "e7e5",
+      "g2g4",
+      "d8h4"
+    ],
+    "expected": {
+      "firstIllegalPly": null,
+      "checkmate": true
+    }
+  },
+  {
+    "id": "F-11",
+    "kind": "CHESS",
+    "purpose": "Legal terminal stalemate",
+    "rootFen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+    "moves": [],
+    "expected": {
+      "firstIllegalPly": null,
+      "stalemate": true
+    }
+  },
+  {
+    "id": "F-12",
+    "kind": "CONTRACT",
+    "case": "mate-score",
+    "purpose": "Mate and centipawn scores remain distinct",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "Typed mate score accepted; invented cp field on mate rejected."
+  },
+  {
+    "id": "F-13",
+    "kind": "CONTRACT",
+    "case": "empty-draft",
+    "purpose": "Empty draft is valid before candidates",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "STANDARD draft with only root, no candidate or committed move is valid."
+  },
+  {
+    "id": "F-14",
+    "kind": "CONTRACT",
+    "case": "missing-commit",
+    "purpose": "Submitted tree requires a commitment",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "A submitted tree with null committed node is rejected."
+  },
+  {
+    "id": "F-15",
+    "kind": "CONTRACT",
+    "case": "cycle",
+    "purpose": "Tree graph excludes cycles",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "Adding the root as a descendant is rejected."
+  },
+  {
+    "id": "F-16",
+    "kind": "CONTRACT",
+    "case": "dangling-child",
+    "purpose": "Tree references must resolve",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "A missing child reference is rejected."
+  },
+  {
+    "id": "F-17",
+    "kind": "CONTRACT",
+    "case": "mixed-modes",
+    "purpose": "All nodes share the submission mode",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "A GUIDED node in a STRICT_OTB run is rejected."
+  },
+  {
+    "id": "F-18",
+    "kind": "CONTRACT",
+    "case": "assisted-illegal",
+    "purpose": "Mode-dependent illegal move recording",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "Ghost-origin branch rejected in Guided/Standard, accepted in Strict raw recording."
+  },
+  {
+    "id": "F-19",
+    "kind": "CONTRACT",
+    "case": "nonspoiling-selfcheck",
+    "purpose": "Self-check payload contains no chess findings",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "Generic view accepted; grade, breakdown, probabilities or checkpoint correctness fields rejected."
+  },
+  {
+    "id": "F-20",
+    "kind": "CONTRACT",
+    "case": "strict-silent-commit",
+    "purpose": "Strict fast single-candidate submission is accepted",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "The same submitted tree with one second elapsed is valid; Strict reminder policy disabled."
+  },
+  {
+    "id": "F-21",
+    "kind": "CONTRACT",
+    "case": "strict-explicit-origin",
+    "purpose": "Strict forbids destination-only input",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "Destination-only rejected; explicit origin/destination accepted."
+  },
+  {
+    "id": "F-22",
+    "kind": "CONTRACT",
+    "case": "baseline-integrity",
+    "purpose": "Attempt-1 snapshot cannot silently change",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "Modified snapshot fails its original digest even when later attempt exists."
+  },
+  {
+    "id": "F-23",
+    "kind": "CONTRACT",
+    "case": "unassisted-correction",
+    "purpose": "Independent repair preserves initial fault",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "First ghost-origin audit stays RETAINED_IMAGE_FAULT; final sound audit and UNASSISTED_CORRECTION are separate."
+  },
+  {
+    "id": "F-24",
+    "kind": "CONTRACT",
+    "case": "assisted-correction",
+    "purpose": "Help cannot be relabeled unassisted",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "Recorded pinpoint with ASSISTED_CORRECTION accepted; relabeling to UNASSISTED_CORRECTION rejected."
+  },
+  {
+    "id": "F-25",
+    "kind": "CONTRACT",
+    "case": "worker-identity-and-grade",
+    "purpose": "Envelope, score bounds and receipt gates",
+    "inputProfile": "Deterministic full payload constructed by verification/verify.cjs; no engine or model result is inferred.",
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "expected": "Malformed worker digest, over-ceiling grade and unresolved receipt rejected."
+  }
+]
