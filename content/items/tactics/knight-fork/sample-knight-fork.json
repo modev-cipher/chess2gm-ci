@@ -1,0 +1,49 @@
+{
+  "itemId": "sample-tactics-knight-fork-01",
+  "pool": "TRAINING",
+  "skill": "TACTICS",
+  "theme": "knight-fork",
+  "depth": "FLUENCY",
+  "truthSourceType": "PREPARED_SOLUTION",
+  "defaultReviewPolicy": "IMMEDIATE",
+  "interaction": "SINGLE",
+  "answerKind": "ONE_PLY",
+  "difficultyBand": 2,
+  "reviewForm": "SAME_THEME",
+  "mustKnow": true,
+  "drill": "NEXT_MOVE",
+  "position": {
+    "positionId": "sample-tactics-knight-fork-01-pos",
+    "rootFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+    "history": {
+      "startFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+      "moves": [],
+      "completeness": "COMPLETE"
+    }
+  },
+  "prompt": {
+    "question": null,
+    "closedAnswer": null,
+    "reasons": [],
+    "freeTextReason": false
+  },
+  "truth": {
+    "kind": "PREPARED_SOLUTION",
+    "move": "d5c7",
+    "keyReply": null,
+    "verification": {
+      "verificationId": "kv-sample-kf-01",
+      "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "depth": 12,
+      "marginCp": 100,
+      "readings": []
+    },
+    "explanation": "Nc7+ forks the king on e8 and the queen on a8. After the king moves, Nxa8 wins the queen and leaves a drawn king-and-knight ending; every other move loses."
+  },
+  "explanation": "Nd5-c7+ checks the king on e8 while attacking the undefended queen on a8. Winning the queen saves a lost position: king and knight against king is a draw.",
+  "source": {
+    "sourceId": "c2gm-synthetic-tactics",
+    "rightsTag": "OWN",
+    "locator": "Original tactical drill"
+  }
+}

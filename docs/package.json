@@ -1,0 +1,14 @@
+{
+  "name": "chess2gm-documentation-verification",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Checks executable documentation specifications; not the application runtime",
+  "scripts": {
+    "verify": "tsc -p verification/tsconfig.json && node verification/verify.cjs && node --test verification/backend-core.test.cjs verification/consistency.test.cjs"
+  },
+  "devDependencies": {
+    "chess.js": "1.4.0",
+    "typescript": "5.7.3",
+    "zod": "3.24.4"
+  }
+}

@@ -1,0 +1,1025 @@
+> **Delivery Notice (Batch 2 of 2 — Package Completion):** As in Batch 1, these files have **not** been saved directly to disk because local filesystem write access is unavailable in this environment. Save each complete Markdown block below to its labeled path inside `chess2gm/`.
+> 
+> 
+
+---
+
+## File 10: `docs/PEDAGOGICAL_RULES_CATALOG.md`
+
+```markdown
+# PEDAGOGICAL_RULES_CATALOG.md — Canonical Symbolic Detectors, Endgame Tabiya Anchors & Socratic Rules
+
+> **Epistemic Boundary Rule:** Every rule entry below strictly separates the **Author's Teaching Principle (`[SOURCE-SUPPORTED]`)** from our **Engineered Detection Logic & Tunable Thresholds (`[PROPOSED-ENGINEERING]`)**[cite: 156, 159, 172]. All numeric thresholds (`--wb-thresh-*` in `AuditorConfig`) are tunable parameters with documented units and failure directions—never laws stated by the chess authors[cite: 156, 159, 164].
+
+---
+
+## 01 / Tunable Engineering Threshold Configuration (`src/features/hybrid-tree-auditor/config/thresholds.ts`)
+
+| Config Constant | Default Value | Units | Failure Direction if Set Too Low | Failure Direction if Set Too High |
+| :--- | :--- | :--- | :--- | :--- |
+| `THRESH_BLUNDER_SWING_CP` | `150` | `cp` | Flags minor positional inaccuracies as major calculation faults | Misses tactical piece/pawn drops or positional collapses |
+| `THRESH_INACCURACY_SWING_CP` | `85` | `cp` | Over-triggers Socratic interruptions on playable side-lines | Fails to catch structural concessions (holes, bad bishops, impatient breaks) |
+| `THRESH_MAIA3_TEMPTING_LURE` | `0.40` | `prob [0..1]` | Labels non-intuitive blunders as "obvious human traps" | Misses common multi-choice human lures where probability splits $35\%/35\%$ |
+| `THRESH_MAIA3_HIDDEN_RESOURCE` | `0.15` | `prob [0..1]` | Misses moderately rare master defensive moves ($P \approx 0.18$) | Labels routine defensive recaptures as "hidden resources" |
+| `THRESH_OBVIOUS_QUARANTINE_SEC` | `10` | `seconds` | Nagging quarantine prompts on genuinely forced recaptures | Allows impulsive 1-branch guesses in complex positions |
+| `THRESH_QUIESCENCE_DELTA_CP` | `120` | `cp` | False-positive non-quiescent warnings in sharp strategic positions | Fails to flag leaf nodes where a piece remains en prise |
+| `THRESH_COMPARISON_SIMILARITY` | `0.90` | `board ratio` | Triggers differential comparison on unrelated board states | Misses transpositional move-order pairs differing by 2 squares |
+
+---
+
+## 02 / Master Catalog of Deterministic Symbolic Detectors (`Comp 1` & `Comp 2`)
+
+### Group A: Visuospatial Working Memory & State-Update Detectors (`ShadowMailbox64`)
+
+| Rule ID | Source Reference | Applicable Modes | Required Inputs | Deterministic Detection Logic / Pseudocode (`[PROPOSED-ENGINEERING]`) | Output Fault & Motif Tags | Yusupov Scoring Effect | Limitations & Edge Cases | Representative Example |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **RULE-VSSP-01** (`Retained Image — Ghost Origin`) | Heisman *Novice Nook* #45[cite: 49]; Tisdall Ch. 2[cite: 158]; Ramesh pp. 95, 361[cite: 156] | All modes (`Level 3` OTB & Stepping-Stone) | `VariationTreeDAG`, `ShadowMailbox64` history | At ply $k \ge 3$, user inputs move `(fromSq -> toSq)` where `parent.shadowMailbox64State[fromSq] == null` AND `exists(p < k : node[p].fromSq == fromSq)`. | `RETAINED_IMAGE_FAULT` | $0\text{ pts}$ on corrupted subtree from ply $k$ onward[cite: 160]. | In `Level 1/2`, `chess.js` blocks illegal origin clicks upfront; only observable in `Level 3` or Stepping-Stone commits[cite: 8, 82]. | User plays `1.Nd4-f5` at ply 1, then attempts `2.Nd4-e6` at ply 3 assuming Knight is still on `d4`[cite: 8, 49]. |
+| **RULE-VSSP-02** (`Vacated Square — Unblocked Enemy Ray`) | Pruess *Aphantasia* (`b2ETFA1UQUM`)[cite: 123, 179]; Heisman *Retained Image*[cite: 49] | All modes | `PropositionalSquareDelta`, `SF17` ply $k+1$ PV | At ply $k$, user moves `fromSq -> toSq`. `VacatedRaysOpened(fromSq)` exposes a friendly target $T$ to an enemy sliding piece $S$, and `SF17_BestReply` captures $T$ or mates along `ray(S, fromSq, T)` with $\Delta E \le -150\text{ cp}$[cite: 179]. | `GHOST_VACATED_SQUARE_CONFLICT`, `ALIGNED_BATTERY_XRAY` | Forfeits branch points from ply $k$[cite: 160]. | Requires ray-cast check across `fromSq` before and after ply $k$[cite: 179]. | Retreating a Knight from `f6` unblocks an enemy Queen-Bishop battery toward `h7`[cite: 49, 179]. |
+| **RULE-VSSP-03** (`Ghost Occupied Square — Self-Blocking`) | Pruess *Aphantasia*[cite: 179]; Shankland *Small Steps* Ch. 3[cite: 161]; Müller *Endgames*[cite: 174] | All modes | `PropositionalSquareDelta`, `ShadowMailbox64` | User moves piece/pawn to `toSq` at ply $k$, setting `BlockedRaysClosed(toSq) != empty` (blocking own Bishop/Rook ray or King flight square `toSq`), causing $\Delta E \le -120\text{ cp}$ at ply $k+1\dots k+3$[cite: 161, 174, 179]. | `GHOST_OCCUPIED_SQUARE_CONFLICT` | Forfeits branch points[cite: 160]. | Must distinguish intentional defensive interposition from accidental self-blocking via `SF17` eval swing[cite: 161, 179]. | Pushing `1.Nf5 Bxf5 2.exf5` where pawn on `f5` blocks White's own `c1`-Bishop defense after `2...Bc5+ 3.Kh1 Ng4!`[cite: 13]. |
+| **RULE-VSSP-04** (`Phantom Pin — Counter-Attack Override`) | Heisman *Definitions*[cite: 50]; Dvoretsky *ROR* `HDR-05`[cite: 159]; Aagaard *Zwischenzug*[cite: 157] | All modes | Ray-pin bitboard mask, `SF17` best reply | At ply $k$, user assumes enemy piece $P_{\text{pinned}}$ on ray $(A, P_{\text{pinned}}, Q/R)$ is immobilized, but `SF17_BestReply` moves $P_{\text{pinned}}$ off the pin ray delivering check, mate threat, or equal/higher counter-attack ($\Delta E \le -150\text{ cp}$)[cite: 50, 157, 159]. | `PHANTOM_PIN_FAULT`, `ZWISCHENZUG_CHECK_OR_THREAT` | $0\text{ pts}$ on main line if root relies on false pin[cite: 160]. | Absolute pins to the King (`K`) cannot move legally; applies strictly to relative pins (screened `Q`, `R`, or mate square)[cite: 159, 168]. | *Doroshkievich–Tukmakov*: `8.cxd7+ Nxd7!` ignoring pin on `d8`-Queen[cite: 157]; *Euwe–Alekhine*: `31.Nf7!!`[cite: 159]. |
+| **RULE-VSSP-05** (`Fischer Unpinned Defender Error`) | Fischer *Teaches Chess* Frames 51, 61, 65[cite: 66, 168] | All modes | Pre/post-move pin set $\text{Pins}(S_{t-1})$ vs. $\text{Pins}(S_t)$ | Defending piece $d$ was pinned by attacking piece $a$ in $S_{t-1}$. User moves piece $a$ (e.g., Queen check) off the pin line at $S_t$, setting $\text{Pinned}(d, S_t) = \text{false}$, allowing $d$ to capture or interpose[cite: 168]. | `UNPINNED_DEFENDER_ERROR` | $0\text{ pts}$ on mating branch[cite: 160, 168]. | Only triggers when $d$ is the exact piece refuting the check at ply $t+1$[cite: 168]. | Frame 61: Checking with the Queen instead of the Pawn unpins Black's Rook to interpose[cite: 168]. |
+| **RULE-VSSP-06** (`Fischer Vacated Flight-Square Error`) | Fischer *Teaches Chess* Frames 62, 63, 65[cite: 66, 168] | All modes | King flight-square control mask | Enemy King flight square $f$ was controlled solely by friendly piece $a$ in $S_{t-1}$. User moves $a$ to deliver check at $S_t$ such that $a$ no longer attacks $f$, and enemy King flees to $f$[cite: 168]. | `VACATED_FLIGHT_SQUARE_ERROR` | $0\text{ pts}$ on mating branch[cite: 160, 168]. | Must verify no secondary friendly piece still covers $f$ in $S_t$[cite: 168]. | Frame 62: Moving Queen from central guard post to back rank opens two flight squares for Black's King[cite: 168]. |
+
+---
+
+### Group B: Horizon, Quiescence & Stopping-Short Detectors
+
+| Rule ID | Source Reference | Applicable Modes | Required Inputs | Deterministic Detection Logic / Pseudocode (`[PROPOSED-ENGINEERING]`) | Output Fault & Motif Tags | Yusupov Scoring Effect | Limitations & Edge Cases | Representative Example |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **RULE-HOR-01** (`Odd-Ply Own-Move Termination`) | Kavutskiy Video 7 (`pzhiqSyv8v4`)[cite: 123, 179]; Heisman *Quiescence*[cite: 49, 50] | Standard, Find the Win, Deep Calc | User leaf node $L$, `ShadowMailbox64(L)`, `SF17` at $L$ | `L.plyDepth % 2 == 1` (user ended line on own move) AND opponent has forcing reply $m_{\text{opp}}$ (`isCheck || SEE(capture) >= 0 || attacksUndefended`) with $\Delta E \le -140\text{ cp}$[cite: 179]. | `ODD_PLY_OWN_MOVE_TERMINATION`, `PREMATURE_QUIESCENCE_STOP` | Forfeits terminal continuation points ($1\text{--}2\text{ pts}$)[cite: 160, 179]. | Exempt in *Make the Next Move* 1-ply mode (`VOLOKITIN_MAKE_NEXT_MOVE`)[cite: 163]. | User stops at `2.exf5` claiming a piece win, missing `2...Bc5+` or `2...Qxd5` on ply 4[cite: 13, 49, 179]. |
+| **RULE-HOR-02** (`Non-Quiescent Leaf Stop`) | Kavutskiy Video 7 & 8[cite: 123, 179]; Heisman[cite: 49, 50] | Standard, Find the Win | Leaf $L$, `SF17` depth 1 vs. depth 16 at $L$ | At leaf $L$, `abs(SF17_Depth16(L) - SF17_Depth1(L)) >= 120 cp` OR `count_en_prise_pieces(L) >= 1`[cite: 49, 179]. | `PREMATURE_QUIESCENCE_STOP` | Deducts leaf verification credit ($1\text{ pt}$)[cite: 160]. | Note (`ERR-02`): Uses `go depth 1` vs. `go depth 16` + SEE check, not non-existent `go qsearch`. | Stopping after a capture when a counter-capture or discovered check remains active[cite: 123, 179]. |
+| **RULE-HOR-03** (`Optimistic Stopping Short — Trapped Capturer`) | Kavutskiy Video 8 (`aFsELcwDBB0`)[cite: 179] | Standard, Blunder Studio | Leaf $L$ after material-winning capture | At leaf $L$, `MaterialDelta(root -> L) >= +100 cp`, user tags `+/-` or `+-`, but capturing piece on `L.toSq` has `safeRetreatSquares == 0` and is trapped/pinned at ply $L+1..L+2$ ($\Delta E \le -150\text{ cp}$)[cite: 179]. | `OPTIMISTIC_STOPPING_SHORT` | $0\text{ pts}$ on branch[cite: 160, 179]. | Requires 2-ply lookahead from $L$ to detect piece trapping[cite: 179]. | Grabbing a `b2`/`b7` pawn with the Queen or Rook and halting before `...Ra8`/`Rb1` traps it[cite: 164, 179]. |
+| **RULE-HOR-04** (`Pessimistic Fear-Based Pruning`) | Kavutskiy Video 8 (`aFsELcwDBB0`)[cite: 179]; Toth[cite: 122, 123] | Standard, 3-6-9 Mode | User `VariationTreeDAG`, `SF17` PV | User adds optimal root candidate $M^*$ (`SF17_BestMove`) to tree, adds scary opponent reply $R$ at ply 2 (`isCheck || entersUserHalf`), stops expanding $M^* \to R$ at ply 2, and commits inferior root move $M_{\text{alt}}$ ($\Delta E \le -80\text{ cp}$), while refutation $C$ at ply 3 ($M^* \to R \to C$) wins ($\ge +120\text{ cp}$)[cite: 179]. | `PESSIMISTIC_FEAR_PRUNING` | Awards $0\text{ pts}$ for root choice, logs high diagnostic priority in `Comp 5`[cite: 179]. | Only detectable when the user explicitly logs the rejected branch $M^* \to R$ in `Comp 1` before switching[cite: 179]. | Rejecting a winning break because of an opponent check at ply 2 that is refuted by a quiet interposition at ply 3[cite: 179]. |
+| **RULE-HOR-05** (`Lenderman Post-Promotion Horizon Stop`) | Lenderman Video 19 (`8Do7q9HsJCA`)[cite: 176]; Müller `MP_PR_001`[cite: 174] | Endgame, Standard | User leaf $L$ where `uciMove` has promotion suffix | `isPromotion(L.uciMove) == true` AND `L.childrenIds.length == 0` AND opponent has a post-promotion check, skewer (`MP_PR_002`), or counter-promotion with check within 3 plies ($\Delta E \le -150\text{ cp}$)[cite: 174, 176]. | `POST_PROMOTION_HORIZON_STOP` | Forfeits endgame race points[cite: 160, 176]. | Exempt if promotion delivers immediate checkmate (`#`)[cite: 176]. | Queening first in a mutual race but stopping before the opponent queens with check or skewers King and Queen (Grigoriev `3.Kg3!`)[cite: 174, 176]. |
+
+---
+
+### Group C: Candidate Generation, Impulsiveness & Tree-Management Detectors
+
+| Rule ID | Source Reference | Applicable Modes | Required Inputs | Deterministic Detection Logic / Pseudocode (`[PROPOSED-ENGINEERING]`) | Output Fault & Motif Tags | Yusupov Scoring Effect | Limitations & Edge Cases | Representative Example |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **RULE-CAND-01** (`Ramesh Obvious-Move Impulsiveness`) | Ramesh Book[cite: 156] & Video 11 (`-U-OLcZBkR4`)[cite: 121, 179]; Naroditsky Video 3[cite: 178] | Standard, Blunder Studio | `Maia-3` root policy, `thinkTimeMs`, `candidateRootIds` | `P_Maia3(userMove | root, userElo) >= 0.45` AND `userMove != SF17_BestMove` AND `Eval(SF17_BestMove) - Eval(userMove) >= 120 cp` AND (`candidateRootIds.length == 1` OR `thinkTimeMs < 10000`)[cite: 128, 129, 178, 179]. | `IMPULSIVE_OBVIOUS_BLUNDER`, `PAWN_LEVER_BREAK` | $0\text{ pts}$[cite: 160]. | Pre-commit quarantine guard fires once if `thinkTimeMs < 10s` and `candidates == 1`[cite: 179]. | Playing an automatic recapture when an intermediate check or `CCTP` pawn break wins[cite: 129, 179]. |
+| **RULE-CAND-02** (`Bilalić Einstellung Fixation Trap`) | Bilalić et al. (2008a/b)[cite: 41, 42]; Aagaard *Candidates*[cite: 157] | Standard, Find the Win | `SF17` MultiPV, `Maia-3` policy, user tree | Position has a familiar multi-move motif $M_{\text{familiar}}$ ($P_{\text{Maia3}} \ge 0.35$, e.g., 5-move smothered mate or standard sacrifice) that either takes $\ge 2$ moves longer than a shorter mate $M^*$ or fails to a hidden defense, and user spends $\ge 80\%$ of tree nodes on $M_{\text{familiar}}$[cite: 41, 42, 60]. | `EINSTELLUNG_FIXATION_TRAP` | `1 consolation point` if $M_{\text{familiar}}$ still wins slowly; $0\text{ pts}$ if refuted[cite: 41, 160]. | Without webcam eye-tracking, relies on cursor hover / tree-node allocation on motif squares[cite: 42, 60]. | Bilalić smothered-mate paradigm (`f7, g8, g5` vs. faster mate on `b2, h6, h7, g7`)[cite: 41, 42]. |
+| **RULE-CAND-03** (`Heisman / Naroditsky Hope Chess Trap`) | Heisman *Real Chess*[cite: 47, 48]; Naroditsky Video 5 (`Ytkf3qZTj74`)[cite: 178] | All modes | `SF17` best reply $R^*$, `Maia-3` blunder reply $B$ | User plays $M$ where `Eval(M -> Maia3_Blunder_B) >= Eval(root) + 200 cp`, BUT against `SF17_BestReply` $R^*$, `Eval(M -> R^*) <= Eval(root) - 100 cp` and user did not log $R^*$ in tree[cite: 47, 178]. | `HOPE_CHESS_TRAP_ATTEMPT` | $0\text{ pts}$[cite: 160, 178]. | Contrast with a *Sound Conditional Trap* where `Eval(M -> R^*) >= Eval(root) - 15 cp` (rewarded)[cite: 178]. | Playing a dubious threat hoping the opponent misses the refutation[cite: 47, 178]. |
+| **RULE-CAND-04** (`Toth Passive Retreat & Coward Pawn Bias`) | Toth *Amateur's Mind*[cite: 122, 123, 130]; Naroditsky Video 4[cite: 178] | Standard, Blunder Studio | `userMove` vector direction, `SF17` null-move threat | User plays a backward piece retreat ($\Delta\text{rank} < 0$ for White) or unprovoked flank pawn push (`a3/h3/a6/h6`) when `SF17` shows opponent had no executable threat (`NullMove_Eval_Drop < 30 cp`) AND an active forward/central move gains $\ge 85\text{ cp}$[cite: 122, 123, 130, 178]. | `PASSIVE_RETREAT_BIAS`, `PAWN_HOOK_TARGET` | $0\text{ pts}$ (or `1 consolation point` if playable)[cite: 130, 160]. | Must verify via null-move search that the feared threat (e.g., `...Bg4`) was genuinely harmless[cite: 122, 123, 130]. | Retreating an attacked Knight or playing `h3` out of vague fear instead of calculating a forward counter-attack[cite: 122, 123, 130]. |
+| **RULE-CAND-05** (`Panchanathan Circular Branch Thrashing`) | Panchanathan Video 13 (`SRrC1n2OqZg`)[cite: 180]; Aagaard[cite: 76]; Tisdall *Elmer Fudd*[cite: 158] | Standard, 3-6-9 Mode | `branchSwitchCount`, node timestamps | `branchSwitchCount >= 3` between Root Candidate A and Root Candidate B without attaching a `userDeclaredEval` or opponent refutation leaf to either branch, OR re-traversing an identical refuted sacrifice $\ge 3$ times[cite: 76, 158, 180]. | `CIRCULAR_BRANCH_THRASHING` | Telemetry warning in `Comp 5` (no base point deduction if final tree is complete)[cite: 160, 180]. | Measures process efficiency rather than move correctness[cite: 180]. | Bouncing between Candidate A and Candidate B for 8 minutes without closing either branch[cite: 180]. |
+| **RULE-CAND-06** (`Kraai 3-6-9 Ghost-Chasing Self-Sabotage`) | Kraai Video 15 (`oVoU2aWF6Rc`)[cite: 123, 180]; Aagaard[cite: 76]; Ramesh[cite: 156] | `KRAAI_3_6_9_CLASSICAL` | `snapshots369` (`M_3`, `M_6`, `M_9`) | `M_3 == SF17_BestMove` (or `M_6 == SF17_BestMove`), but final committed move `M_9 != SF17_BestMove` with `Eval(M_9) <= Eval(M_6) - 100 cp` and no valid refutation of `M_6` exists[cite: 76, 156, 180]. | `GHOST_CHASING_SELF_SABOTAGE` | Graded on final move `M_9`, flagged in `Comp 5` 3-6-9 trajectory[cite: 180]. | Only active when 3-6-9 checkpoint snapshots are recorded[cite: 180]. | Finding `19...Rxc8!` at minute 3, then seeing "ghosts" and switching to a losing move at minute 9[cite: 156, 180]. |
+
+---
+
+### Group D: Tactical Geometry, Move-Order Inversion & Defensive Resource Detectors
+
+| Rule ID | Source Reference | Applicable Modes | Required Inputs | Deterministic Detection Logic / Pseudocode (`[PROPOSED-ENGINEERING]`) | Output Fault & Motif Tags | Yusupov Scoring Effect | Limitations & Edge Cases | Representative Example |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **RULE-TACT-01** (`Bartholomew Dual-Camp LPDO Type-1 & Type-2`) | Bartholomew Video 6 (`Ao9iOeK_jvU`)[cite: 118, 178]; Heisman[cite: 48, 49]; Finegold[cite: 121] | All modes | `ShadowMailbox64` attacker/defender graph | `LPDO_Type1 = {sq : piece != K && def == 0}`; `LPDO_Type2 = {sq : att >= def >= 1 || (def == 1 && defPiece == Q)}`[cite: 118, 178]. Triggers when `|LPDO(opp)| >= 2` (or `1 + exposedKing`) and user misses a double-attack fork ($\Delta E \ge 150\text{ cp}$), OR user leaves `|LPDO(user)| >= 2` allowing opponent fork[cite: 178]. | `CANDIDATE_OMISSION_BLUNDER`, `LPDO_TYPE_1_UNDEFENDED`, `LPDO_TYPE_2_BARELY_GUARDED_OR_QUEEN_DEFENDED` | $0\text{ pts}$[cite: 160, 178]. | Must verify via SEE that the double-attack square itself is safe or checks the King[cite: 178]. | *Topalov–Anand* 2010 Game 8: spotting loose `Rc8` to play `23.Ne4! Rxc1 24.Nd6+!`[cite: 176]; Queen fork on two loose minor pieces[cite: 178]. |
+| **RULE-TACT-02** (`Aagaard / Fischer / Bryan Smith Zwischenzug`) | Aagaard Tech 6[cite: 75, 157]; Fischer *60 Memorable*[cite: 66, 164]; Bryan Smith Video 23[cite: 176] | All modes | Capture chain at ply $t-1$ on `sq_X`, `SF17` PV | At ply $t-1$, capture occurs on `sq_X`. Default recapture `m_auto = (*xsq_X)` has $P_{\text{Maia3}} \ge 0.40$, but `SF17_BestMove` is an intermediate check or threat `m_z != (*xsq_X)` followed by resolving `sq_X` at ply $t+2$, with `Eval(m_z) - Eval(m_auto) >= 120 cp`[cite: 157, 164, 176]. | `MISSED_OPPONENT_INTERMEZZO` / `MOVE_ORDER_INVERSION_FAULT`, `ZWISCHENZUG_CHECK_OR_THREAT` | Awards `1 consolation point` if user played immediate recapture in an attacking combo; $0\text{ pts}$ if defensive blunder[cite: 160]. | Covers both offensive zwischenzugs (Fischer `23.Nh6+!`, `19.Rf6!`) and defensive `HDR-01` checks[cite: 159, 164]. | *Fischer–Benko* 1963: `18.Bxd4 cxd4 19.Rf6!` blocking `...f5!` before `20.e5`[cite: 164]. |
+| **RULE-TACT-03** (`Leitão / Hendriks / Shankland Move-Order Inversion`) | Leitão (`24.Nxg7!`)[cite: 44]; Hendriks Ch. 1–2[cite: 172]; Shankland Rule[cite: 114, 115]; Bryan Smith Video 23[cite: 176] | Standard, Find the Win | User tree moves $(M_1, M_2)$ vs. `SF17` PV $(M_2, M_1)$ | User calculates or plays `[M_1, opp, M_2]` (or discovers motif $M_2$ at ply 3 of branch $M_1$), where `[M_1, opp, M_2]` fails to an opponent defense ($\Delta E \le -95\text{ cp}$), while inverted root order `[M_2, opp', M_1]` wins[cite: 44, 129, 172, 176]. | `MOVE_ORDER_INVERSION_FAULT` / `MISSED_RETROACTIVE_ROOT_INVERSION`, `SHANKLAND_RULE_CANDIDATE` | Awards **`1 consolation point`** per Yusupov *Evolution 1* Ex. 9-7 & *Build Up 1* Ex. 22-3[cite: 160]. | Exact set-equality check on user moves `{M_1, M_2}` at plies 1 & 3 vs. `SF17` plies 1 & 3[cite: 160, 176]. | Kotov/Flohr: playing `24.Nxg7!` at move 1 instead of `24.b5 Bxb5 25.Nxg7`[cite: 44]; Hendriks Ex. 5: `1.Nxc6! Bxc6 2.Qd4!` instead of `1.Qe3 Nxd4!`[cite: 172]. |
+| **RULE-TACT-04** (`Dvoretsky Hidden Opponent Resources HDR-01..05`) | Dvoretsky *ROR*[cite: 76, 159]; Hellsten Video 21[cite: 176]; Ramesh[cite: 121, 156] | Resource Hunt, Standard | `SF17` defense $r^*$, `Maia-3` prior $P_{\text{Maia3}}(r^*)$ | User attacks assuming cooperative reply ($P_{\text{Maia3}} \ge 0.45$), missing opponent resource $r^*$ ($P_{\text{Maia3}}(r^*) \le 0.12$, $\Delta E \ge 150\text{ cp}$) in 5 classes: `HDR-01` Intermediate Check, `HDR-02` Stalemate Sanctuary / Rabid Piece, `HDR-03` Fortress, `HDR-04` Counter-Sacrifice ($\text{SEE} \le -200\text{ cp}$), `HDR-05` Unpinning / Cross-Pin, or Central King Walk (`20...Kf6!`)[cite: 120, 125, 159, 176]. | `MISSED_OPPONENT_DEFENSIVE_RESOURCE`, `PROPHYLACTIC_KING_WALK`, `EMERGENCY_EXIT_BAILOUT` | Deducts defensive sub-variation points ($1\text{--}1.5\text{ pts}$); $0\text{ pts}$ in Resource Hunt mode[cite: 83, 84, 160]. | `HDR-03` Fortress detection requires comparing shallow `SF17` ($d=8$) against deep `SF17` ($d \ge 24$) or tablebase[cite: 159, 171]. | *Vallin–Nielsen* rabid rook `2...Rg2+!! 3...Rf1+!!`[cite: 159]; *Taimanov–Vorotnikov* `21...Nf3+!!`[cite: 159]. |
+| **RULE-TACT-05** (`Hellsten / Shankland Taboo-Square & "Do It Anyway"`) | Hellsten Video 21 (`NLhqfNafhs0`)[cite: 176]; Shankland *GMT1* Ch. 1[cite: 171]; Aagaard Tech 7[cite: 157] | Standard, Find the Win | `SF17` best move $m^*$ onto square $sq$ | `SF17_BestMove` $m^*$ places a piece on an enemy-controlled square $sq$ where $\text{SEE}(m^*) < 0$ at ply 1 and $P_{\text{Maia3}}(m^*) \le 0.15$, but capturing on $sq$ loses to a pin, overload, or mate at ply 2–3 ($\Delta E \ge 150\text{ cp}$)[cite: 157, 171, 176]. | `TABOO_SQUARE_FILTERING_ERROR`, `OVERLOADED_DEFENDER` | $0\text{ pts}$ if missed[cite: 160, 176]. | Directly trains Shankland's *"What happens if I do it anyway?"* rule[cite: 171]. | *Krajina–Kozul* `13...Ba3!!`[cite: 157]; *Gormally–Sutovsky* `33...Ng3+!!`[cite: 157]. |
+| **RULE-TACT-06** (`Ramesh 3-Piece Shelter Demolition`) | Ramesh Video 12 (`dxeHWlZtCyw`)[cite: 179]; Tal *Force-Density* `TAL-HEUR-001`[cite: 68, 167] | Standard, Find the Win | King-zone $4\times 4$ attacker/defender counts | `countAttackers(oppKingZone) >= 3` AND `countMinorDefenders(oppKingShelter) == 0` AND `SF17_BestMove` is a demolition sacrifice on `{f7,g7,h7,f2,g2,h2}` ($\Delta E \ge 140\text{ cp}$), which user misses[cite: 167, 179]. | `CANDIDATE_OMISSION_BLUNDER`, `THREE_PIECE_SHELTER_DEMOLITION` | $0\text{ pts}$ on root if sacrifice is unique win[cite: 160, 179]. | Combines Ramesh's *"3 pieces: sacrifice 1, mate with 2"* rule with Tal's 2-tempo sector force count[cite: 167, 179]. | Sacrificing `24.Bxf7!` or `18...Bxg2!` when 3 attackers face a bare King shelter[cite: 179]. |
+
+---
+
+### Group E: Positional, Structural & Technical Conversion Detectors
+
+| Rule ID | Source Reference | Applicable Modes | Required Inputs | Deterministic Detection Logic / Pseudocode (`[PROPOSED-ENGINEERING]`) | Output Fault & Motif Tags | Yusupov Scoring Effect | Limitations & Edge Cases | Representative Example |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **RULE-POS-01** (`Shankland 5 Pre-Commit Pawn Checks`) | Shankland *Small Steps* `PRS-SHANKLAND-01A..E`[cite: 79, 80, 161]; Seirawan Video 25[cite: 177]; Bronstein `BRON-STRAT-001`[cite: 167] | Standard, Make Next Move | Candidate move is non-capture pawn push $p_{\text{from}} \to p_{\text{to}}$ | Triggers when user pushes a pawn causing $\Delta E \le -85\text{ cp}$ via any of Shankland's 5 predicates: **(1A)** Artificial isolation past rank 4; **(1B)** Surrendering critical outpost (`c4/d5/f5`) or leaving backward neighbor hole; **(1C)** Self-blocking own Bishop ray or King path; **(1D)** Advancing castled shelter pawn past rank 3 with open center and unfavorable sector piece ratio; **(1E)** Creating a fixed `Hook` (`b4/g6/h6`) unable to push past enemy lever[cite: 161, 167, 177]. | `IRREVERSIBLE_PAWN_IMPULSE_FAULT`, `PAWN_HOOK_TARGET` | $0\text{ pts}$[cite: 160, 161]. | Automatically checks Shankland's override exceptions (locked center, `6-to-0`/`2-to-0` piece ratio, or immediate `...d5` liquidation)[cite: 161]. | *Melkumyan–Firat* `10.d6? Re8!` (1A); *Sengupta–Shankland* `13...e5?` (1B); *Tiviakov–Sanchez* `16...f6?` (1C); *Kasparov–Spassky* `33.g4?!` (1D); *Shankland–Gareyev* `13...b4?` (1E)[cite: 161]. |
+| **RULE-POS-02** (`Shankland Doubled-Pawn Intermediate Attacker Elimination`) | Shankland *Small Steps* Ch. 13 `PRS-SHANKLAND-02A`[cite: 80, 106, 107, 108, 161] | Standard, Resource Hunt | Impending capture `Bxg6/Rxf6`, outpost Knight `Ng5/f5` | Attacker threatens `Bxg6 hxg6` + `Qh4` mating battery aided by outpost `Ng5` (which can no longer be kicked by `...h7-h6`). `SF17_BestMove` is an intermediate piece move (`20...Bf4!`, $P_{\text{Maia3}} < 0.12$) challenging `Ng5` before the battery completes[cite: 106, 107, 108, 161]. | `MISSED_OPPONENT_DEFENSIVE_RESOURCE`, `OUTPOST_ATTACKER_ELIMINATION` | Full 3-point credit in `Comp 2` requires finding `20...Bf4!` (or `22.d6!` emergency exit)[cite: 106, 107, 161]. | Flagship worked example of the Phase 2 book-extraction pipeline[cite: 106, 107, 108, 161]. | *Dreev–Jakovenko* 2003: `20...Bf4!` refuting `20...b4? 21.Bxg6! hxg6 22.Qh4!`[cite: 80, 106, 161]. |
+| **RULE-POS-03** (`Aagaard Three Questions & Seirawan Space/Bad-Bishop`) | Aagaard *PP* `COMP3-Q1..Q3`[cite: 170] & Video 16[cite: 180]; Seirawan Videos 26 & 28[cite: 177] | Standard, Make Next Move | Mobility/scope graph, null-move threat, bishop color | In non-forcing middlegames: **(Q1/Space)** User misses 3–5 ply equal-material sequence conquering a 5th/6th-rank outpost (`FocalSquareConquestAuditor`); **(Q2)** User moves active piece while `WorstPiece` (mobility $\le 2$, `Biting on Granite`) has a reroute gaining $\ge 80\text{ cp}$; **(Q3)** User ignores opponent null-move threat; **(Bad Bishop)** User locks central chain before extricating Bishop or trades active Knight for opponent's bad Bishop[cite: 170, 177, 180]. | `WORST_PIECE_NEGLECT` / `BAD_BISHOP_BAILOUT_OR_SELF_LOCK`, `BITING_ON_GRANITE`, `FOCAL_SQUARE_OUTPOST_CONQUEST` | Full root weight ($2\text{--}4\text{ pts}$) in positional exercises per Yusupov Pattern C[cite: 160, 170]. | Never triggers dogmatic lectures in tactical positions (enforcing Hendriks's guardrail)[cite: 172]. | *Vaulin–Prandstetter* `...Bd7-e8-g6-e4`[cite: 170]; *Radjabov–Svidler* `11...Bh6!`[cite: 173]. |
+| **RULE-POS-04** (`Fischer Clarity & Gelfand/Carlsen Zero-Counterplay`) | Fischer *60 Memorable* `FISCHER_COMP4`[cite: 66, 85, 164]; Gelfand `GELFAND_RULE_001`[cite: 69, 165]; Carlsen Video 30[cite: 177]; Shereshevsky `RULE-DNH-001`[cite: 173] | Clarity Conversion, Standard | `SF17` MultiPV, `Maia-3` 6-ply rollout | Side to move is winning ($+150\text{ to }+450\text{ cp}$). Candidate $m_{\text{messy}}$ and $m_{\text{clean}}$ both win objectively, or $m_{\text{clean}}$ accepts a controlled centipawn drop (e.g., $+350 \to +210\text{ cp}$ via Queen trade in *Gelfand–Wang Yue*)[cite: 165], where `Maia3_Rollout_Blunder_Prob(m_messy) > 0.35` and `Win_Prob(m_clean) >= 0.88` with zero opponent counterplay[cite: 85, 164, 165, 177]. | `IMPATIENT_CASH_IN_COUNTERPLAY_FAULT`, `FISCHER_FORCING_CLARITY_LIQUIDATION`, `GELFAND_ZERO_COUNTERPLAY_CLAMP` | Full credit for $m_{\text{clean}}$; `1 consolation point` for $m_{\text{messy}}$ if user failed to refute all opponent counter-checks[cite: 160, 164, 165]. | Also detects impatient pawn breaks in a risk-free squeeze (`CarlsenPositionalSqueezeAuditor`)[cite: 173, 177]. | *Fischer–Keres* 1959 `34.Qh4!`; *Smyslov–Fischer* 1959 `45...Bxf8!`; *Gelfand–Wang Yue* `48.Rh8!!`[cite: 164, 165]. |
+| **RULE-POS-05** (`Kasparov Critical Moment Decay & Seirawan Petite Burst`) | Kasparov *Predecessors* `COMP_4_CRITICAL_MOMENT_DECAY`[cite: 67, 68, 166]; Gelfand `STD_TR_01..04`[cite: 165]; Seirawan Video 27[cite: 177]; Ramesh[cite: 156, 179] | Standard, Make Next Move | Development lead, king castling status, `SF17` PV | Attacker holds peak dynamic initiative (`devLead >= 2` or opponent King uncastled or material sacrificed), and plays a slow consolidating/prophylactic move or premature pawn recovery (`14.Bxe4?!`), allowing opponent consolidation in 1–2 plies ($\Delta E \le -100\text{ cp}$), missing a 2–4 move forcing burst (`Petite Combination`) or pawn ram (`e4!/f6!/d5!`)[cite: 165, 166, 177, 179]. | `CRITICAL_MOMENT_INITIATIVE_DECAY`, `PETITE_COMBINATION_BURST` | $0\text{ pts}$[cite: 160, 166]. | Complemented by Cordova's **Blurry-Horizon Hierarchy** (`King Safety > Activity > Material`, Video 18) when user grabs toxic material under fire[cite: 180]. | *Kasparov–Petrosian* 1981 `35.Qf6+??` instead of `35.f6!` (met by `36...Qe7!!`)[cite: 166]; *Paulsen–Morphy* `16.Ra2?`[cite: 166]. |
+
+---
+
+## 03 / The 13 Endgame Tabiya Anchors, Counting Algorithms & 1-Ply Fault Detectors (`Comp 2` & `Comp 3`)
+
+When `Comp 1` / `Comp 2` reaches any of the 13 theoretical endgame anchors below (`books-extractors/dvoretsky_endgame_pedagogical_specifications.md`[cite: 162], `de_la_villa_endgame_pedagogical_fault_specifications.md`[cite: 169], `pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md`[cite: 175], `m_ller_pajeken_pedagogicalrulespec_extraction.md`[cite: 174]), `Comp 2` halts raw tree expansion, evaluates the node deterministically via the exact mathematical predicate, and triggers the corresponding Socratic prompt if misjudged[cite: 76, 162]:
+
+| Tabiya / Rule ID | Source Citation | Material Signature & Symbolic Piece-Placement Predicate | Mathematical Counting Algorithm (`Comp 2` / `Comp 3`) | Common 1-Ply Amateur Blunder Detected |
+| :--- | :--- | :--- | :--- | :--- |
+| **END-01** (`Key Squares & Rook-Pawn Corner`) | Dvoretsky `SPEC_01` (pp. 18–20)[cite: 162]; Denby Video 24[cite: 176]; De la Villa `FAULT_10`[cite: 169] | `K+P vs K`: Non-rook pawn $f_P \in [2..7]$ at $r_P \le 4 \implies K_{\text{sq}} = \{(f_P \pm 1, r_P+2), (f_P, r_P+2)\}$; at $r_P = 5 \implies K_{\text{sq}} = [f_P-1..f_P+1] \times [6,7]$. Rook pawn $f_P \in \{1,8\} \implies K_{\text{sq}} = \{b6,b7\}$ or $\{g6,g7\}$[cite: 162, 176]. | Compare Chebyshev distance $d_\infty(s_{KW}, k_{\text{far}})$ vs. $d_\infty(s_{KB}, k_{\text{far}})$ to the key square farthest from the defending King[cite: 162]. | `COMP2_FAULT_10`: Retreating King (`1.Kf2??`) to defend a doomed pawn instead of pushing it (`1.f4!`) to deny the attacker a 5th-rank key-square capture[cite: 162, 169]. |
+| **END-02** (`Opposition Variants & Reserve Tempi`) | Dvoretsky `SPEC_02` (pp. 20–26, 136–139)[cite: 162]; De la Villa `PAT_11`, `PAT_12`, `FAULT_01..03`, `05`[cite: 169] | `K+Ps vs K+Ps`: Direct ($d=2$), Distant ($d \in \{4,6\}$ on major line), and Diagonal opposition bridge. Blocked knight-pawn tabiya `Pa4, Pc4 vs Pb6` with `Kb5 vs Kb7` is `DRAW` unless shifted 1 file central or $\ge 1$ reserve tempo (`Pa3`) exists[cite: 162]. | Preserve 2nd-rank pawns (Steinitz's Rule)[cite: 162, 169]; never spend reserve pawn tempi before Kings reach maximum confrontation (`Zamarbide–Benitez` `35.g4?`)[cite: 169]; apply Bird's Colour Rule in `g+h vs h`[cite: 169]. | `FAULT_01`: Diagonal opposition with transition square blocked by own pawn (`49.Kf2?`)[cite: 169]; `FAULT_02`: Direct instead of distant opposition (`Firouzja–Carlsen` `69.Kc3??`)[cite: 169]; `FAULT_05`: Premature reserve tempo burn[cite: 169]. |
+| **END-03** (`Mined Squares & Triangulation`) | Dvoretsky `SPEC_03` (pp. 29–44)[cite: 162]; De la Villa `PAT_13`[cite: 169]; Denby Video 24[cite: 176] | Reciprocal zugzwang pairs $(u_W, v_B) \in E_{\text{corr}}$. Triangulation works iff Attacker has $\ge 2$ mutually adjacent reserve squares touching the primary corresponding squares while Defender has $\le 1$ (or disconnected squares like `b8/d8` in *Fahrni–Alapin*)[cite: 162, 169]. | Bipartite neighborhood propagation on $G_{\text{corr}}$; execute 3-cycle $(s_1 \to s_2 \to s_3 \to s_1)$ to lose 1 tempo and flip `STM`[cite: 162, 169, 176]. | Stepping onto the mined square first or taking direct opposition when "anti-opposition" is required (*Grigoriev* 1-35)[cite: 162]. |
+| **END-04** (`Rule of the Square, Floating Square & Réti`) | Dvoretsky `SPEC_04` (pp. 46–56)[cite: 162]; De la Villa `PAT_09`[cite: 169]; Müller `MP_KPI_002`[cite: 174] | Single pawn: $r_{\text{eff}} = \max(3, r_P)$, caught iff $d_\infty(s_{KB}, (f_P, 8)) \le 8 - r_{\text{eff}} + \mathbb{I}(\text{STM}=B)$[cite: 162, 176]. Two separated pawns on rank $r$ with $\Delta f = \vert{}f_1 - f_2\vert{}$: **Studenecki's Floating Square** promotes alone iff $r + \Delta f \ge 8$; if $r + \Delta f < 8$ and $\Delta f = 3$ (2 files between), King captures both[cite: 162, 169]. | If King is 1–2 tempi outside the square, check **Réti's Dual-Threat Diagonal** ($\Delta T_{\text{Reti}} = -k$ tempi gained by threatening own passed pawn)[cite: 162, 174]. | Trading into a pawn race overlooking that opponent's separated pawns satisfy $r + \Delta f \ge 8$ (*Stoltz–Nimzowitsch*)[cite: 162, 169]. |
+| **END-05** (`Dvoretsky–Bähr Blocked Rook-Pawn Tempo Count`) | Dvoretsky `SPEC_05` (pp. 103–113)[cite: 162]; De la Villa `PAT_01` (pp. 181–184)[cite: 169] | Blocked rook pawns (`Wa` at $r_{Wa}$, `Ba` at $r_{Wa}+1$) + extra White passer at $(f_P, r_P)$, $f_P \in [4..8]$[cite: 162]. | 1. If $r_{Wa} \ge 5$ (`a5/a6`) $\implies \text{WIN}$[cite: 162, 169].<br>2. Key diagonal `c8-h3`: $r_{\text{diag}}(f_P) = 11 - f_P$[cite: 162].<br>3. $T_W = \max(0, r_{\text{diag}}(f_P) - r_P) + I_{\text{front}}$ ($+1$ if King in front of pawn, canceled if boxed in on `h`-file)[cite: 162].<br>4. $T_B = 4 - r_{Wa}$ (`a3/a4` $= +1$, `a2/a3` $= +2$)[cite: 162].<br>5. $\text{WIN} \iff T_W - T_B \ge 1$[cite: 162]. | Stepping beside the passed pawn instead of in front ($-1$ tempo) or misjudging liquidation into the pawn ending (*Matanovic–Botvinnik* 1969)[cite: 162]. |
+| **END-06** (`Maizelis Position, Protected Passer & g3-g4 Break`) | Dvoretsky `SPEC_06` (pp. 143–153)[cite: 162]; De la Villa `PAT_02..08`, `FAULT_06..09`[cite: 169] | (a) **Maizelis (`f+h vs h`):** `Ke4, Pf5, Ph4 vs Ke2, Ph2` is reciprocal zugzwang (`White to move loses` via `3.Kf2 Kd3!! 4.Kf3 h3!`)[cite: 162].<br>(b) **Protected Passer (`PAT_02`):** Draws iff defender's pawn is at most **1 file outside** the promotion square[cite: 169]. | In `Vaganian–Sunye Neto`, meet Black's King on rank 4 with direct opposition if Black's pawn is on `h6/h4`, and anti-opposition if on `h5`[cite: 162]. | `FAULT_06`: Careless `...g5?` against `g3, h4` triggering the poisonous `g4!` counter-breakthrough[cite: 169]; `FAULT_07`: Overextending `a4-a5?` into `...a6!/...b6!`[cite: 169]; `FAULT_09`: Queen trade into sealed board with 0 King entry files[cite: 169]. |
+| **END-07** (`Queen vs. 7th-Rank Pawn & Pawn Races`) | Dvoretsky `SPEC_07` (pp. 60–71, 613–616)[cite: 162]; Müller `MP_PR_001..002`[cite: 174]; De la Villa `FAULT_11`[cite: 169] | `Q vs P on 7th/2nd`: Pawn on `{b, d, e, g}` $\implies \text{WIN}$; Pawn on `{a, c, f, h}` $\implies \text{DRAW}$ (stalemate corner) unless attacking King is within 1–2 steps of mating zone (plus $+1$ tempo if defending King must cross queening square `c1/f1`)[cite: 162]. | Check 7 race outcomes: control of queening square, promotion with check ($\Delta T_{\text{check}} = -1$ move if no umbrella pawn), Q vs P on 7th, skewer check (`Grigoriev 3.Kg3!`), mate, forced Q trade, or full Q ending[cite: 162, 174]. | `FAULT_11`: Stepping onto a promotion-check line or missing King check-evasion onto the rook file (`55...Ka6!`)[cite: 169]. |
+| **END-08** (`King Bodycheck / Shouldering & Zigzag`) | Dvoretsky `SPEC_08` (pp. 82–89, 330–336, 421–424)[cite: 162]; De la Villa `PAT_06`, `FAULT_04`[cite: 169]; Müller `MP_KPI_001`[cite: 174] | When $\vert{}r_A - r_B\vert{} > \vert{}f_A - f_B\vert{}$, King has lateral file slack $\Delta_{\text{slack}} = \vert{}r_A - r_B\vert{} - \vert{}f_A - f_B\vert{}$ at $0$ tempo cost to occupy squares at distance $1$ from the enemy King (`Bodycheck`), adding $\Delta T_{\text{bodycheck}} = +1\text{ to }+2$ tempi to enemy path[cite: 162, 174]. | Select shortest Chebyshev path that minimizes enemy disjoint shortest paths (or zigzags off check lines)[cite: 162, 169, 174]. | `FAULT_04`: Taking routine frontal opposition (`52...Kf6?`) instead of a path-blocking bodycheck (`52...Ke6!` in *Glek–Lerner* or `1.Ke6! Kc3 2.Kd5!` in *Schlage–Ahues*)[cite: 162, 169]. |
+| **END-09** (`Rook vs. Pawns: 4th/5th-Rank Cutoff & Separation`) | Dvoretsky `SPEC_09` (pp. 327–347, 420–421)[cite: 162]; Van Perlo `COMP4_PED_02`[cite: 175] | (a) **Rank Cutoff:** Rook on rank 5 (vs. Black pawn $\ge 5$) or rank 4 (vs. White pawn $\le 4$) with enemy King cut off $\implies \text{AUTO WIN}$[cite: 162].<br>(b) **Connected Pawns:** Win/draw once both reach 6th rank (or 7th+5th) via "changing the leader"[cite: 162].<br>(c) **Separated Pawns:** Lone Rook holds iff $F_{\text{between}} = \vert{}f_1 - f_2\vert{} - 1 \ge 4$ files[cite: 162]. | In `R vs P`, **first give check / cut off the enemy King, then bring the King**; marching the King on move 1 loses 1 tempo to shouldering (Van Perlo Diags. 798–805)[cite: 175]. | Pushing own passed pawn in `R+P vs R+P` instead of playing `1...Rc4!` / `1.Rg5!` to cut off the enemy King on the 3rd/4th rank (*Zhukova–Chelushkina* 2023)[cite: 162]. |
+| **END-10** (`Lucena, 3-File Side-Check Distance & Short/Long Side`) | Dvoretsky `SPEC_10` (pp. 350–360)[cite: 162]; Van Perlo `COMP2_EXCEPTION_01` (Diags. 284, 285, 1153)[cite: 175] | `R+P vs R (rank 6/7)`: Defender must place **King on Short Side** and **Rook on Long Side** with $\Delta f_R = \vert{}f_{RB} - f_P\vert{} \ge 4$ (at least 3 empty files between Rook and pawn)[cite: 162, 175]. Passive 8th-rank defense draws *only* against a knight pawn (`b/g`, Diag. 9-5) and loses against `{c,d,e,f}`[cite: 162]. | **Van Perlo Salvio Exception (Diag. 284):** With defending King on `h7` and pawn on `f7`, rear checks (`2...Re1+?`) lose by driving King to `f8`; must immediately switch Rook to long side (`2...Rc8! -> Ra8!`)[cite: 175]. **Rank 6 vs. 5 Exception (Diag. 285):** `4...Ra7+?` loses if attacking Rook is on `e6` (`5.Kf8!`), but draws if on `e5` (`5.Re7 Ra8`)[cite: 175]. | Leaving Rook on short side (`b8` vs `e6`, losing to triangulation `1.Kd6+! Kf6 2.Kd7!`)[cite: 162], or giving premature rear/lateral checks in Salvio/Miles–Benko[cite: 175]. |
+| **END-11** (`Philidor, Karstedt, Frontal Attack & Umbrella`) | Dvoretsky `SPEC_11` (pp. 361–376)[cite: 162]; Müller `MP_KPI_003`[cite: 174] | (a) **Philidor ($r_P=5, r_{KW}=5$):** Defending Rook on rank 6 until pawn pushes to 6th, then drop to rank 1[cite: 162].<br>(b) **Karstedt ($r_P=5, r_{KW}=6$):** Rear checks (`Re1!`) + King on short side (`Kf8-g7`) draws for `{c,d,e,f}` (loses for `b/g`, which require passive 8th-rank `Ra8`)[cite: 162].<br>(c) **Frontal Attack ($r_P=4$, 3 ranks separation):** Draws if $\Delta f_K \le 1$ for `{c,d,e,f}`, $\Delta f_K \le 2$ for `{b,g}`, $\Delta f_K \le 3$ for `{a,h}`, **provided defending King stays on rank 5/6** (stepping to rank 7/2 loses to `Kb6/Ka3`)[cite: 162]. | Check **Umbrella** shield (attacking King stepping in front/behind an enemy pawn to block vertical/lateral checks)[cite: 162, 174]. | Retreating defending King to 2nd/7th rank (`1.Ke2??` in *Kochiev–Smyslov* or `1.Kd3??` in *Tal–Zaitsev*) against frontal attack[cite: 162]. |
+| **END-12** (`Vancura, Kasparian, Steckner Bridge & Tarrasch Exception`) | Dvoretsky `SPEC_12` (pp. 376–393, 484–521)[cite: 162]; Van Perlo `COMP2_EXCEPTION_02` (Diag. 1133)[cite: 175]; Aagaard Video 17[cite: 180] | (a) **Vancura (`Ra8, Pa6 vs Rf6, Kg7`):** Lateral 6th-rank defense holds even with extra `h`-pawn or `3v3` kingside (*L'Ami* `6...Rb6!`)[cite: 162].<br>(b) **Steckner Bridge (`9-190`):** After `1.Kd4 Rxf2?`, `2.Rc7! Ra2 3.a7 Kf5 4.Kc4!!` (not `2.Rb7?`) wins via `Kb3 + Rc4+-a4`[cite: 162].<br>(c) **Kasparian (`9-63`):** Defending Rook oscillates `g3/h3` matching White King's 2nd-rank square color (`Light -> Rg3`, `Dark -> Rh3`)[cite: 162]. | **Van Perlo Dogmatic Tarrasch Exception (Diag. 1133 *Khodos–Polugaevsky*):** Do NOT play `1...Ra3?` behind `a6` before `a6-a7` is played, as it loses 3rd-rank lateral checking distance and allows `4.Kg6!` mating net; wait on `Rb3/Rc3`[cite: 175]. **One-Flank Reduction (`34.Nxa6!`):** Eliminate all pawns on one wing to force theoretical draw[cite: 171, 180]. | Grabbing `1...Rxf2?` instead of `1...g5!!` in the `a6 + 3v3` race[cite: 162], or playing `1...Ra3?` dogmatically behind `a6`[cite: 175]. |
+| **END-13** (`Minor-Piece, OCB, R vs B, Q vs R+P & Stalemate/Underpromotion`) | Dvoretsky `SPEC_13`[cite: 162]; Van Perlo `COMP2_TRAP_01..03`[cite: 175]; De la Villa `FAULT_12`[cite: 169]; Denby Video 29[cite: 177] | (a) **N vs RP:** Draws iff Knight touches any square in pawn's path except corner (`h2`)[cite: 162].<br>(b) **OCB (`Video 29`):** Draws if defending Bishop controls both passers on a single intersecting diagonal; attacker must avoid pushing pawns onto defender's Bishop color[cite: 162, 177].<br>(c) **SCB (Centurini):** "King behind King" draws iff shorter restraining diagonal has $\ge 4$ squares; loses on 3-square diagonal (`a6-c8` against `b6`)[cite: 162].<br>(d) **R vs B + P (Safe Corner):** Draws if $r_P \in \{5,6\}$; Rook wins if $r_P \le 4$[cite: 162].<br>(e) **Q vs R+P:** Draws on 7th rank for `{c,d,e,f}`, draws on 7th/6th/5th for `{b,g}`, draws *only* on 6th rank for `{a,h}`[cite: 162]. | **Van Perlo Underpromotion & Stalemate Checks (`TRAP_01..03`):** When enemy King has `0` legal moves: (1) Underpromote to **Rook** (`6...f1R!`, `1...b1R!`, `6.c8R!!`) after ladder-ascent king walk if `P=Q` allows desperado rook sacrifice on Queen's diagonal; (2) Underpromote to **Bishop** (`4...gxf1B!`, `2...h1B!!`, `3.axb8B!`) if `P=Q/R` orthogonal ray controls cornered King's sole flight square; (3) Underpromote to **Knight** (`e8N+!`) if L-check/fork is required; (4) Check King-walk luft (`3.Kg3!` in *Drimer–Ciocaltea*) against pseudo-stalemate[cite: 77, 169, 175]. | `ENDGAME_OCB_BLOCKADE_COLOR_BLUNDER` (pushing onto defender's Bishop color)[cite: 177]; `ENDGAME_STALEMATE_OR_UNDERPROMOTION_TRAP` (`P=Q?` instead of `R/B/N` or capturing last pawn `64...Kxh2??` into crazy-rook stalemate)[cite: 169, 175]. |
+
+---
+
+## 04 / Pedagogical Principles Not Yet Reliably Detectable Without Additional Sensors
+
+In accordance with epistemic honesty (`AGENTS.md` §02), the following source-derived concepts cannot be detected with $100\%$ certainty from board-tree telemetry alone and are explicitly scoped as qualitative coaching prompts or future hardware extensions:
+
+1. **Subvocal Rehearsal vs. Pure Visuospatial Sketchpad Imagery (Robbins et al., 1996; Binet Group 1 vs. Group 2/3 Visualization):** Without laboratory dual-task suppression or neuroimaging, software cannot directly measure whether a user is picturing literal wood pieces (Group 1) or abstract lines of force (Group 3)[cite: 42, 43, 158]. *Mitigation:* We train propositional delta tracking (`Pruess / Tisdall Stepping-Stone Delta Commits`) which works identically across visualizers and aphantasics[cite: 123, 158, 179].
+2. **Foveal Gaze Tethering on Empty Pivot Squares vs. Einstellung Squares (Küchelmann 2017; Bilalić 2008):** Without a $150\text{Hz}$ hardware eye-tracker, the browser only observes pointer/touch coordinates and entered candidate nodes[cite: 40, 41, 42]. *Mitigation:* `RULE-CAND-02` detects Einstellung fixation when a user logs $\ge 80\%$ of nodes on a familiar suboptimal motif while ignoring a shorter mate[cite: 41, 60].
+3. **Subjective Emotional State ("Aesthetic Over-Excitement" vs. "Fatigue/Lapse in Concentration" — Ramesh p. 230; Hendriks Ch. 17):** As Hendriks proved (*MFTL* pp. 145–152), attributing a 1-ply calculation oversight to "euphoria" or "fear" from move data alone is pseudo-psychology[cite: 156, 172]. *Mitigation:* `Comp 3` never psychoanalyzes the user; in Ramesh's post-solve reflection (`MECH_04`), `Comp 3` *asks* the student to self-tag whether their miss came from haste, fatigue, or overlooking a candidate[cite: 156, 172].
+
+```
+
+---
+
+## File 11: `docs/DESIGN_SYSTEM_AND_UX.md`
+
+```markdown
+# DESIGN_SYSTEM_AND_UX.md — Quiet Luxury Tokens, Sensory Physics, User Flows & Edge Cases
+
+---
+
+## 01 / Quiet Luxury Color, Typography & Geometry Tokens (`src/shared/styles/tokens.css`)
+
+Synthesizing Anthropic Claude's editorial warmth, Linear's hairline dark-mode precision, and `torkiv.com`'s numbered structural authority[cite: 3, 4, 5, 26, 27, 28, 29]:
+
+```css
+:root, [data-theme="warm-obsidian"] {
+  /* Surfaces */
+  --wb-bg-canvas: #141413;                        /* hsl(60, 3%, 8%) - Zero pure-black halation */
+  --wb-bg-surface-1: #1E1E1C;                     /* hsl(60, 3%, 11%) - Workbench cards & Socratic deck */
+  --wb-bg-surface-2: #2A2A27;                     /* hsl(60, 4%, 16%) - Interactive pill hover */
+  --wb-border-subtle: rgba(240, 238, 230, 0.07);  /* 1px hairline architectural containment */
+  --wb-border-focus: rgba(217, 119, 87, 0.45);    /* Target Lock Ring */
+
+  /* Typography Ink */
+  --wb-text-primary: #F0EEE6;                     /* hsl(48, 24%, 92%) - 15.8:1 AAA contrast */
+  --wb-text-secondary: #9E9C93;                   /* hsl(48, 6%, 60%) - Coordinates & metadata */
+  --wb-text-muted: #6E6D66;
+
+  /* 3.4:1 Hermann-Grid-Suppressed Chessboard */
+  --wb-board-light: #DFDBD0;                      /* hsl(43, 18%, 85%) - Warm alabaster */
+  --wb-board-dark: #787062;                       /* hsl(38, 10%, 43%) - Muted walnut-slate */
+
+  /* Semantic Telemetry Accents */
+  --wb-accent-primary: #D97757;                   /* Terracotta Clay: Active candidate & trajectories */
+  --wb-accent-maia: #6A9BCC;                      /* Editorial Slate Blue: Maia-3 human policy prior */
+  --wb-semantic-sound: #4E9A6F;                   /* Desaturated Sage: Verified sound calculation node */
+  --wb-semantic-fault: #C85A52;                   /* Muted Crimson Ochre: Horizon breakdown / refutation */
+
+  /* Geometry & Motion */
+  --wb-radius-container: 2px;                     /* Rejects generic 8px AI-template cards */
+  --wb-radius-button: 2px;
+  --wb-radius-pill: 9999px;
+  --wb-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Tri-Partite Font Stacks */
+  --wb-font-editorial: 'Newsreader', 'Lora', Georgia, serif;
+  --wb-font-ui: 'Geist Sans', 'Inter', system-ui, sans-serif;
+  --wb-font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+}
+
+[data-theme="archival-parchment"] {
+  --wb-bg-canvas: #F5F4ED;                        /* hsl(53, 29%, 95%) */
+  --wb-bg-surface-1: #FAF9F5;                     /* hsl(48, 33%, 97%) */
+  --wb-bg-surface-2: #E8E6DC;                     /* hsl(50, 21%, 89%) */
+  --wb-border-subtle: rgba(20, 20, 19, 0.09);
+  --wb-text-primary: #141413;
+  --wb-text-secondary: #5E5D59;
+  --wb-board-light: #EAE6DF;                      /* hsl(38, 20%, 90%) */
+  --wb-board-dark: #8C8272;                       /* hsl(37, 11%, 50%) - Locked at 3.4:1 contrast */
+  --wb-accent-primary: #C96442;
+  --wb-accent-maia: #4B7FB3;
+  --wb-semantic-sound: #3B8059;
+  --wb-semantic-fault: #B3443C;
+}
+
+```
+
+---
+
+## 02 / Bi-Modal Acoustic & Haptic Feedback Specification (`src/shared/lib/audio-synth/`)
+
+Synthesized procedurally via the Web Audio API (`AudioContext` + `BiquadFilterNode` + `GainNode`—zero external MP3 network requests) with graceful no-op fallback if `navigator.vibrate` is unsupported (e.g., iOS Safari):
+
+| Sound / Haptic Token | Triggering Interaction | Acoustic Synthesis Parameters | Haptic Pattern |
+| --- | --- | --- | --- |
+| `--wb-sfx-mental-tap` | Static tree ply entry (Ghost Drag release or Target Tap) | `180 Hz` sine/triangle body + `1.8 kHz` low-pass filtered wood tap (`35ms` decay, `-14 dBFS`)
+
+ | `navigator.vibrate?.(8)` (`8ms` crisp tick)
+
+ |
+| `--wb-sfx-board-thud` | Physical piece movement during Stage 04 Socratic Sparring | `125 Hz` resonant rosewood thud + `2.6 kHz` transient click (`65ms` decay, `-8 dBFS`)
+
+ | `navigator.vibrate?.(15)` (`15ms` weighted impact)
+
+ |
+| `--wb-sfx-fork-detent` | Branch fork gesture or Evaluation Arc stamp | `3.2 kHz` bandpass brass mechanical detent click (`18ms` decay, `-12 dBFS`)
+
+ | `navigator.vibrate?.([6, 20, 6])` (double micro-pulse)
+
+ |
+| `--wb-sfx-checkpoint-lock` | Tisdall Stepping-Stone Checkpoint triggered at Ply 4 | Dual-tone warm chord (`220 Hz` + `330 Hz`, `120ms` soft envelope, `-16 dBFS`) | `navigator.vibrate?.(12)` |
+
+---
+
+## 03 / End-to-End User Journeys & Screen Specifications
+
+### Journey 1: Zero-Friction Value-First Onboarding (`src/pages/onboarding-diagnostic/`)
+
+1. **0–5s (Editorial Landing):** Visitor lands directly on the interactive `Calibration Workbench` (`#141413` canvas). Header: `01 / Calculation Horizon Diagnostic — Reconstruct your candidate tree before the engine speaks`. Top-right utility link: `[Already calibrated? Skip to Sign In]`. Progress bar pre-filled to **`25%` (`[■ Step 01: Environment Ready]`)** (Endowed Progress Effect).
+
+
+2. **5s–5m (3 Diagnostic Positions):**
+* *Position 1 (3-Ply Tactical Tension + Inline Gesture Onboarding):* Inline caption guides `Mode A` Ghost Dragging on Ply 1 (`1.Nf5`) and `Mode B` Single-Tap Auto-Resolution on Plies 2–3 (`1...Be6 2.Nxe7+`).
+
+
+* *Position 2 (Candidate Breadth vs. Maia-3 Lure):* Tests whether the user fixates on a tempting check ($P_{\text{Maia3}} = 0.68$) while missing a quiet prophylactic resource.
+
+
+* *Position 3 (5-Ply Horizon & Vacated-Square Tracking):* Tests susceptibility to `RETAINED_IMAGE_FAULT` / `GHOST_VACATED_SQUARE_CONFLICT` at Ply 5.
+
+
+
+
+3. **Aha! Diagnostic Dossier & Zeigarnik Account Link:**
+* Displays empirical telemetry: (a) **Visualization Horizon Ceiling** (e.g., `3.5 Plies — Spatial drift at Ply 4 on vacated d5`), (b) **Intuition vs. Calculation Bias**, and (c) **Ramesh Calibration Level (`Level 2: 1600–2000`)**.
+
+
+* Directly below sits an uncalibrated panel: `02 / Personal Game Blunder Audit — Uncalibrated. Enter your Chess.com or Lichess username to extract critical positions from your last 50 games`.
+
+
+* Entering a handle (`jeneralmedo`) streams and mines critical FENs in the background, then prompts Passkey or Magic-Link sign-in to permanently bind the dossier and extracted queue.
+
+
+
+
+
+### Journey 2: Calm Editorial Dashboard (`src/pages/dashboard/`)
+
+* **Desktop 3-Zone Asymmetric Grid (`max-width: 1440px`):**
+1. **Left Structural Rail (`220px` fixed, `1px` hairline border):** `01 / Daily Workbench`, `02 / Personal Blunder Queue`, `03 / Cognitive Telemetry`, `04 / Sparring Ledger`, `05 / Coach Studio`.
+
+
+2. **Center Editorial Canvas (`760px` fluid):** Single high-focus Archival Session Ticket (`Session #042 · Focus: 5-Ply Defensive Prophylaxis & Vacated Square Tracking · Source: 2 Master Positions + 2 Personal Blunders · Est: 40 min`) + primary Terracotta CTA `[Enter Workbench ↵]` + mode selector (`Standard 4-Pos`, `Studer 6-Pos 45m Timed Block`, `Kraai 3-6-9 Classical`, `Volokitin Drill Modes`).
+
+
+3. **Right Telemetry Column (`340px`):** Rolling 30-day Effective Ply Horizon (`4.6 Plies`), Heisman Unsafe-Move Decay curve, and background archive sync status.
+
+
+
+
+* **Keyboard-First Navigation:** `Cmd+K` / `Ctrl+K` Raycast-style command palette for instant mode switching, theme toggling, and PGN export.
+
+
+
+### Journey 3: The 45-Minute Daily Calculation Workbench (`src/pages/daily-workbench/`)
+
+1. **Stage 01 (Unlabeled Entry, Quick Scan & Candidate/Backup Declaration):** Header shows objective context (`Position 01 of 04 · White to Move · Rapid 15+10, Move 22`) with zero "Play and Win" bias. User optionally tags Aagaard Decision Type (`Automatic`, `Simple`, `Critical`, `Strategic`), designates a solid Dvoretsky `"Plan B"` backup move if applicable, or begins an exploratory probe.
+
+
+2. **Stage 02 (Static Tree Building & Stepping-Stone Checkpoints):** User builds candidate branches in `[Cand A]`, `[Cand B]`, `[Cand C]` using Dual-Mode Spatial-Motor Input, answers the Tisdall 3-step `SteppingStoneDeltaCommit` at Ply 4, stamps leaf evaluations (`+-`, `=`, etc.), and marks one root move as `[★ Commit Move]`.
+
+
+3. **Stage 03 (Yusupov Multi-Point Symbolic Audit Reveal):** Displays the Yusupov star score (e.g., `2.5 / 3.0 ★`), Studer Process vs. Outcome badge (`Wrong Solution, Smart Process`), color-coded node pills (`#4E9A6F` Sage for sound plies, `#C85A52` Crimson for breakdown ply, `#6A9BCC` Slate Blue for Maia-3 human probability context).
+
+
+4. **Stage 04 (Ramesh 3-Attempt Self-Correction & Socratic Sparring):** Executes Stages 1–2 self-check first; on Stage 3, unlocks the board, animates to `horizonBreakdownPly - 1`, plays the refutation with a `125 Hz` wooden thud, and presents the `<= 280`-character Persona Socratic prompt until the user discovers the refutation or resource on the board.
+
+
+5. **Stage 05 (Kahneman Peak-End Session Summary):** Renders the **Peak Calculation Replay Card** (animating the deepest, most accurate branch the user visualized during the session with terracotta trajectory vectors) alongside the **End Telemetry Receipt** and spaced-repetition schedule.
+
+
+
+---
+
+## 04 / Responsive Layouts & The Mobile 6-Band Zero-Scroll Budget
+
+### 04.1 Mobile Portrait Viewport (`390x844px`, `~760px` Safe Usable Height)
+
+To prevent vertical scrolling from pushing the chessboard out of view or shrinking squares below Fitts's Law touch thresholds (`48.75px` per square):
+
+| Band | Height Budget | Component & Interactive Mechanics |
+| --- | --- | --- |
+| **Band 1: Telemetry Header** | `44px` | Displays `01 / POS 2 OF 4`, side-to-move dot, active timer, and Scaffolding toggle (`[Lvl 2: Ink]`).
+
+ |
+| **Band 2: Static Chessboard** | `390px × 390px` | 100% full-bleed width (`48.75px` squares); supports Dual-Mode Ghost Dragging & Target-First Radial Tap.
+
+ |
+| **Band 3: Candidate Strip** | `36px` | Single-row horizontal pill bar (`[★ Cand A: 1.Nf5 (5p)] [Cand B: 1.Bxh6 (3p)] [+ Cand]`); switches active `mentalFen` in `<16ms` with zero layout shift.
+
+ |
+| **Band 4: 2D Tree Scrubber** | `60px` | Horizontal snap-scrolling move ribbon (`[1.Nf5] -> [1...Bxf5 ⑂2] -> [2.exf5] -> [±]`). **Vertical Odometer Gesture:** Swiping vertically up/down on any forked pill (`[⑂2]`) flips between sibling sub-branches (`1...Bxf5` vs. `1...gxf5`) in place without expanding downward.
+
+ |
+| **Band 5: Contextual Deck** | `184px` | Morphs by stage with zero pixel displacement: during Stage 02 houses Evaluation Arc slider, Voice push-to-talk orb, and Stepping-Stone Delta prompt; during Stages 03–04 morphs into the Socratic Coach Card.
+
+ |
+| **Band 6: Thumb Bar** | `56px` (+ safe area) | Bottom thumb-arc command bar with `2px`-radius buttons: `[⑂ Fork Ply]`, `[✂ Prune]`, and primary Terracotta `[Commit Tree ↵]`.
+
+ |
+
+### 04.2 Desktop & Tablet Breakpoints
+
+* **Desktop (`>= 1024px`):** Split-pane workbench—Left pane houses the `560px–680px` square board + bottom candidate strip; Right pane (`440px`) houses the multi-branch DAG tree view, Stepping-Stone checklist, and Socratic Sparring ledger.
+* **Tablet / Landscape (`768px–1023px`):** Two-column compact grid (`480px` board on left; `320px` collapsible tree & Socratic deck on right).
+
+---
+
+## 05 / Loading, Empty, Error, Cancellation, Offline & Accessibility States
+
+1. **Loading & Engine Warm-Up States:**
+* First-time download of `stockfish.wasm` and `maia3-5m.onnx` displays a calm monospace telemetry bar in the footer (`00 / ENGINE WARM-UP · Caching Maia-3 (2.4 MB) & Stockfish NNUE to Local IndexedDB...`). The user can immediately begin Stage 01/02 tree building on the board while workers initialize in the background; `Comp 1` never blocks pointer input on worker readiness.
+
+
+2. **Empty States:**
+* Empty `Personal Blunder Queue`: Displays a single 1px-bordered username input (`Connect Chess.com or Lichess handle`) plus a button to `[Load 6 Curated Master Calculation Positions]` so the workbench is 100% usable without an external account.
+
+
+3. **Cancellation & Retry Behavior:**
+* During `03_AUDITING_TREE`, a `[Cancel Audit]` button allows aborting worker evaluation and returning to `02_STATIC_TREE_BUILDING.IDLE` with the user's variation tree intact.
+* During `Comp 4` game import, users can cancel mid-stream and keep the critical FENs already extracted.
+
+
+4. **Interrupted-Session & Crash Recovery:**
+* Every tree mutation writes to `Dexie.active_session_drafts`. If the page reloads, an inline banner at the top of the board reads: `00 / UNFINISHED SESSION DETECTED (Position 2 of 4 · 11 nodes recorded) — [Resume Exact State] [Discard]`.
+
+
+5. **Accessibility (WCAG AAA Text / Keyboard Parity) & Fallbacks:**
+* Full keyboard navigation parity on the 64 squares: Arrow keys move a focus ring across `a1..h8`, `Space/Enter` selects origin/target squares, `Tab` cycles candidate tabs, `Alt+ArrowDown` forks a branch, and `1..5` stamps leaf evaluations.
+* `prefers-reduced-motion: reduce` disables elastic snap-back curves and trajectory fade animations, replacing them with instant `0ms` state updates.
+* Screen-reader `aria-live="polite"` announcer reads newly committed mental plies and Socratic prompts without revealing hidden refutations.
+
+
+
+```
+
+---
+
+## File 12: `docs/DATA_MODEL_AND_PERSISTENCE.md`
+
+```markdown
+# DATA_MODEL_AND_PERSISTENCE.md — Local-First IndexedDB (`Dexie.js`), PostgreSQL (`Drizzle`) & Sync Protocol
+
+---
+
+## 01 / Local-First `Dexie.js` Schema (`src/shared/db/localDb.ts`)
+
+All anonymous onboarding sessions, active calculation drafts, cached ONNX models, and offline training history reside in `IndexedDB`:
+
+```typescript
+import Dexie, { type Table } from "dexie";
+import type {
+  VariationTreeDAG,
+  AuditReport,
+  ExtractedCriticalPosition,
+  CognitiveTelemetrySnapshot
+} from "@/entities/contracts";
+
+export interface LocalSessionDraft {
+  sessionId: string;                 // Primary Key (UUID)
+  userId: string;                    // "anon_local" before account link, or UUID after link
+  mode: string;
+  positionQueueIds: string[];
+  currentPositionIndex: number;
+  activeTreeDAG: VariationTreeDAG;
+  xstateSnapshotJson: string;
+  elapsedSessionMs: number;
+  updatedAtIso: string;
+  syncStatus: "LOCAL_ONLY" | "PENDING_SYNC" | "SYNCED";
+}
+
+export interface CompletedPositionRecord {
+  recordId: string;                  // Primary Key: `${sessionId}_${positionId}`
+  sessionId: string;
+  positionId: string;
+  userId: string;
+  submittedTreeDAG: VariationTreeDAG;
+  auditReport: AuditReport;
+  socraticAttemptsUsed: number;
+  completedAtIso: string;
+  nextSpacedRepetitionDueIso: string;
+  syncStatus: "LOCAL_ONLY" | "PENDING_SYNC" | "SYNCED";
+}
+
+export interface CachedModelAsset {
+  assetKey: string;                  // Primary Key: e.g. "maia3-5m-v1.onnx"
+  version: string;
+  arrayBuffer: ArrayBuffer;
+  cachedAtIso: string;
+}
+
+export class Chess2GmLocalDB extends Dexie {
+  sessionDrafts!: Table<LocalSessionDraft, string>;
+  completedPositions!: Table<CompletedPositionRecord, string>;
+  criticalPositions!: Table<ExtractedCriticalPosition, string>;
+  telemetrySnapshots!: Table<CognitiveTelemetrySnapshot, string>;
+  modelAssets!: Table<CachedModelAsset, string>;
+
+  constructor() {
+    super("chess2gm_local_db");
+    this.version(1).stores({
+      sessionDrafts: "sessionId, userId, syncStatus, updatedAtIso",
+      completedPositions: "recordId, sessionId, positionId, userId, syncStatus, nextSpacedRepetitionDueIso",
+      criticalPositions: "positionId, sourcePlatform, playedAtIso, assignedDrillMode",
+      telemetrySnapshots: "snapshotId, userId, rameshCalibrationLevel",
+      modelAssets: "assetKey, version"
+    });
+  }
+}
+
+```
+
+---
+
+## 02 / Cloud PostgreSQL Schema (`Drizzle ORM` — `src/shared/db/schema.ts`)
+
+All table and column identifiers follow `torkiv-labs` strict `snake_case` conventions:
+
+```typescript
+import {
+  pgTable,
+  uuid,
+  text,
+  integer,
+  real,
+  boolean,
+  timestamp,
+  jsonb,
+  uniqueIndex,
+  index
+} from "drizzle-orm/pg-core";
+
+export const users = pgTable("users", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  email: text("email").unique(),
+  chesscomHandle: text("chesscom_handle"),
+  lichessHandle: text("lichess_handle"),
+  rameshCalibrationLevel: integer("ramesh_calibration_level").notNull().default(2),
+  preferredScaffoldingLevel: integer("preferred_scaffolding_level").notNull().default(2),
+  preferredTheme: text("preferred_theme").notNull().default("warm-obsidian"),
+  role: text("role").notNull().default("player"), // "player" | "coach"
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+});
+
+export const importedCriticalPositions = pgTable(
+  "imported_critical_positions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    positionHashKey: text("position_hash_key").notNull(), // SHA-256(sourceGameUrl + moveNumber + rootFen)
+    sourcePlatform: text("source_platform").notNull(),
+    sourceGameUrl: text("source_game_url").notNull(),
+    playedAt: timestamp("played_at", { withTimezone: true }).notNull(),
+    rootFen: text("root_fen").notNull(),
+    moveNumber: integer("move_number").notNull(),
+    payloadJson: jsonb("payload_json").notNull(),         // Validated ExtractedCriticalPosition
+    isRedeemed: boolean("is_redeemed").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (table) => ({
+    userPositionDedupIdx: uniqueIndex("idx_user_position_dedup").on(table.userId, table.positionHashKey)
+  })
+);
+
+export const completedCalculationRecords = pgTable(
+  "completed_calculation_records",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    clientRecordId: text("client_record_id").notNull(),   // Idempotency key: `${sessionId}_${positionId}`
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    sessionId: uuid("session_id").notNull(),
+    positionId: text("position_id").notNull(),
+    variationTreeJson: jsonb("variation_tree_json").notNull(),
+    auditReportJson: jsonb("audit_report_json").notNull(),
+    yusupovEarnedPoints: real("yusupov_earned_points").notNull(),
+    yusupovMaxPoints: real("yusupov_max_points").notNull(),
+    primaryFaultCategory: text("primary_fault_category").notNull(),
+    socraticAttemptsUsed: integer("socratic_attempts_used").notNull().default(0),
+    nextSpacedRepetitionDueAt: timestamp("next_spaced_repetition_due_at", { withTimezone: true }).notNull(),
+    completedAt: timestamp("completed_at", { withTimezone: true }).notNull()
+  },
+  (table) => ({
+    clientRecordIdempotencyIdx: uniqueIndex("idx_client_record_idempotency").on(table.userId, table.clientRecordId),
+    userCompletedAtIdx: index("idx_user_completed_at").on(table.userId, table.completedAt)
+  })
+);
+
+export const coachHomeworkAssignments = pgTable("coach_homework_assignments", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  coachUserId: uuid("coach_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  targetHorizonPlies: integer("target_horizon_plies").notNull().default(6),
+  positionsJson: jsonb("positions_json").notNull(),       // Array of { positionId, rootFen, starDifficulty }
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+});
+
+```
+
+---
+
+## 03 / Anonymous-to-Account Migration, Sync & External API Resilience
+
+1. **Zero-Loss Anonymous-to-Passkey Claim Flow (`POST /api/v1/sync/claim-anonymous`):**
+* When an anonymous user completes the 3-position Onboarding Diagnostic and/or runs a username game scan, all records sit in `Dexie` with `userId: "anon_local"` and `syncStatus: "LOCAL_ONLY"`.
+* Upon authenticating via Passkey or Magic Link, the client sends a single batched payload containing all `LOCAL_ONLY` records to `/api/v1/sync/claim-anonymous`.
+* The server inserts them inside a single PostgreSQL transaction using `ON CONFLICT (user_id, client_record_id) DO NOTHING` (idempotent deduplication) and returns the canonical `userId`, after which the client updates `syncStatus = "SYNCED"` in `Dexie`.
+
+
+2. **Conflict Resolution Policy:**
+* Completed position records (`completedCalculationRecords`) are immutable append-only ledger entries keyed by `clientRecordId`.
+* For mutable `sessionDrafts` across two devices, Last-Write-Wins (`updatedAtIso`) applies, with a non-destructive fork if `nodes` count differs by $>2$.
+
+
+3. **External API Failure & Rate-Limit Handling (`Chess.com` & `Lichess`):**
+* **Deduplication:** Every imported game position is hashed via `SHA-256(sourceGameUrl + moveNumber + rootFen)` (`positionHashKey`) so re-scanning a handle never duplicates positions.
+* **Backoff & Fallback:** If Chess.com returns `429 Too Many Requests` or Lichess returns `429` (which requires a mandatory `60-second` cooldown per Lichess API policy), the proxy route returns a structured `Retry-After` payload, and the UI automatically offers to start the session immediately using the pre-bundled offline **Curated Public-Domain Master Position Bank** (`100` pre-audited positions across Ramesh Levels 1–5 stored in `/public/corpus/seed-positions.json`) while queueing the personal sync in the background.
+
+
+
+```
+
+---
+
+## File 13: `docs/INGESTION_PIPELINES.md`
+
+```markdown
+# INGESTION_PIPELINES.md — Offline Book Grounding & YouTube `[%clk]` Clock-Synchronized Extraction
+
+> **Scope:** Specifies the maintainer CLI pipelines (`tools/corpus-ingestor/`) used to convert raw chess books (`Phase 2`) and YouTube "Think-Aloud" lectures (`Phase 3`) into copyright-safe `PedagogicalRuleSpec` JSON rules and public-domain training FENs[cite: 99, 100, 101, 102, 143, 145, 146, 147, 148].
+
+---
+
+## 01 / The 4-Stage Book Grounding Pipeline (`tools/corpus-ingestor/bookPipeline.ts`)
+
+To prevent LLM board-state hallucinations when prose annotations are separated by paragraphs from the root diagram[cite: 99]:
+
+1. **Stage A (Structured Digital DOM Parsing for EPUB / Forward Chess / `.cbv` / `.pgn`):**
+   - Parses embedded `[FEN "..."]` tags and nested SAN move trees, replaying every move in `python-chess` / `chess.js` to attach the exact 64-square FEN string, legal move list, and piece-square occupancy map inline beside every commentary node[cite: 99, 100].
+2. **Stage B (Game Header & SAN N-Gram Database Alignment for PDFs):**
+   - Extracts player surnames, tournament/year headers (e.g., `Dreev - Jakovenko, Togliatti 2003` or `Drimer - Ciocaltea, Romania 1955`), and contiguous sequences of $\ge 4$ SAN moves[cite: 100, 161, 175].
+   - Fuzzy-matches against the local master PGN index (TWIC / Lichess Elite) and replays the canonical game to reconstruct exact FENs at every cited move number[cite: 100, 101].
+3. **Stage C (Vision-OCR Diagram Fallback + SAN Continuity Solver):**
+   - For composed endgame studies or unindexed diagrams, runs 2D board OCR (`YOLOv8-Chessboard` / `LaTeX skak` token parser) to extract the $8\times 8$ piece placement, then executes the **SAN Continuity Solver**: replays the first 3–6 SAN moves in the solution text (`1...Rg8?? 2.Rxg8 h2 3.Kg3!`) to deterministically resolve side-to-move, castling rights, and any single-square OCR glyph ambiguity (`K/Q` or `B/P`) required to make the variation $100\%$ legal[cite: 101].
+4. **Stage D (Neural-Symbolic Telemetry Injection & Non-Infringing Rule Compilation):**
+   - Runs Stockfish 17.1+ (`MultiPV = 5, depth 20`) and `maia3-js` (`1500, 1900, 2200, 2500` Elo) on the root FEN and primary divergence nodes, injects `[ENGINE_TELEMETRY]`, and invokes the extraction LLM under the strict **Non-Infringement Mandate** (extracting only abstract `PedagogicalRuleSpec` JSON predicates, never copying prose or proprietary puzzles)[cite: 101, 102, 103].
+
+---
+
+## 02 / The 4-Stage YouTube `[%clk]` Clock-Synchronized Phonetic Pipeline (`tools/corpus-ingestor/youtubePipeline.ts`)
+
+To solve the **Spoken Move Ambiguity Problem** ("takes, takes, takes", ASR homophones like *"night f5"* / *"brook to c8"*, and interleaved counterfactual branches)[cite: 143, 144, 145]:
+
+1. **Stage 1 (Handle & Game Metadata Cascade):**
+   - Scans video description/chapters for direct game URLs (`chess.com/game/live/{id}`, `lichess.org/{id8}`) or known speedrun handles (`SenseiDanya`, `JohnBartholomew`); falls back to 3-keyframe `ffmpeg` HUD nameplate OCR + 6-move opening fingerprint lookup[cite: 146].
+2. **Stage 2 (Canonical PGN & Decisecond `[%clk]` Retrieval):**
+   - Queries `GET https://api.chess.com/pub/player/{username}/games/{YYYY}/{MM}` or `GET https://lichess.org/api/games/user/{username}?clocks=true&pgnInJson=true` to obtain the exact canonical PGN with `{[%clk h:mm:ss.d]}` annotations on every ply[cite: 146].
+3. **Stage 3 (Deterministic Clock-to-Video Timestamp Synchronization):**
+   - Given remaining clock time $c_i$ after ply $i$ and increment $I$, elapsed wall-clock think duration on ply $i$ is[cite: 146]:
+     $$\Delta t_i = \begin{cases} 0 & \text{if } i \le 2 \\ (c_{i-2} - c_i) + I & \text{if } i > 2 \end{cases}$$
+   - Cumulative game offset $G_k = \sum_{i=3}^{k} \Delta t_i$ locks every mainline ply $k$ to video timestamp $V_k = V_2 + G_k$[cite: 146, 147]. Any ply where $\Delta t_k \ge 8.0\text{s}$ isolates a **Think-Aloud Calculation Tank Window** $[V_{k-1}, V_k]$ anchored to the verified board state $\text{FEN}_{k-1}$[cite: 145, 147].
+4. **Stage 4 (Legal-Move Phonetic Beam Search over `ShadowMailbox64`):**
+   - Inside $[V_{k-1}, V_k]$, scores each strictly legal move $m \in \mathcal{L}(s_d)$ against ASR spoken token span $w_d$ via the composite log-linear beam function[cite: 147, 148]:
+     $$\text{Score}(m \mid s_d, w_d) = \lambda_1 \cdot \text{Sim}_{\text{phonetic}}\big(w_d, \text{Spoken}(m)\big) + \lambda_2 \cdot \mathbb{I}_{\text{focal}}\big(\text{to}(m) == \text{sq}_{d-1}\big) + \lambda_3 \cdot \log P_{\text{Maia3}}(m \mid s_d, 2200)$$
+   - Where $\text{Sim}_{\text{phonetic}}$ weights Double Metaphone chess confusions (`knight`<->`night/nine`, `rook`<->`brook/look`, `b/c/d/e/g`), $\mathbb{I}_{\text{focal}}$ resolves bare `"takes, takes"` recapture chains on $\text{sq}_{d-1}$, and Tree Reset Detection tests ancestor nodes $s_0\dots s_{d-2}$ whenever $\text{Score} \le \tau_{\min}$[cite: 147, 148].
+
+```
+
+---
+
+## File 14: `docs/TESTING_AND_ACCEPTANCE.md`
+
+```markdown
+# TESTING_AND_ACCEPTANCE.md — Verification Strategy, Golden Fixtures & Device Performance Protocol
+
+---
+
+## 01 / Three-Tier Automated Test Architecture
+
+### Tier 1: Golden Fixture Contract & Pedagogical Detector Suite (`Vitest`)
+- **25 Recorded `VariationTreeDAG` Golden Fixtures (`tests/fixtures/trees/`):**
+  1. `fixture-01-standard-tactical-fork.json` — Clean 4-ply legal tree passing all checks.
+  2. `fixture-02-retained-image-ghost-origin-ply4.json` — User moves Knight from `f5` at ply 1, then attempts to move from `f5` again at ply 4 in `Level 3` mode; verifies `ShadowMailbox64` records `GHOST_ORIGIN_VACATED_EARLIER` and `Comp 2` never passes the null `strictMentalFen` to Stockfish[cite: 8, 49].
+  3. `fixture-03-phantom-pin-doroshkievich.json` — User assumes `d7` recapture is pinned to `d8`-Queen; verifies `RULE-VSSP-04` (`PHANTOM_PIN_FAULT`)[cite: 50, 157].
+  4. `fixture-04-fischer-unpinned-defender-frame61.json` — Moving pinning Queen to check unpins defending Rook; verifies `RULE-VSSP-05`[cite: 168].
+  5. `fixture-05-odd-ply-premature-quiescence-stop.json` — User stops on ply 3 with pieces en prise; verifies `RULE-HOR-01` & `02`[cite: 179].
+  6. `fixture-06-pessimistic-fear-pruning-ply2.json` — User logs winning move + scary ply-2 check, abandons branch, and plays passive move; verifies `RULE-HOR-04`[cite: 179].
+  7. `fixture-07-leitao-retroactive-inversion-24nxg7.json` — User plays `24.b5 Bxb5 25.Nxg7!`, missing `24.Nxg7!` at root; verifies `RULE-TACT-03` and `1 consolation point` in `YusupovDagGrader`[cite: 44, 160].
+  8. `fixture-08-shankland-doubled-pawn-20bf4.json` — *Dreev–Jakovenko* `20...Bf4!` intermediate outpost elimination; verifies `RULE-POS-02`[cite: 106, 107, 161].
+  9. `fixture-09-van-perlo-underpromotion-f1r-gxf1b.json` — Ladder-ascent `6...f1R!` and desperado `4...gxf1B!`; verifies `END-13`[cite: 77, 175].
+  10. `fixture-10-bahr-dvoretsky-diagonal-tempo-count.json` — *Matanovic–Botvinnik* blocked rook-pawn tempo equation $T_W - T_B$; verifies `END-05`[cite: 162].
+  *(Fixtures 11–25 cover all remaining `END-01..13` tabiyas, Kraai 3-6-9 ghost-chasing, and Yusupov deferred root scoring).*
+
+### Tier 2: Deterministic Socratic Zero-Leakage AST Gate (`tests/unit/zeroLeakage.test.ts`)
+- Feeds 100 synthetic LLM outputs containing deliberate leaks (e.g., `"Try 20...Bf4!"`, `"b8=R"`, `"drops 2.40 pawns"`, `"+3.15"`) into `enforceZeroLeakageFilter()`.
+- **Acceptance Criterion:** $100\%$ of explicit SAN/UCI moves matching `stockfishBestReplySan`/`Uci` or `expectedUserDiscoveryUci` and $100\%$ of numeric centipawn/pawn evaluation literals are stripped or replaced by the deterministic local Persona template fallback, and output length is strictly $\le 280$ characters[cite: 23, 127, 149].
+
+### Tier 3: Playwright End-to-End & Mobile Viewport Ergonomics Gate (`tests/e2e/`)
+- **Mobile Portrait Zero-Scroll Gate (`390x844` viewport):**
+  - Renders `DailyWorkbenchPage` across all 6 stages, adds 3 root candidates and 2 forked sub-variations (8 plies deep), and asserts:
+    ```typescript
+    const scrollDelta = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+    expect(scrollDelta).toBeLessThanOrEqual(0);
+    ```
+- **Cross-Origin Isolation & Fallback Gate:**
+  - Tests workbench both *with* `COOP`/`COEP` headers (verifying multi-threaded `SharedArrayBuffer` Stockfish initialization) and *without* `COOP`/`COEP` headers (verifying automatic fallback to `stockfish-lite-single.js` with zero console errors)[cite: 18, 33, 34].
+
+---
+
+## 02 / Empirical Performance & Memory Targets (Honest Measurement Protocol)
+
+> **Epistemic Notice:** The targets below are **engineering budgets to be measured empirically** during Tasks `T-002` and `T-003` across two reference device profiles:
+> - **Profile D1 (Desktop Reference):** Dell G15 / Intel Core i7-12700H, 16 GB RAM, Fedora Linux (Chromium / Firefox).
+> - **Profile M1 (Mobile Reference):** Xiaomi POCO X6 Pro / Android Chrome & iOS Safari simulator (`390x844`).
+
+| Metric | Target Budget | Measurement Method | Fallback / Mitigation if Budget Exceeded |
+| :--- | :--- | :--- | :--- |
+| **Pointer-to-Snap-Back Frame Pacing (`Comp 1`)** | `60 fps` (`<= 16.6ms` frame time) | Performance Observer `longtask` + Playwright trace during rapid drag/tap | Disable SVG drop-shadow filters on dragged ghost sprites on Profile M1. |
+| **Single-Tap Auto-Resolution Latency (`Mode B`)** | `<= 250ms` end-to-end (`[HYPOTHESIS-TO-VERIFY]`) | `performance.now()` delta from `pointerdown` to breadcrumb pill DOM commit | Pre-index legal target squares in a 64-entry lookup map whenever `mentalFen` updates. |
+| **Multi-Branch Tree Audit Latency (`Comp 2`, $\le 10$ unique legal nodes)** | `<= 600ms` on Profile D1; `<= 1500ms` on Profile M1 (`[HYPOTHESIS-TO-VERIFY]`) | Worker RPC round-trip timer from `COMMIT_TREE_FOR_AUDIT` to `AUDIT_REPORT_READY` | Deduplicate transpositional FENs before worker dispatch; reduce interior node Stockfish depth from `16` to `12` on Profile M1; run `maia3-js` with `topK: 0` on non-branching interior nodes. |
+| **Peak Worker Memory Footprint (iOS Safari / Mobile)** | `<= 180 MB` combined WASM + ONNX heap | `performance.measureUserAgentSpecificMemory()` & Safari Web Inspector | Enforce single-threaded `stockfish-lite-single.js` (`Hash: 16 MB`) + sequential worker execution on mobile (`ADR-0002`). |
+
+```
+
+---
+
+## File 15: `docs/REQUIREMENTS_TRACEABILITY.md`
+
+```markdown
+# REQUIREMENTS_TRACEABILITY.md — End-to-End Requirement Traceability Matrix
+
+| Req ID | Requirement Summary | Source / Discussion Origin | Canonical Spec Location | Implementation Task(s) | Automated Acceptance Check |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **REQ-UX-01** | Quiet Luxury dual-theme tokens, `3.4:1` board contrast, `2px` corners, Web Audio/Haptics | Report 2 §1.2–1.3, §5.1[cite: 3, 4, 5, 26, 27, 28, 29, 30] | `DESIGN_SYSTEM_AND_UX.md` §01–02 | `T-001`, `T-002` | `tests/e2e/theme-and-contrast.spec.ts` |
+| **REQ-UX-02** | Dual-Mode Spatial-Motor Input (Ghost Drag + Target-First Radial Tap + Branching/Eval Arc) | Report 2 §2.2–2.3[cite: 7, 8, 9, 10] | `CONTRACTS_AND_SCHEMAS.md` §02, `DESIGN_SYSTEM_AND_UX.md` §03 | `T-003`, `T-004` | `tests/e2e/dual-mode-tree-input.spec.ts` |
+| **REQ-UX-03** | Progressive Ephemeral Scaffolding (`Levels 1–3`) | Report 2 §2.2[cite: 7, 8] | `ARCHITECTURE.md` §03 (`Comp 1`) | `T-003` | `tests/unit/scaffoldingLevels.test.ts` |
+| **REQ-UX-04** | Mobile Portrait Zero-Scroll 6-Band Layout (`390x844px`) + Vertical Odometer Scrubber | User Edge Case #2; Report 2 §3.4[cite: 14, 15, 16] | `DESIGN_SYSTEM_AND_UX.md` §04.1 | `T-004` | `tests/e2e/mobile-zero-scroll.spec.ts` |
+| **REQ-UX-05** | Value-First Onboarding (`25%` Endowed Progress, 3 diagnostic positions, zero-OAuth username scan) | Report 2 §3.1[cite: 10, 11, 12] | `DESIGN_SYSTEM_AND_UX.md` §03 (Journey 1) | `T-009`, `T-010` | `tests/e2e/onboarding-diagnostic.spec.ts` |
+| **REQ-CHESS-01** | Strict OTB Realism (`ShadowMailbox64` relaxed state + Pre-Engine Legality Gate) | User OTB Realism Question; Phase 1 Audit; `ERR-03`, `ERR-04` | `CONTRACTS_AND_SCHEMAS.md` §02.1, `PEDAGOGICAL_RULES_CATALOG.md` Group A | `T-002`, `T-003`, `T-005` | `tests/unit/shadowMailbox64.test.ts` (`fixture-02`) |
+| **REQ-CHESS-02** | Tisdall Stepping-Stone Checkpoint Lock (3-Step Delta Commit at Ply 3–6) | Report 4 §2–3[cite: 78, 82]; Tisdall Extractor[cite: 158] | `CONTRACTS_AND_SCHEMAS.md` §02.2, `ARCHITECTURE.md` §03 | `T-004` | `tests/e2e/stepping-stone-checkpoint.spec.ts` |
+| **REQ-CHESS-03** | Exploratory Probe, Ramesh Obvious-Move Quarantine (`CCTP`), Retroactive Loop & Anti-Thrashing | Tisdall[cite: 158], Hendriks[cite: 172], Ramesh[cite: 156], Leitão[cite: 44], Panchanathan[cite: 180] | `PEDAGOGICAL_RULES_CATALOG.md` Groups C & D | `T-004`, `T-006` | `tests/unit/candidateQuarantineAndInversion.test.ts` |
+| **REQ-AUDIT-01** | Client-side Web Worker pool (`Stockfish 17.1+/19 WASM` + `maia3-js` ONNX + fallback) | Report 2 §4.1[cite: 18, 19]; User `Maia-3` correction; `ERR-01`, `ERR-04` | `ARCHITECTURE.md` §02, `CONTRACTS_AND_SCHEMAS.md` §03.1 | `T-005` | `tests/e2e/worker-pool-and-fallback.spec.ts` |
+| **REQ-AUDIT-02** | Yusupov Multi-Point DAG Grader ($1\text{--}4\star$, $0$-floor, deferred root, consolation point) | Yusupov Extractor[cite: 160]; `ERR-06`, `ERR-08` | `CONTRACTS_AND_SCHEMAS.md` §03.2, `ARCHITECTURE.md` §03 | `T-006` | `tests/unit/yusupovDagGrader.test.ts` (`fixture-07`) |
+| **REQ-AUDIT-03** | 50+ Pedagogical Detectors & 13 Endgame Tabiya Anchors / Counting Formulas | 20 Book Extractors[cite: 156, 162, 169, 175] + 30 Video Extractors[cite: 176, 177, 178, 179, 180] | `PEDAGOGICAL_RULES_CATALOG.md` §02–03 | `T-006`, `T-007` | `tests/unit/pedagogicalDetectors.test.ts` & `endgameTabiyas.test.ts` |
+| **REQ-COACH-01** | Ramesh 3-Attempt Socratic State Machine + 4 Personas + $\le 280$-char Zero-Leakage Filter | Ramesh Extractor[cite: 156]; Report 5 §3[cite: 126, 127, 128] | `CONTRACTS_AND_SCHEMAS.md` §04, `TESTING_AND_ACCEPTANCE.md` Tier 2 | `T-008` | `tests/unit/zeroLeakage.test.ts` & `socraticStateMachine.test.ts` |
+| **REQ-COACH-02** | Leitão Hybrid Blind Evaluation Bar Mode (Method 3) | Report 3 §5[cite: 59, 60] | `PRODUCT_REQUIREMENTS.md` §02, `CONTRACTS_AND_SCHEMAS.md` §04 | `T-011` | `tests/e2e/blind-eval-bar-mode.spec.ts` |
+| **REQ-MODE-01** | Volokitin 3 Drill Modes (*Make Next Move*, *Find the Win*, *Answer a Question* 2-step guardrail) | Volokitin Extractor[cite: 163] | `PRODUCT_REQUIREMENTS.md` §02 | `T-011` | `tests/e2e/volokitin-drill-modes.spec.ts` |
+| **REQ-MODE-02** | Dvoretsky Opponent Resource Hunt & Fischer/Gelfand Clarity Conversion Drills | Report 4 §3[cite: 82, 83, 85]; Dvoretsky[cite: 159], Fischer[cite: 164], Gelfand[cite: 165] | `PEDAGOGICAL_RULES_CATALOG.md` `RULE-TACT-04`, `RULE-POS-04` | `T-009`, `T-011` | `tests/unit/miningPredicates.test.ts` |
+| **REQ-MODE-03** | Kraai 3-6-9 Classical Checkpoint Mode & Studer 6-Position 45m Timed Block | Report 3 §4[cite: 53, 54]; `Batch C` Video 15[cite: 180] | `CONTRACTS_AND_SCHEMAS.md` §02.2, `PEDAGOGICAL_RULES_CATALOG.md` `RULE-CAND-06` | `T-010`, `T-011` | `tests/unit/kraai369Mode.test.ts` |
+| **REQ-VOICE-01** | Grammar-Constrained Voice-to-Tree Dictation (`Web Speech API` + Phonetic Beam Search) | Report 2 §2.2[cite: 8]; Report 5 §5[cite: 147, 148]; `ERR-03` | `INGESTION_PIPELINES.md` §02 (Stage 4 Beam Search) | `T-011` | `tests/unit/phoneticBeamSearch.test.ts` |
+| **REQ-TELEM-01** | Longitudinal Telemetry, Heisman Equations, Hendriks Variance Guard & Peak-End Dossier | Report 2 §3.3[cite: 14]; Report 3 §3[cite: 51, 52]; Hendriks[cite: 172] | `CONTRACTS_AND_SCHEMAS.md` §04, `DATA_MODEL_AND_PERSISTENCE.md` | `T-010` | `tests/unit/telemetryAggregator.test.ts` |
+| **REQ-INGEST-01** | Maintainer CLI Pipelines for 4-Stage Book Grounding & YouTube `[%clk]` Sync | Report 4 §5[cite: 99, 100, 101, 102]; Report 5 §5[cite: 143, 145, 146, 147, 148] | `INGESTION_PIPELINES.md` §01–02 | `T-012` | `tests/unit/clockSyncAndContinuitySolver.test.ts` |
+| **REQ-B2B-01** | Coach Homework & Review Studio (B2B2C FEN assignment & cohort matrix) | Report 2 §4.3[cite: 26] | `DATA_MODEL_AND_PERSISTENCE.md` §02, `ARCHITECTURE.md` §04 | `T-012` | `tests/e2e/coach-homework-studio.spec.ts` |
+
+```
+
+---
+
+## File 16: `docs/OPEN_QUESTIONS.md`
+
+```markdown
+# OPEN_QUESTIONS.md — Unresolved Decisions, Missing Evidence & Pre-Implementation Spikes
+
+---
+
+## 01 / Owner Decisions Required (Non-Blocking for `T-001`, Blocking for Specific Adapters)
+
+| ID | Decision Topic | Competing Options & Trade-Offs | Recommended Default (Used Until Owner Overrides) | Affected Tasks |
+| :--- | :--- | :--- | :--- | :--- |
+| **OQ-01** | **Board Renderer License (`@lichess-org/chessground` GPLv3 vs. Permissive MIT/Custom Grid)** | **Option A (Proprietary-Safe):** Implement `IBoardRendererPort` using a custom 64-square CSS Grid + SVG vector overlay (or MIT-licensed `cm-chessboard`) + Colin Burnett's BSD-3-Clause SVG pieces. Preserves 100% proprietary closed-source IP for Torkiv Labs.<br>**Option B (GPLv3 Client):** Bundle `@lichess-org/chessground` directly and publish the client web app repository under GPL-3.0. | **Option A** (Custom 64-Square CSS Grid + SVG Trajectory Layer behind `IBoardRendererPort` so no GPLv3 obligation infects the proprietary frontend bundle). | `T-002`, `T-003` |
+| **OQ-02** | **Billing & Subscription Provider (Post-MVP Monetization)** | Neighboring `torkiv-labs` projects use **Polar.sh** (`cast-backend/docs/BILLING_POLAR.md`, `txtCaster-backend`) or **Dodo Payments** (`Nexuq/docs/adr/0047-dual-rail-saas-billing-dodo-primary.md`), whereas `Nexoly` deferred payments in MVP (`0008-no-payments-mvp.md`)[cite: 181]. | **No-Payments Gate in Phase 1 Core** (following `Nexoly` `0008`), with Polar/Dodo webhook adapter slotted into Phase 3 alongside the B2B2C Coach Studio. | `T-012` |
+
+---
+
+## 02 / Missing Primary-Source Evidence Inventory
+
+1. **`AI Chess Startup Market Research.pdf`:** Present in `chess2gm/researches/` on disk[cite: 181, 182] but was only referenced via conversation summary (`$14.99/mo` B2C, `$29–$49/mo` B2B2C, `~$0.26/user/mo` compute cost). Does not affect software engineering behavior.
+2. **Partially Unrendered / Truncated Book PDFs in `chess2gm/books/`:**
+   - `Perfect Your Chess.pdf`: Pages 101–159 (Part 3 *"Answer a Question"* verbatim prompts) were blank in the PDF stream[cite: 163]. `Comp 1`/`Comp 3` implements the 2-step comparative/binary drill mechanic using the 7 comparative dilemmas extracted from pp. 1–100[cite: 163].
+   - `Bobby Fischer Teaches Chess.pdf`: Pages 101–348 unrendered[cite: 168]; Frames 1–66 (pp. 1–100) fully supplied the 3 check-evasion vectors and `UNPINNED_DEFENDER_ERROR` / `VACATED_FLIGHT_SQUARE_ERROR` rules[cite: 168].
+   - `Grandmaster Preparation_ Calculation.pdf`: Truncated at p. 150[cite: 157]; Chapters 7–8 (*Imagination* & *Traps*) were recovered via *Excelling at Chess Calculation* and Chapters 1–5 cross-references[cite: 157].
+   - `Grandmaster Training Camp 1 - Calculation.pdf`: Scanned PDF OCR-extracted for pp. 1–100 (all 6 domain intros + 300 diagrams + Solutions 1–15)[cite: 171].
+
+---
+
+## 03 / Required Pre-Implementation Feasibility Spikes
+
+1. **Spike S-01 (Inside `T-005`): iOS Safari Dual-Worker Memory Ceiling:** Measure peak WebContent RAM when `stockfish-18-lite-single.wasm` (`Hash: 16 MB`) and `onnxruntime-web` (`maia3-5m.onnx`) are both loaded in the same tab. If peak RAM exceeds `220 MB`, enforce lazy worker lifecycle (terminate `stockfish.worker` before spawning `maia3.worker` or run sequentially).
+2. **Spike S-02 (Inside `T-003`): `Mode B` Single-Tap Disambiguation Distribution:** Verify across the 100 seed positions that single-tap destination resolution (`legalMoversToSquare(sq).length === 1`) holds for $\ge 70\%$ of midgame plies and that the `Micro-Radial Halo` renders cleanly near board edges (`a`-file, `h`-file, rank `1`, rank `8`) without clipping outside the `390px` mobile viewport[cite: 9, 10, 15].
+
+```
+
+---
+
+## File 17: `PLAN.md`, `docs/execution/PROGRESS.md` & Task Briefs (`T-001` to `T-012`)
+
+### `PLAN.md`
+
+```markdown
+# PLAN.md — Dependency-Ordered Implementation Roadmap & Completion Gates
+
+---
+
+## 01 / Execution Waves & Task Dependency Graph
+
+```text
+Wave 1: Foundation & Static Board Engine (Comp 1 Core)
+  T-001 (Workspace, FSD Lint, COOP/COEP, Quiet Luxury Tokens & Dexie DB)
+    └──▶ T-002 (ShadowMailbox64, Dual-Layer Chess State & IBoardRendererPort + Audio/Haptics)
+           └──▶ T-003 (Dual-Mode Spatial-Motor Input: Ghost Drag + Radial Tap + XState Machine)
+                  └──▶ T-004 (Mobile 6-Band Zero-Scroll Viewport, 2D Odometer Scrubber & Stepping-Stone Lock)
+
+Wave 2: Hybrid Neural-Symbolic Auditor & Socratic Coach (Comp 2 & Comp 3 Core)
+  T-005 (Web Worker Pool: Stockfish 17.1+/19 WASM + maia3-js ONNX + Pre-Engine Legality Gate)
+    └──▶ T-006 (Propositional Delta Engine, Group A–E Pedagogical Detectors & Yusupov DAG Grader)
+           └──▶ T-007 (13 Endgame Tabiya Recognizers & Mathematical Tempo/Square Counting Engine)
+                  └──▶ T-008 (Comp 3: Ramesh 3-Attempt Socratic Engine, 4 Personas & Zero-Leakage Filter)
+
+Wave 3: Game Miner, Telemetry & End-to-End User Journeys (Comp 4, Comp 5 & Phase 1/2 Flows)
+  T-009 (Comp 4: [Chess.com/Lichess](https://Chess.com/Lichess) Public PGN Streamer, [%clk] Parser & Critical FEN Mining Filters)
+    └──▶ T-010 (Comp 5: Telemetry Reducers, Hendriks Variance Guard, Onboarding Dossier & Peak-End Replay)
+           └──▶ T-011 (Phase 2 Specialized Modes: Volokitin 3 Modes, Kraai 3-6-9, Blind Eval Bar & Voice-to-Tree)
+                  └──▶ T-012 (Phase 3 Studio: Coach Homework Studio, Passkey Sync & Corpus Ingestion CLI)
+
+```
+
+```
+
+---
+
+### `docs/execution/PROGRESS.md`
+```markdown
+# PROGRESS.md — Implementation Execution Ledger
+
+| Task ID | Task Title | Wave | Status | Owner / Agent | Verification Gate |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **T-001** | Workspace Scaffolding, FSD Boundaries, `COOP`/`COEP` Middleware, Quiet Luxury Tokens & `Dexie` DB | Wave 1 | `READY` | Unassigned | `typecheck` + `lint:boundaries` + `test:contracts` |
+| **T-002** | `ShadowMailbox64` Dual-Layer State, `IBoardRendererPort` (`3.4:1` Grid) & Web Audio/Haptics | Wave 1 | `BLOCKED_BY: T-001` | Unassigned | `shadowMailbox64.test.ts` + Audio/Board render test |
+| **T-003** | `Comp 1` Dual-Mode Spatial-Motor Engine (Ghost Drag + Radial Tap) & `XState v5` Machine | Wave 1 | `BLOCKED_BY: T-002` | Unassigned | `dual-mode-tree-input.spec.ts` |
+| **T-004** | Mobile `390x844` Zero-Scroll 6-Band Layout, 2D Odometer Scrubber & Tisdall Stepping-Stone Lock | Wave 1 | `BLOCKED_BY: T-003` | Unassigned | `mobile-zero-scroll.spec.ts` + `stepping-stone.spec.ts` |
+| **T-005** | `Comp 2` Worker Pool (`Stockfish WASM` + `maia3-js` ONNX), Legality Gate & Safari RAM Spike | Wave 2 | `BLOCKED_BY: T-001` | Unassigned | `worker-pool-and-fallback.spec.ts` |
+| **T-006** | `Comp 2` Propositional Delta Engine, Group A–E Symbolic Detectors & Yusupov Multi-Point Grader | Wave 2 | `BLOCKED_BY: T-002, T-005` | Unassigned | `pedagogicalDetectors.test.ts` + `yusupovDagGrader.test.ts` |
+| **T-007** | `Comp 2` 13 Endgame Tabiya Anchors & Mathematical Counting Algorithms (`END-01..13`) | Wave 2 | `BLOCKED_BY: T-006` | Unassigned | `endgameTabiyas.test.ts` (Fixtures 09–25) |
+| **T-008** | `Comp 3` Ramesh 3-Attempt Socratic Engine, 4 Personas & Deterministic Zero-Leakage Filter | Wave 2 | `BLOCKED_BY: T-006` | Unassigned | `zeroLeakage.test.ts` + `socraticStateMachine.test.ts` |
+| **T-009** | `Comp 4` Chess.com/Lichess Public PGN Streamer, `[%clk]` Parser & Critical FEN Mining Filters | Wave 3 | `BLOCKED_BY: T-006` | Unassigned | `miningPredicates.test.ts` + API route integration test |
+| **T-010** | `Comp 5` Telemetry Reducers, Hendriks Variance Guard, Value-First Onboarding & Peak-End Dossier | Wave 3 | `BLOCKED_BY: T-004, T-008, T-009` | Unassigned | `telemetryAggregator.test.ts` + `onboarding-diagnostic.spec.ts` |
+| **T-011** | Phase 2 Modes: Volokitin 3 Modes, Kraai 3-6-9 Classical, Leitão Blind Eval Bar & Voice-to-Tree | Wave 3 | `BLOCKED_BY: T-010` | Unassigned | `volokitin-drill-modes.spec.ts` + `kraai369Mode.test.ts` |
+| **T-012** | Phase 3 Studio: Coach Homework Studio, Passkey/Postgres Cloud Sync & Corpus Ingestion CLI | Wave 3 | `BLOCKED_BY: T-010` | Unassigned | `coach-homework-studio.spec.ts` + `clockSync.test.ts` |
+
+```
+
+---
+
+### Task Briefs (`docs/execution/tasks/T-001.md` through `T-012.md`)
+
+#### `docs/execution/tasks/T-001.md`
+
+```markdown
+# T-001: Workspace Scaffolding, FSD Boundaries, COOP/COEP Middleware, Quiet Luxury Tokens & Dexie DB
+
+- **Objective:** Initialize the Next.js 15+ TypeScript strict workspace, enforce FSD layer isolation via `eslint-plugin-boundaries`, configure `COOP`/`COEP` cross-origin isolation middleware, implement the Quiet Luxury CSS tokens (`--wb-*`), compile all Zod contracts in `src/entities/*/model/contracts.ts`, and initialize `Chess2GmLocalDB` (`Dexie.js`).
+- **Linked Requirements:** `REQ-UX-01`, `REQ-CHESS-01`, `REQ-AUDIT-01`, `REQ-TELEM-01`.
+- **Prerequisites:** None (First task ready to start).
+- **Canonical Docs:** `ARCHITECTURE.md` §02, `TECH_STACK.md` §01, `docs/CONTRACTS_AND_SCHEMAS.md` §01–04, `docs/DESIGN_SYSTEM_AND_UX.md` §01, `docs/DATA_MODEL_AND_PERSISTENCE.md` §01.
+- **Expected Code Areas:** `package.json`, `tsconfig.json`, `eslint.config.mjs`, `src/middleware.ts`, `src/shared/styles/tokens.css`, `src/shared/db/localDb.ts`, `src/entities/*/model/contracts.ts`, `tests/unit/contracts.test.ts`.
+- **Required Behavior & Edge Cases:**
+  1. `src/middleware.ts` injects `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` on all routes.
+  2. `eslint-plugin-boundaries` fails the build if any `src/features/<sliceA>` imports from `src/features/<sliceB>` or higher layers.
+  3. `VariationNodeSchema.refine()` rejects any node where `isStrictlyLegal === false` and `strictMentalFen !== null`.
+- **Verification Steps & Definition of Done:**
+  - `pnpm run typecheck && pnpm run lint:boundaries && pnpm run test:contracts` all exit `0`.
+
+```
+
+#### `docs/execution/tasks/T-002.md`
+
+```markdown
+# T-002: `ShadowMailbox64` Dual-Layer State, `IBoardRendererPort` (`3.4:1` Grid) & Web Audio/Haptics
+
+- **Objective:** Implement the dual-layer board state controller (`chess.js` `strictMentalFen` + `ShadowMailbox64` relaxed 64-square array), the proprietary-safe `IBoardRendererPort` (`3.4:1` square contrast + BSD-3-Clause/MIT SVG pieces + SVG trajectory overlay), and the procedural Web Audio/Haptic synthesizer.
+- **Linked Requirements:** `REQ-UX-01`, `REQ-CHESS-01`.
+- **Prerequisites:** `T-001`.
+- **Canonical Docs:** `docs/CONTRACTS_AND_SCHEMAS.md` §02.1, `docs/DESIGN_SYSTEM_AND_UX.md` §01–02, `docs/decisions/0003-shadow-mailbox64-strict-otb-legality.md`, `docs/decisions/0007-gplv3-licensing-isolation-and-board-renderer-port.md`.
+- **Expected Code Areas:** `src/shared/lib/shadow-mailbox64/`, `src/shared/lib/board-renderer/`, `src/shared/lib/audio-synth/`.
+- **Required Behavior & Edge Cases:**
+  1. Handle castling rook displacement, en passant pawn removal, and 4-piece promotion/underpromotion in both `strictMentalFen` and `ShadowMailbox64`.
+  2. In `Level 3` mode, classify all 6 `SpatialCorruptionType` cases (`GHOST_ORIGIN_VACATED_EARLIER`, `GHOST_ORIGIN_CAPTURED_EARLIER`, `ILLEGAL_PIN_BREACH`, `UNRESOLVED_KING_IN_CHECK`, `BLOCKED_SLIDER_RAY_TRAVERSAL`, `ILLEGAL_PAWN_CAPTURE_OR_GEOMETRY`) without throwing or blocking subsequent plies.
+  3. Synthesize `180 Hz` mental tap, `125 Hz` physical thud, and `3.2 kHz` detent click via Web Audio API with safe iOS Safari fallback when `navigator.vibrate` is undefined.
+- **Verification Steps & Definition of Done:**
+  - Unit tests pass on `fixture-02` (`Retained Image` at ply 4) and `fixture-04` (Fischer unpinned defender).
+
+```
+
+#### `docs/execution/tasks/T-003.md`
+
+```markdown
+# T-003: `Comp 1` Dual-Mode Spatial-Motor Engine (Ghost Drag + Radial Tap) & `XState v5` Machine
+
+- **Objective:** Build the `Comp 1` interaction controller supporting simultaneous `Mode A` (`Mental-Origin Ghost Dragging` with `160ms` elastic snap-back) and `Mode B` (`Target-First Auto-Resolving Radial Tap` + edge-aware `Micro-Radial Halo`), Progressive Scaffolding (`Levels 1–3`), gesture branching, and the 5-segment Evaluation Arc, governed by `boardMachine.ts` (`XState v5`).
+- **Linked Requirements:** `REQ-UX-02`, `REQ-UX-03`, `REQ-CHESS-03`.
+- **Prerequisites:** `T-002`.
+- **Canonical Docs:** `ARCHITECTURE.md` §03 (`Comp 1`), `docs/CONTRACTS_AND_SCHEMAS.md` §05, `docs/OPEN_QUESTIONS.md` (`Spike S-02`).
+- **Expected Code Areas:** `src/features/tactile-tree-input/`.
+- **Required Behavior & Edge Cases:**
+  1. When `rootFen` holds an obsolete captured enemy piece on square `f5` and the user's mental Knight now occupies `f5`, dragging from `f5` locks the visual `rootFen` sprite in place and drags the translucent Knight silhouette (`Mode A`).
+  2. Tapping square `a8`, `h8`, `a1`, or `h1` when disambiguation is required shifts the `Micro-Radial Halo` inward so zero slices clip outside the board container (`Spike S-02`).
+  3. Enforce Ramesh's Obvious-Move Quarantine guard once if `thinkTimeMs < 10000` and `candidateRootIds.length === 1`.
+- **Verification Steps & Definition of Done:**
+  - Playwright `dual-mode-tree-input.spec.ts` passes across Plies 1–6 on desktop and mobile touch emulation, plus full keyboard navigation (`Arrow` keys + `Space/Enter`).
+
+```
+
+#### `docs/execution/tasks/T-004.md`
+
+```markdown
+# T-004: Mobile `390x844` Zero-Scroll 6-Band Layout, 2D Odometer Scrubber & Tisdall Stepping-Stone Lock
+
+- **Objective:** Implement the responsive workbench shells, including the strict 6-band mobile portrait viewport (`44+390+36+60+184+56px`), the 2D Horizontal Tree Scrubber with vertical odometer sub-branch flipping, Tisdall's 3-step `SteppingStoneDeltaCommit` overlay at Ply 3–6, and automatic `Dexie` draft recovery on tab reload.
+- **Linked Requirements:** `REQ-UX-04`, `REQ-CHESS-02`.
+- **Prerequisites:** `T-003`.
+- **Canonical Docs:** `docs/DESIGN_SYSTEM_AND_UX.md` §04–05, `docs/PEDAGOGICAL_RULES_CATALOG.md` (`TISDALL_CH2_001` & `002`).
+- **Expected Code Areas:** `src/widgets/mobile-six-band-viewport/`, `src/features/tactile-tree-input/ui/SteppingStoneOverlay.tsx`, `src/features/tactile-tree-input/ui/HorizontalTreeScrubber.tsx`.
+- **Required Behavior & Edge Cases:**
+  1. During `02C_STEPPING_STONE_LOCK`, hide the written move ribbon and require the user to tap moved-piece destination squares, captured-piece squares, and altered pawn files before unlocking Plies 5–8.
+  2. Reloading the page mid-tree restores the exact `VariationTreeDAG` and `XState` state from `Dexie.sessionDrafts`.
+- **Verification Steps & Definition of Done:**
+  - `mobile-zero-scroll.spec.ts` verifies `scrollHeight <= innerHeight` across all 6 stages at `390x844`.
+
+```
+
+#### `docs/execution/tasks/T-005.md`
+
+```markdown
+# T-005: `Comp 2` Worker Pool (`Stockfish WASM` + `maia3-js` ONNX), Legality Gate & Safari RAM Spike
+
+- **Objective:** Implement `WorkerSupervisor` managing `stockfish.worker.ts` (`nmrugg/stockfish.js` multi-threaded + `lite-single` fallback) and `maia3.worker.ts` (`maia3-js` `"5m"` variant with `IndexedDB` model caching and up to 8 `priorFens`), enforcing the Pre-Engine Legality Gate (`ERR-03`) and executing `Spike S-01`.
+- **Linked Requirements:** `REQ-AUDIT-01`, `REQ-CHESS-01`.
+- **Prerequisites:** `T-001`.
+- **Canonical Docs:** `ARCHITECTURE.md` §02, `docs/CONTRACTS_AND_SCHEMAS.md` §03.1, `docs/VALIDATION_ERRATA.md` (`ERR-01`–`ERR-04`), `docs/OPEN_QUESTIONS.md` (`Spike S-01`).
+- **Expected Code Areas:** `src/features/hybrid-tree-auditor/workers/`, `public/engines/stockfish/`.
+- **Required Behavior & Edge Cases:**
+  1. Never send a node with `isStrictlyLegal === false` or `strictMentalFen === null` to Stockfish or `maia3-js`.
+  2. Normalize all Stockfish centipawn and WDL outputs strictly to the `rootFen` `sideToMove` perspective.
+  3. If Stockfish worker crashes or exceeds `10,000ms`, automatically respawn in `lite-single` mode and replay the request once.
+- **Verification Steps & Definition of Done:**
+  - `worker-pool-and-fallback.spec.ts` passes both with and without `COOP`/`COEP` headers, and confirms illegal mental branches do not crash Stockfish 19+.
+
+```
+
+#### `docs/execution/tasks/T-006.md`
+
+```markdown
+# T-006: `Comp 2` Propositional Delta Engine, Group A–E Symbolic Detectors & Yusupov Multi-Point Grader
+
+- **Objective:** Implement the Pruess Propositional State Delta calculator, all Group A–E deterministic pedagogical detectors (`RULE-VSSP-01..06`, `RULE-HOR-01..05`, `RULE-CAND-01..06`, `RULE-TACT-01..06`, `RULE-POS-01..05`), and the Yusupov Multi-Point DAG Grader ($1\text{--}4\star$, zero negative penalties, deferred root scoring, dual-branch split credit, `+0.5` fast-elimination bonus, and `1 consolation point`).
+- **Linked Requirements:** `REQ-AUDIT-02`, `REQ-AUDIT-03`, `REQ-CHESS-03`.
+- **Prerequisites:** `T-002`, `T-005`.
+- **Canonical Docs:** `docs/PEDAGOGICAL_RULES_CATALOG.md` §01–02, `docs/CONTRACTS_AND_SCHEMAS.md` §03.2, `docs/VALIDATION_ERRATA.md` (`ERR-08`–`ERR-12`).
+- **Expected Code Areas:** `src/features/hybrid-tree-auditor/detectors/`, `src/features/hybrid-tree-auditor/grader/yusupovGrader.ts`.
+- **Required Behavior & Edge Cases:**
+  1. Compute $C(d_i)$ to identify required stubborn opponent defenses at even plies.
+  2. Classify Studer's 4-way Process vs. Outcome matrix (`RIGHT_SOLUTION_SMART_PROCESS`, `WRONG_SOLUTION_SMART_PROCESS`, `RIGHT_SOLUTION_WRONG_PROCESS`, `WRONG_SOLUTION_WRONG_PROCESS`).
+- **Verification Steps & Definition of Done:**
+  - `pedagogicalDetectors.test.ts` and `yusupovDagGrader.test.ts` pass 100% on Golden Fixtures `01` through `08`.
+
+```
+
+#### `docs/execution/tasks/T-007.md`
+
+```markdown
+# T-007: `Comp 2` 13 Endgame Tabiya Anchors & Mathematical Counting Algorithms (`END-01..13`)
+
+- **Objective:** Implement the 13 deterministic endgame tabiya recognizers, mathematical counting algorithms (Dvoretsky–Bähr diagonal tempo balance, Studenecki's Floating Square inequality, 3-file side-check distance, 4th/5th-rank cutoff, Vancura, Kasparian color parity, Steckner bridge, and Van Perlo underpromotion/stalemate detectors), and De la Villa's 12 1-ply blunder detectors (`COMP2_FAULT_01..12`).
+- **Linked Requirements:** `REQ-AUDIT-03`.
+- **Prerequisites:** `T-006`.
+- **Canonical Docs:** `docs/PEDAGOGICAL_RULES_CATALOG.md` §03 (`END-01..13`).
+- **Expected Code Areas:** `src/features/hybrid-tree-auditor/endgames/`.
+- **Required Behavior & Edge Cases:**
+  1. When a variation node matches an endgame tabiya anchor (`END-01..13`), attach `matchedEndgameTabiyaId` and evaluate via the exact mathematical predicate.
+  2. Detect rook (`=R`), bishop (`=B`), and knight (`=N`) underpromotion requirements when `P=Q` induces diagonal or orthogonal stalemate traps.
+- **Verification Steps & Definition of Done:**
+  - `endgameTabiyas.test.ts` passes 100% on Golden Fixtures `09` through `25`.
+
+```
+
+#### `docs/execution/tasks/T-008.md`
+
+```markdown
+# T-008: `Comp 3` Ramesh 3-Attempt Socratic Engine, 4 Personas & Deterministic Zero-Leakage Filter
+
+- **Objective:** Implement `Comp 3`, including Ramesh's 3-Attempt progressive self-correction state machine (`STAGE_1` self-check $\rightarrow$ `STAGE_2` unassisted refutation hunt $\rightarrow$ `STAGE_3` divergence node pinpoint + physical board animation $\rightarrow$ `STAGE_4` geometric vector hint), the 4 titled Personas (`Naroditsky/Shankland`, `Toth/Ramesh`, `Seirawan/Aagaard`, `Dvoretsky/Kavutskiy`), Hendriks's anti-dogmatic prompt guardrails, `/api/v1/socratic/format`, and the deterministic Zero-Leakage AST/Regex sanitizer with offline template fallback.
+- **Linked Requirements:** `REQ-COACH-01`.
+- **Prerequisites:** `T-006`.
+- **Canonical Docs:** `ARCHITECTURE.md` §03 (`Comp 3`), `docs/CONTRACTS_AND_SCHEMAS.md` §04, `docs/TESTING_AND_ACCEPTANCE.md` Tier 2.
+- **Expected Code Areas:** `src/features/socratic-sparring/`, `src/app/api/v1/socratic/format/route.ts`.
+- **Required Behavior & Edge Cases:**
+  1. Withhold the exact divergence ply during Attempts 1 and 2 so the student practices self-refutation first.
+  2. Strip any SAN/UCI token matching the winning refutation move and any numeric evaluation literal; enforce $\le 280$ characters; fall back seamlessly to local deterministic Persona templates if offline or API latency $> 1500\text{ms}$.
+- **Verification Steps & Definition of Done:**
+  - `zeroLeakage.test.ts` (100 adversarial leak payloads) and `socraticStateMachine.test.ts` pass 100%.
+
+```
+
+#### `docs/execution/tasks/T-009.md`
+
+```markdown
+# T-009: `Comp 4` Chess.com/Lichess Public PGN Streamer, `[%clk]` Parser & Critical FEN Mining Filters
+
+- **Objective:** Implement the server-proxied Chess.com and Lichess public archive importers (`/api/v1/import/chesscom` and `/api/v1/import/lichess`), `[%clk]` think-time parser, SHA-256 position deduplication, and the 4 `Comp 4` batch mining filters (Treacherous Maia-3 Lures, Dvoretsky Opponent Resource Hunt, Fischer/Gelfand Clarity Conversion, and Shankland Doubled-Pawn Intermediate Defense), plus the 100-position offline seed bank (`/public/corpus/seed-positions.json`).
+- **Linked Requirements:** `REQ-UX-05`, `REQ-MODE-02`.
+- **Prerequisites:** `T-006`.
+- **Canonical Docs:** `ARCHITECTURE.md` §03 (`Comp 4`), `docs/VALIDATION_ERRATA.md` (`ERR-04`, `ERR-06`), `docs/DATA_MODEL_AND_PERSISTENCE.md` §03.
+- **Expected Code Areas:** `src/features/game-archive-miner/`, `src/app/api/v1/import/`, `public/corpus/seed-positions.json`.
+- **Required Behavior & Edge Cases:**
+  1. Use `topK: 0` during bulk `maia.predictBatch()` game scanning to avoid $N \times (1+K)$ WDL overhead (`ERR-04`).
+  2. Handle `429` rate limits with `Retry-After` backoff and immediate fallback to the offline seed position bank.
+- **Verification Steps & Definition of Done:**
+  - `miningPredicates.test.ts` and API route mock-stream tests pass 100%.
+
+```
+
+#### `docs/execution/tasks/T-010.md`
+
+```markdown
+# T-010: `Comp 5` Telemetry Reducers, Hendriks Variance Guard, Value-First Onboarding & Peak-End Dossier
+
+- **Objective:** Implement `Comp 5` analytical reducers (Effective Horizon Ply, Candidate Completeness, Heisman Tactical Rating equation & $4^{-(\Delta\text{Elo}/400)}$ Unsafe-Move Decay, Yusupov 50%/70%/85% graduation gates, Hendriks Pre-Engine Candidate Logging Gate & Binomial Variance Filter $\pm 0.97\text{ pts / 9g}$), the Value-First Onboarding flow (`25%` Endowed Progress bar), the Editorial Dashboard (`Cmd+K`), and the Kahneman Peak-End Session Replay Dossier.
+- **Linked Requirements:** `REQ-UX-05`, `REQ-TELEM-01`.
+- **Prerequisites:** `T-004`, `T-008`, `T-009`.
+- **Canonical Docs:** `docs/CONTRACTS_AND_SCHEMAS.md` §04, `docs/DESIGN_SYSTEM_AND_UX.md` §03 (Journeys 1–3), `docs/VALIDATION_ERRATA.md` (`ERR-11`).
+- **Expected Code Areas:** `src/features/telemetry-aggregator/`, `src/pages/onboarding-diagnostic/`, `src/pages/dashboard/`, `src/pages/daily-workbench/`.
+- **Required Behavior & Edge Cases:**
+  1. Never emit "form slump" or psychological tilt warnings when recent performance is within $\pm 0.97\text{ pts / 9 games}$ or sample size $N < 50$.
+  2. In `BlunderStudioPage`, lock the Stockfish evaluation bar until the user logs the candidate moves and threats they considered during the game (Hendriks Pre-Engine Gate).
+- **Verification Steps & Definition of Done:**
+  - `telemetryAggregator.test.ts` and Playwright `onboarding-diagnostic.spec.ts` pass 100%.
+
+```
+
+#### `docs/execution/tasks/T-011.md`
+
+```markdown
+# T-011: Phase 2 Specialized Modes: Volokitin 3 Modes, Kraai 3-6-9 Classical, Blind Eval Bar & Voice-to-Tree
+
+- **Objective:** Implement Volokitin's 3 zero-prompt-bias drill modes (*Make the Next Move*, *Find the Win*, and *Answer a Question* with the 2-step anti-guessing guardrail), Kraai's 3-6-9 Classical Checkpoint mode (`M_3, M_6, M_9` trajectory tracking) + Studer's 6-position 45-minute aggregate clock mode, Leitão's Hybrid Blind Evaluation Bar mode, and grammar-constrained Voice-to-Tree dictation (`Web Speech API` + `ShadowMailbox64` Phonetic Beam Search).
+- **Linked Requirements:** `REQ-COACH-02`, `REQ-MODE-01`, `REQ-MODE-02`, `REQ-MODE-03`, `REQ-VOICE-01`.
+- **Prerequisites:** `T-010`.
+- **Canonical Docs:** `docs/PRODUCT_REQUIREMENTS.md` §02, `docs/INGESTION_PIPELINES.md` §02 (Stage 4 Beam Search), `docs/VALIDATION_ERRATA.md` (`ERR-03`).
+- **Expected Code Areas:** `src/widgets/workbench-stage-orchestrator/`, `src/features/tactile-tree-input/voice/`.
+- **Required Behavior & Edge Cases:**
+  1. In *Answer a Question* mode, selecting `Yes/No` or `Move A/Move B` awards credit only after the user executes the justifying refutation or follow-up move on the board.
+  2. Voice dictation resolves elliptical `"takes, takes"` chains via the focal-square continuity boost $\mathbb{I}_{\text{focal}}(\text{to}(m) == \text{sq}_{d-1})$ and never loads `Whisper-Tiny WASM` on mobile browsers.
+- **Verification Steps & Definition of Done:**
+  - `volokitin-drill-modes.spec.ts`, `kraai369Mode.test.ts`, and `phoneticBeamSearch.test.ts` pass 100%.
+
+```
+
+#### `docs/execution/tasks/T-012.md`
+
+```markdown
+# T-012: Phase 3 Studio: Coach Homework Studio, Passkey/Postgres Cloud Sync & Corpus Ingestion CLI
+
+- **Objective:** Implement WebAuthn Passkey / Magic-Link authentication, idempotent anonymous-to-account migration (`/api/v1/sync/claim-anonymous`) into PostgreSQL (`Drizzle ORM`), GDPR account export/erasure, the B2B2C Coach Homework & Review Studio, and the maintainer CLI tools (`tools/corpus-ingestor/`) for 4-stage Book Grounding and YouTube `[%clk]` clock-timestamp synchronization.
+- **Linked Requirements:** `REQ-INGEST-01`, `REQ-B2B-01`.
+- **Prerequisites:** `T-010`.
+- **Canonical Docs:** `docs/DATA_MODEL_AND_PERSISTENCE.md` §02–03, `docs/INGESTION_PIPELINES.md` §01–02.
+- **Expected Code Areas:** `src/shared/db/schema.ts`, `src/app/api/v1/sync/`, `src/app/api/v1/account/`, `src/pages/coach-studio/`, `tools/corpus-ingestor/`.
+- **Required Behavior & Edge Cases:**
+  1. Claiming an anonymous `Dexie` database into PostgreSQL uses `ON CONFLICT (user_id, client_record_id) DO NOTHING` so network retries never duplicate records.
+  2. Coach Studio allows assigning a FEN batch with a target horizon depth and displays each student's submitted `VariationTreeDAG`, Yusupov score, and fault breakdown.
+- **Verification Steps & Definition of Done:**
+  - `coach-homework-studio.spec.ts` and `clockSyncAndContinuitySolver.test.ts` pass 100%.
+
+```
+
+---
+
+## 07 / Final Package Audit & Handoff Summary
+
+### 1. Files Created (Complete Contents Provided Across Batch 1 & Batch 2 — Not Yet Saved to Disk)
+
+* **Root Level:** `README.md`, `AGENTS.md` (with `CLAUDE.md` copy & `GEMINI.md -> AGENTS.md` symlink), `ARCHITECTURE.md`, `TECH_STACK.md`, `PLAN.md`.
+* **`docs/` Core Specifications:** `docs/README.md`, `docs/VALIDATION_ERRATA.md`, `docs/PRODUCT_REQUIREMENTS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/CONTRACTS_AND_SCHEMAS.md`, `docs/PEDAGOGICAL_RULES_CATALOG.md`, `docs/DESIGN_SYSTEM_AND_UX.md`, `docs/DATA_MODEL_AND_PERSISTENCE.md`, `docs/INGESTION_PIPELINES.md`, `docs/TESTING_AND_ACCEPTANCE.md`, `docs/OPEN_QUESTIONS.md`.
+* **`docs/decisions/` (ADRs):** `0001` through `0007`.
+* **`docs/execution/`:** `PROGRESS.md` and `tasks/T-001.md` through `T-012.md`.
+
+### 2. Coverage Audit Results
+
+* **Requirement Disposition:** All 20 macro-requirements (`REQ-UX-01..05`, `REQ-CHESS-01..03`, `REQ-AUDIT-01..03`, `REQ-COACH-01..02`, `REQ-MODE-01..03`, `REQ-VOICE-01`, `REQ-TELEM-01`, `REQ-INGEST-01`, `REQ-B2B-01`) covering the complete product vision across all 5 research reports, 20 books, and 30 master video lectures are mapped to canonical specs, tasks (`T-001`–`T-012`), and automated acceptance checks in `docs/REQUIREMENTS_TRACEABILITY.md`.
+* **Contradictions Resolved:** Fixed the 8-state vs. 9-state machine contradiction (`ERR-01`), eliminated the non-existent Stockfish `go qsearch` command (`ERR-02`), added the Pre-Engine Legality Gate to prevent Stockfish 19+ `CRITICAL ERROR` crashes on illegal mental FENs (`ERR-03`), verified `maia3-js` 8-FEN history conditioning and `topK: 0` batch cost (`ERR-04`), isolated GPLv3 licensing (`ERR-05`), and corrected all pedagogical misattributions (`ERR-08` through `ERR-12`).
+
+### 3. Remaining Decisions & Missing Evidence
+
+* **Owner Decisions (`docs/OPEN_QUESTIONS.md`):**
+1. `OQ-01`: Confirm whether to use the recommended **Option A (Proprietary-Safe Custom 64-Square CSS Grid / MIT `cm-chessboard` behind `IBoardRendererPort`)** or **Option B (GPL-3.0 open-source frontend with `@lichess-org/chessground`)**.
+2. `OQ-02`: Confirm whether Phase 3 billing uses **Polar.sh** or **Dodo Payments** (Phase 1 & 2 require no payment gateway).
+
+
+* **Missing Raw Pages Disclosed:** Unrendered page ranges in `Perfect Your Chess.pdf` (pp. 101–159), `Bobby Fischer Teaches Chess.pdf` (pp. 101–348), `GM Preparation: Calculation.pdf` (pp. 151+), and `GM Training Camp 1.pdf` (pp. 101–362) are explicitly documented in `docs/OPEN_QUESTIONS.md` §02.
+
+
+
+### 4. Feasibility Checks Needed Before / During Implementation
+
+* **Spike S-01 (in `T-005`):** Empirical memory profiling of `stockfish-18-lite-single.wasm` + `maia3-5m.onnx` on iOS Safari to verify the `< 180 MB` heap budget.
+* **Spike S-02 (in `T-003`):** Edge-square (`a1/h1/a8/h8`) viewport clamping check for the `Micro-Radial Halo` on `390px` mobile screens.
+
+### 5. First Implementation Task Ready to Start
+
+* **`docs/execution/tasks/T-001.md` (`Workspace Scaffolding, FSD Boundaries, COOP/COEP Middleware, Quiet Luxury Tokens & Dexie DB`)** has zero blocking dependencies and is ready for immediate execution by a coding agent once the Markdown files above are saved to the repository.

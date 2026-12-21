@@ -1,0 +1,4 @@
+info depth 243 seldepth 4 multipv 1 score mate 2 nodes 10363 nps 2072600 hashfull 0 tbhits 0 time 5 pv a6b7 h8g8 b7g7
+info depth 244 seldepth 4 multipv 1 score mate 2 nodes 10407 nps 2081400 hashfull 0 tbhits 0 time 5 pv a6b7 h8g8 b7g7
+info depth 245 seldepth 4 multipv 1 score mate 2 nodes 10447 nps 2089400 hashfull 0 tbhits 0 time 5 pv a6b7 h8g8 b7g7
+bestmove a6b7 ponder h8g8

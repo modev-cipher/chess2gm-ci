@@ -1,0 +1,166 @@
+{
+  "localWorkDate": "2026-10-25",
+  "recordedAtUtc": "2026-10-25T14:44:35.029868+00:00",
+  "status": "SCOPED_CORE_EXECUTION_REVIEW_AND_DRAFT_CONTRACT_CORRECTIONS_COMPLETE; RUNTIME_FEATURE_ACCEPTANCE_OPEN",
+  "scope": "Core application commands, audit input/coverage and staged disclosure specification; no new runtime features, migrations or frontend/mobile/UI changes",
+  "checks": [
+    {
+      "command": "npm --prefix docs ci --ignore-scripts",
+      "result": "PASS",
+      "log": "final/docs-install.log"
+    },
+    {
+      "command": "npm run verify:core",
+      "exitCode": 0,
+      "log": "final/core-check.log",
+      "nativeTestsPassed": 13,
+      "postgresTestsIgnored": 10,
+      "nodeHostedReleaseWasmChecksPassed": 3,
+      "schemaTaskDecisionChecksPassed": 31,
+      "scope": "Rust formatting/Clippy/native; generated contracts/types; Node-WASM; documentation/specification"
+    },
+    {
+      "command": "npm --prefix docs run verify",
+      "exitCode": 0,
+      "log": "final/docs-check.log",
+      "canonicalDocuments": 70,
+      "relativeLinks": 776,
+      "preservedReferenceHashes": 67,
+      "legacyFixtures": 25,
+      "legacyExamples": 10,
+      "schemaTaskDecisionChecksPassed": 31,
+      "scope": "Final edited specification/tests/documentation after composite check"
+    },
+    {
+      "command": "npm exec -- prettier --ignore-path /dev/null --check docs/specification/backend-core.ts docs/verification/backend-core.test.cjs docs/specification/documents.json docs/specification/core-decisions.json",
+      "exitCode": 0,
+      "log": "final/format-check.log"
+    }
+  ],
+  "observedRedRegressions": [
+    {
+      "log": "red/contracts.log",
+      "exitCode": 1,
+      "failedGroups": 5,
+      "before": "Stage/assistance/resolution/receipt/source-identity corrections",
+      "passingExistingChecks": 23
+    },
+    {
+      "log": "red/worker-input.log",
+      "exitCode": 1,
+      "failedGroups": 1,
+      "before": "Worker root/path/unit-digest correction; prior stage corrections already applied"
+    }
+  ],
+  "regressionSensitivityLimit": "Each grouped test stopped on its first failing assertion in the red run. Additional mutation/positive cases are passing boundary coverage, not separately observed red regressions.",
+  "protectedBaselineHashesVerified": {
+    "apps/api/migrations/0001_backend_core.sql": "c5c5f4d23693a13085d202307a07dd8a5f36c8ef8958ea8ef6dbf916c0ae3c33",
+    "apps/api/migrations/0002_core_transitions.sql": "f888cc571a045e6e109226c1551b02c67a42689973b99bbfbaa5fe2911e23683",
+    "apps/api/migrations/0003_acceptance_integrity.sql": "b3e935d7a284b5f612b8a3abc89586a545a8ba1b8d40af9ea7f09de36fab01c8",
+    "apps/api/migrations/0004_context_and_disclosure.sql": "0d978ac281af9a445adca637579df005bc18273abe004118e5fe39c3e96d588a",
+    "apps/api/migrations/0005_worker_bounds.sql": "82186955fe3d25c0b4a4480f2163f1305a7c3ee32aba467cb92244f43d7867ae",
+    "apps/api/migrations/0006_erasure_and_work_guards.sql": "e0df65f0348634d17b9f6443f9dc0c8ad0ba9e562750af2f3c996877b66083da",
+    "apps/api/migrations/0007_final_core_consistency.sql": "cd0ec54aa283153a3b5b5b8b07b11a054d50047c0935f5bc37a02976ec3cb5a7",
+    "apps/api/migrations/0008_database_design_guards.sql": "1d2e5f359e17daf55fd024821e35a6be1fefe12a70b23703543953581b4ec891",
+    "apps/api/src/storage.rs": "909e1d59fce9d10f00c460f8c76bd3f720a1336d9a663cdd017fc764c0cef374",
+    "apps/api/src/lib.rs": "0a525d33e60f1da89cff24baf338fecd1e22913e3fb65f4e8b6bf0a9c07c9ac9",
+    "apps/api/src/main.rs": "9ee3f34d5a79457ebbdb4784ed96505faa2b90f003c16e14a3f8ee8bc26c1e42",
+    "docs/specification/contracts.ts": "c091cd5cfcff73ffbd3647c8a321e9a2bdb1f2b2bb11bf71cca67cc7d87fd9e2",
+    "packages/contracts/fixtures/snapshots-v2.json": "c7c4738f5e53be91db9a0b54350297a61d0ee3318229415580d4391aefea516a"
+  },
+  "databaseReviewRuntimeAndTestHashesVerified": {
+    "apps/api/Cargo.toml": "56a9129aa058da75ec7b02807f62be9ed8830bb13ec1a9c5000911b094ab9b0a",
+    "apps/api/migrations/0001_backend_core.sql": "c5c5f4d23693a13085d202307a07dd8a5f36c8ef8958ea8ef6dbf916c0ae3c33",
+    "apps/api/migrations/0002_core_transitions.sql": "f888cc571a045e6e109226c1551b02c67a42689973b99bbfbaa5fe2911e23683",
+    "apps/api/migrations/0003_acceptance_integrity.sql": "b3e935d7a284b5f612b8a3abc89586a545a8ba1b8d40af9ea7f09de36fab01c8",
+    "apps/api/migrations/0004_context_and_disclosure.sql": "0d978ac281af9a445adca637579df005bc18273abe004118e5fe39c3e96d588a",
+    "apps/api/migrations/0005_worker_bounds.sql": "82186955fe3d25c0b4a4480f2163f1305a7c3ee32aba467cb92244f43d7867ae",
+    "apps/api/migrations/0006_erasure_and_work_guards.sql": "e0df65f0348634d17b9f6443f9dc0c8ad0ba9e562750af2f3c996877b66083da",
+    "apps/api/migrations/0007_final_core_consistency.sql": "cd0ec54aa283153a3b5b5b8b07b11a054d50047c0935f5bc37a02976ec3cb5a7",
+    "apps/api/migrations/0008_database_design_guards.sql": "1d2e5f359e17daf55fd024821e35a6be1fefe12a70b23703543953581b4ec891",
+    "apps/api/src/storage.rs": "909e1d59fce9d10f00c460f8c76bd3f720a1336d9a663cdd017fc764c0cef374",
+    "apps/api/tests/database_design.rs": "20c9fa79af1e2bba6ec9e0705a66463c1be6620392a7279a079cfb069b7399e0",
+    "apps/api/tests/review_regressions.rs": "4144643a76c13edd0ee19c75e2b5773d543b95cf151c37fec9d0012b3457883e",
+    "apps/api/tests/storage.rs": "1028dc652ce1ec5c4a26886850dba9a2d5f23c5389692b9a87919083f2a2fa82",
+    "packages/contracts/fixtures/snapshots-v2.json": "c7c4738f5e53be91db9a0b54350297a61d0ee3318229415580d4391aefea516a"
+  },
+  "databaseEvidenceReuse": {
+    "path": "docs/execution/evidence/2026-10-25-database-design/evidence.json",
+    "sha256": "f558b9e6fa4abd8a505c305985b3cfe0f67a9dd495425ca58df8ad23e06dd8f4",
+    "explicitTestsPreviouslyPassed": 10,
+    "rerunInThisPhase": false,
+    "reason": "All eight migrations, API/repository and referenced core runtime/test sources unchanged; no database behavior edited"
+  },
+  "actualToolchain": {
+    "node": "24.22.0",
+    "npm": "11.19.1",
+    "rust": "1.99.1",
+    "tokio": "1.54.0",
+    "docsTypeScript": "5.7.3",
+    "zod": "3.24.4",
+    "chessJs": "1.4.0"
+  },
+  "primarySourceInspection": {
+    "http": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3",
+    "tokioBlockingSource": "/home/medo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.54.0/src/task/blocking.rs",
+    "tokioBlockingSourceSha256": "ff8743009dd0f12e46a7076913d5aa24cce1a9838b63f739e445262cf1e2a774",
+    "tokioOnlineVersionedPage": "Browser returned unavailable; local pinned source inspected instead"
+  },
+  "sourceHashes": {
+    "README.md": "ce83d127c8cea6b9cfb3be2b63142ec76f812069f796613a42b405bca544b954",
+    "ARCHITECTURE.md": "5cee75612285f35208241996b92d628d6ac1ebb3b6ecd5f17856cba3c1de874c",
+    "PLAN.md": "d8d6b949217a3ab7174a7f1e60bb99f714958919d0a5a758d7b3ae51deac9030",
+    "docs/README.md": "c4311da9c3f398872562e78433e613dc373e7d4ea9434c91598ce970c4f60574",
+    "docs/CORE_EXECUTION_REVIEW.md": "d0f355b9eb1a63669bf2e45840f736faf65e29542ab9ccff55f514de03aa003e",
+    "docs/DATABASE_DESIGN_REVIEW.md": "9ee1c10d8a5aa554b3bd2736415fe9054e14f4854af77f0e3dcf48f0cdf4a234",
+    "docs/BACKEND_CORE_BLUEPRINT.md": "cc9635edb656037e2dfc48210d9cce5a62a0148bd98726d9a04e1f71d697cfdf",
+    "docs/CONTRACTS_AND_SCHEMAS.md": "708478dad2536285a5b51fca6be55a0fb0b50d0534269c1916eda38983a86501",
+    "docs/STATE_MACHINES.md": "c50e6e504e158d188bd55c8e23621438b9611dc20940ac36ee45f48540f5be1a",
+    "docs/ENGINE_AND_AUDIT_SPEC.md": "bb559b7744c962f88b13cfa23e4b6d38644dedbb3744962f0c18f12e17722fd9",
+    "docs/OPEN_QUESTIONS.md": "59fd14c6ae10a05de454f5920b95410933c835d2e3a3e951a3a12e02f83efc9f",
+    "docs/VERIFICATION_REPORT.md": "82860b9c8792113976315e44dfa674e88dc0d3f3e55facaa0a6a39be81e46670",
+    "docs/TESTING_AND_ACCEPTANCE.md": "617b92ca6c8ed20c3b7197a1b5c1d9663986251515754398ef8bbe4fe8a2ade5",
+    "docs/SOURCES.md": "53ab70b6df6db00388ab86f8e449ed86b251f58dfaf5d8dafc6c28e73fb01041",
+    "docs/execution/PROGRESS.md": "214851af15867e9f4f920d9ecc0a901755d521ab8bb9e9101e6d439a3eeaa1d2",
+    "docs/specification/backend-core.ts": "b6c08648e2ab27b4a181d42b5755ae3efa443b22164af9f0fe411c5f5812b0f0",
+    "docs/verification/backend-core.test.cjs": "0100615909ad64ad37406be4d8bffdf64bd8d3bf83462f65669ed18df5b58dce",
+    "docs/specification/documents.json": "bfbc5b243a2b76bcbf8cbc0c18c67beb1d0340b5455563464c66968e52196742",
+    "docs/specification/core-decisions.json": "f88a4eeae827ef53eaea1586bc4e95ef7b5d7fc6ec3635c20f89871a984b3fe3",
+    "docs/verification/results.json": "af83ad986b99bd9817d40575bb27cf5a647e948ba026b7e8d507d34a8be872fd",
+    "docs/execution/tasks/T-002.md": "70dea9d5dcb653c1b8f5a01f2f135c37f98458524af5a59b68a18ab0ecda87b3",
+    "docs/execution/tasks/T-007.md": "642b7980b4e51e119a523e2a64e17c79b5797f512dc989002d98881e582ce678",
+    "docs/execution/tasks/T-008.md": "bed2c781a8f7de8eb0abb30ba9816868d5cfa2124311e843705f635544dc6fad",
+    "docs/execution/tasks/T-009.md": "539937f588ad3aa914c07525d1f89d7e872376bb9495d942513c44b37e937cf4",
+    "docs/execution/tasks/T-011.md": "f65c3c2b6f2516b0734f79c34bb5a49449f1f475508f26876fe32339b7ddcfb9",
+    "docs/execution/tasks/T-012.md": "c930587b3ddb97104fdcdd8d33f9bfec070169bab427b5f1e3094c09e37a8fc1",
+    "docs/execution/tasks/T-013.md": "bbb73453125af418efa5ea96849988af08e2839ba2f694006378e94889a9c002"
+  },
+  "logsSha256": {
+    "final/contracts-initial.log": "2682427ead9c2c3181744324c99e86dfe49a1e28fad2e225aaca2321dd2838a8",
+    "final/contracts-second.log": "bdba49bfda24aa839eaac4b2c3dd25d1cff03368d4470167925cdd1367839775",
+    "final/core-check.log": "bd531885975286969a5e97e965a9ddd5191d0aa49b999f01c74a708bbb739962",
+    "final/docs-check.log": "b71c790ac8d842d6e67b90903be6497202a7ecdbe147d42ad2b30730f7d6c052",
+    "final/docs-install.log": "0a2a5f4f00620afcbd9d1e07b3bfc20324a5cd700f97fd3c106aad72aeded5ed",
+    "final/format-check.log": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+    "red/contracts.log": "6874414d2d3406653f200f8345662f46dc3869da235e98af5f134b985f209371",
+    "red/worker-input.log": "ceb008ab7ea36db6569fd81a9170a93e7afcf24deff2c3dbdf250405bdf368ac"
+  },
+  "openImplementationGates": [
+    "T-002 typed Rust/public authorization/commands, expected-prior-submission check and draft/start command-result deduplication",
+    "T-007 actual unit descriptor hashing/storage, sealed acyclic coverage plan, live lease validation, single bounded recovery and supervised processes",
+    "T-008/T-009 exact pinned genuine engine/human artifacts, semantics and rights",
+    "T-010/T-011 grounded detectors, authored capability assessment and calibrated rubric execution",
+    "T-012/T-013 durable opportunity/request/authorization sequencing, source-bound projections and challenge lifecycle",
+    "T-019 timed-block orchestration; T-021/T-023 public policy, roles/erasure/restore/scale acceptance"
+  ],
+  "unrun": [
+    "Training HTTP/controller integration",
+    "Real engine/model inference",
+    "Production load/recovery and non-owner deployed grants",
+    "New PostgreSQL execution (unchanged previous evidence retained)",
+    "Frontend/mobile/UI/UX",
+    "Independent-agent review"
+  ],
+  "preservation": "No Git initialization/commit/publication/deployment; all eight migrations, V1 contracts and shared V2 snapshot corpus unchanged; existing work/research retained",
+  "featureTaskStatuses": "T-002/T-007 IN_PROGRESS; all other task statuses and dependencies unchanged"
+}

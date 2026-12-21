@@ -1,0 +1,484 @@
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 750;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("fonts/dm-mono-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+.progress-study {
+  --page: 1160px;
+  --chart-grid: color-mix(in srgb, var(--line-2) 36%, transparent);
+}
+
+.progress-study .page {
+  padding-top: clamp(1.5rem, 4vw, 3.125rem);
+}
+
+.progress-study .study-heading {
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: clamp(1.15rem, 3vw, 1.85rem);
+}
+
+.progress-study .study-heading h1 {
+  font-size: clamp(2.3rem, 6vw, 3.25rem);
+  letter-spacing: -0.045em;
+}
+
+.progress-study .scenario {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 0.35rem 0.7rem;
+}
+
+.progress-study .scenario select,
+.scope-select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-2);
+  background: var(--wash);
+  color: var(--ink);
+  font: 600 0.875rem / 1.3 var(--ui);
+}
+
+.progress-study .jump-nav {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.progress-study .jump-nav:focus-within {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+
+.progress-study .overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr) minmax(0, 0.58fr);
+  grid-template-areas:
+    "games games next"
+    "bench training training";
+  gap: clamp(12px, 1.45vw, 20px);
+  align-items: stretch;
+}
+
+.progress-study :is(.ledger-section, .next-sheet) {
+  background: var(--sheet);
+  border: var(--study-border);
+  border-radius: 20px;
+}
+
+.progress-study .ledger-section {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.progress-study #games {
+  grid-area: games;
+  background-color: var(--sheet);
+  background-image: radial-gradient(
+    ellipse at left top,
+    color-mix(in srgb, var(--you) 9%, var(--sheet)),
+    var(--sheet) 68%
+  );
+}
+
+.progress-study #benchmarks {
+  grid-area: bench;
+}
+.progress-study #training {
+  grid-area: training;
+}
+
+.progress-study h2 {
+  font-size: 1.22rem;
+  letter-spacing: -0.022em;
+}
+
+.progress-study #games h2 {
+  font-size: 1.38rem;
+}
+
+.rating-hero {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.7fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: clamp(1.1rem, 3vw, 2rem) 1.05rem;
+}
+
+.rating-headline {
+  display: grid;
+  justify-items: start;
+  gap: 0.38rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rating-headline h3 {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.rating-value {
+  font: 500 clamp(2.65rem, 5.3vw, 4.4rem) / 1.03 var(--mono);
+  letter-spacing: -0.085em;
+}
+
+.rating-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.55rem;
+}
+
+.rating-verdict .delta {
+  font-size: 0.97rem;
+  font-weight: 700;
+}
+
+.rating-verdict .is-improved {
+  color: var(--you-ink);
+}
+
+.rating-plot {
+  display: grid;
+  grid-template-columns: max-content minmax(2.75rem, 1fr) max-content;
+  column-gap: clamp(0.45rem, 1.25vw, 1rem);
+  min-width: 0;
+  margin: 0;
+}
+
+.plot-rows,
+.plot-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: stretch;
+}
+
+.plot-label {
+  display: grid;
+  align-content: center;
+  min-height: 56px;
+  padding-block: 0.28rem;
+}
+
+.plot-label > span,
+.plot-range,
+.plot-axis {
+  color: var(--ink-2);
+  font-size: 0.76rem;
+}
+
+.plot-label > strong {
+  font: 500 1rem / 1.22 var(--mono);
+  color: var(--ink);
+}
+
+.plot-track {
+  position: relative;
+  border-inline: 1px solid var(--chart-grid);
+  background:
+    linear-gradient(var(--chart-grid), var(--chart-grid)) center / 1px 100%
+      no-repeat,
+    linear-gradient(var(--chart-grid), var(--chart-grid)) center / 100% 1px
+      no-repeat;
+}
+
+.range-mark {
+  position: absolute;
+  inset: 0;
+  color: var(--ink-2);
+}
+
+.range-mark::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--range-start);
+  width: var(--range-width);
+  height: 5px;
+  transform: translateY(-50%);
+  border-radius: 10px;
+  background: currentColor;
+}
+
+.range-mark > i {
+  position: absolute;
+  left: var(--point);
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  border: 2px solid var(--sheet);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+.plot-row + .plot-row .range-mark {
+  color: var(--you-ink);
+}
+.plot-range {
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot-axis {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-top: 0.22rem;
+  font: 500 0.68rem / 1.3 var(--mono);
+}
+
+.plot-axis span:nth-child(2) {
+  text-align: center;
+}
+.plot-axis span:last-child {
+  text-align: right;
+}
+
+.rating-periods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: var(--study-border);
+}
+
+.rating-periods > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.05rem 0.45rem;
+  overflow-wrap: anywhere;
+}
+
+.rating-periods :is(b, span) {
+  font-size: 0.8rem;
+}
+.rating-periods span {
+  color: var(--ink-2);
+}
+.rating-periods b {
+  font-weight: 650;
+}
+
+.progress-study .measure-heading {
+  gap: 0.2rem 0.45rem;
+}
+
+.progress-study .observations,
+.progress-study .practice-pair {
+  gap: 0.65rem;
+}
+
+.progress-study .observation + .observation,
+.progress-study .practice-stat + .practice-stat {
+  padding-left: 0.65rem;
+}
+
+.progress-study :is(.obs-result, .practice-stat) strong {
+  font: 500 clamp(1.22rem, 2.35vw, 1.64rem) / 1.1 var(--mono);
+  letter-spacing: -0.065em;
+}
+
+.progress-study .obs-result {
+  column-gap: 0.44rem;
+}
+.progress-study .obs-context {
+  font-size: 0.8rem;
+}
+.progress-study .evidence {
+  margin-top: 0.55rem;
+}
+
+.benchmark-track,
+.practice-track {
+  height: 12px;
+  position: relative;
+  margin: 0.18rem 0;
+  background: linear-gradient(var(--chart-grid), var(--chart-grid)) center /
+    100% 2px no-repeat;
+}
+
+.benchmark-track .range-mark::before {
+  height: 3px;
+}
+.benchmark-track .range-mark > i {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  box-shadow: none;
+}
+.observation + .observation .benchmark-track .range-mark {
+  color: var(--coach);
+}
+
+.practice-track i {
+  position: absolute;
+  top: 5px;
+  height: 2px;
+  width: var(--fill);
+  background: var(--coach);
+}
+
+.practice-period,
+.pending-note {
+  font-size: 0.8rem;
+}
+
+.progress-study .next-sheet {
+  grid-area: next;
+  padding: clamp(1rem, 2.2vw, 1.55rem);
+  margin-top: 0;
+  background: color-mix(in srgb, var(--sheet) 96%, var(--you));
+}
+
+.progress-study .next-sheet h2 {
+  font-size: 0.93rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+  letter-spacing: 0;
+}
+
+.progress-study .next-sheet h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  letter-spacing: -0.033em;
+}
+
+.progress-study .next-sheet p {
+  font-size: 0.93rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.pattern-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.progress-study .next-sheet [data-action="practice"] {
+  color: var(--on-you);
+  background: var(--you);
+  border: 1px solid transparent;
+  min-height: 44px;
+  border-radius: var(--r-2);
+}
+
+.progress-study .next-sheet [data-action="practice"]:hover {
+  background: color-mix(in srgb, var(--you) 88%, #fff);
+}
+
+.progress-study .queue {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+}
+
+.progress-study .queue .btn {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--r-1);
+  background: transparent;
+}
+
+.progress-study .study-details {
+  margin-top: clamp(1.8rem, 4vw, 2.85rem);
+}
+
+@media (max-width: 900px) {
+  .progress-study .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "games games" "bench training" "next next";
+  }
+}
+
+@media (max-width: 560px) {
+  .progress-study .overview {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "games" "bench" "training" "next";
+  }
+
+  .progress-study .study-heading {
+    margin-bottom: 0.1rem;
+  }
+
+  .progress-study .scenario {
+    font-size: 0.78rem;
+  }
+
+  .progress-study .scenario select {
+    width: min(12rem, 100%);
+  }
+
+  .progress-study .jump-nav {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    margin: 0 0 0.35rem;
+  }
+
+  .rating-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+
+  .rating-headline {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  .rating-headline h3 {
+    grid-column: 1 / -1;
+  }
+  .rating-verdict {
+    justify-content: end;
+  }
+}
+
+@media (max-width: 360px) {
+  .rating-headline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rating-verdict {
+    justify-content: start;
+  }
+}
+
+@media (max-width: 390px) {
+  .progress-study .scenario {
+    max-width: 100%;
+  }
+  .rating-plot {
+    grid-template-columns: minmax(0, 0.9fr) minmax(2.75rem, 2fr) minmax(
+        0,
+        1.15fr
+      );
+  }
+  .plot-range {
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+}

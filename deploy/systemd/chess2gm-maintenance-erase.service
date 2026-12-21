@@ -1,0 +1,14 @@
+[Unit]
+Description=chess2gm pending account erasure processor
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=chess2gm
+Group=chess2gm
+EnvironmentFile=/etc/chess2gm/chess2gm.env
+ExecStart=/usr/local/bin/maintenance erase --limit 200
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

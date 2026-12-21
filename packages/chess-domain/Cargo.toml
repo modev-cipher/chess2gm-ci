@@ -1,0 +1,22 @@
+[package]
+name = "chess2gm-domain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+wasm = ["dep:wasm-bindgen"]
+pgn = ["dep:esca"]
+
+[dependencies]
+chess2gm-contracts = { path = "../contracts" }
+cozy-chess.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen = { version = "=0.2.129", optional = true }
+esca = { version = "=0.4.0", default-features = false, features = ["pgn"], optional = true }

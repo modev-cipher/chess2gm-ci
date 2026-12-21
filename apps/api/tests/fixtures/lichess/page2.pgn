@@ -1,0 +1,36 @@
+[Event "Rated Chess960 game"]
+[Site "https://lichess.org/LiCh3333"]
+[Date "2026.11.18"]
+[White "StubPlayer"]
+[Black "OpponentC"]
+[Result "1-0"]
+[UTCDate "2026.11.18"]
+[UTCTime "08:00:00"]
+[WhiteElo "1500"]
+[BlackElo "1500"]
+[Variant "Chess960"]
+[SetUp "1"]
+[FEN "bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w HFhf - 0 1"]
+[TimeControl "180+2"]
+
+1. d4 d5 1-0
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/LiCh5555"]
+[Date "2026.11.17"]
+[White "StubPlayer"]
+[Black "OpponentE"]
+[Result "1/2-1/2"]
+[UTCDate "2026.11.17"]
+[UTCTime "09:00:00"]
+[WhiteElo "1605"]
+[BlackElo "1605"]
+[Variant "Standard"]
+[TimeControl "300+0"]
+
+1. e4 { comment with
+
+[Event "Fake Split"]
+
+inside } 1... e5 1/2-1/2

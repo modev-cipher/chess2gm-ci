@@ -1,0 +1,49 @@
+{
+  "itemId": "c2gm-own-0005",
+  "pool": "TRAINING",
+  "skill": "TACTICS",
+  "theme": "smothered-mate",
+  "depth": "FLUENCY",
+  "truthSourceType": "PREPARED_SOLUTION",
+  "defaultReviewPolicy": "IMMEDIATE",
+  "interaction": "SINGLE",
+  "answerKind": "ONE_PLY",
+  "difficultyBand": 2,
+  "reviewForm": "SAME_THEME",
+  "mustKnow": true,
+  "drill": "NEXT_MOVE",
+  "position": {
+    "positionId": "c2gm-own-0005-pos",
+    "rootFen": "6k1/6pp/8/8/8/7n/6PP/6RK b - - 0 1",
+    "history": {
+      "startFen": "6k1/6pp/8/8/8/7n/6PP/6RK b - - 0 1",
+      "moves": [],
+      "completeness": "PARTIAL"
+    }
+  },
+  "prompt": {
+    "question": null,
+    "closedAnswer": null,
+    "reasons": [],
+    "freeTextReason": false
+  },
+  "truth": {
+    "kind": "PREPARED_SOLUTION",
+    "move": "h3f2",
+    "keyReply": null,
+    "verification": {
+      "verificationId": "kv-c2gm-own-0005",
+      "manifestSha256": "b363dd9c92d345da9be85f7b1df27bf984d28692a14ac93a4e084bcdcf87d108",
+      "depth": 20,
+      "marginCp": 100,
+      "readings": []
+    },
+    "explanation": "Nf2# is a smothered mate: White's rook on g1 and pawns on g2 and h2 leave the king on h1 no square."
+  },
+  "explanation": "Nf2# is a smothered mate: White's rook on g1 and pawns on g2 and h2 leave the king on h1 no square.",
+  "source": {
+    "sourceId": "c2gm-own-curated",
+    "rightsTag": "OWN",
+    "locator": "Composed for chess2gm; key move screened with Stockfish 19 at depth 20"
+  }
+}

@@ -1,0 +1,1312 @@
+[
+  {
+    "id": "authored-defense-and-omitted-bonus-default",
+    "valid": true,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "zero-recognition-allocation-defers-root-credit",
+    "valid": true,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 2,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "explicit-assessment-capabilities",
+    "valid": true,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "assessmentScope": {
+        "requiredCapabilities": [
+          "OBJECTIVE",
+          "HUMAN_POLICY"
+        ],
+        "requiredRuleIds": [
+          "RULE-01"
+        ]
+      }
+    }
+  },
+  {
+    "id": "yes-no-anchors-a-refuted-candidate",
+    "valid": true,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "QUESTION",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "question": {
+        "kind": "YES_NO",
+        "proposition": "Does this candidate meet the supplied objective?",
+        "candidate": "e2e4",
+        "expected": "NO",
+        "proofSlotIds": [
+          "main-reply"
+        ],
+        "replacementRequired": false
+      }
+    }
+  },
+  {
+    "id": "a-b-binds-two-candidates",
+    "valid": true,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "QUESTION",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "question": {
+        "kind": "A_B",
+        "proposition": "Does this candidate meet the supplied objective?",
+        "expected": "B",
+        "proofSlotIds": [
+          "main-reply"
+        ],
+        "replacementRequired": false,
+        "aMove": "d2d4",
+        "bMove": "e2e4"
+      }
+    }
+  },
+  {
+    "id": "duplicate-defense-slot-identity",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            },
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "overlapping-item-and-defense-identity",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "idea",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "no-required-item",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": false,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "credit-above-recognition-allocation",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 2
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "bonus-alternative-over-allocation",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "bonusItems": [
+        {
+          "itemId": "bonus",
+          "points": 1,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "null-optional-credit",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": null
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "illegal-authored-reply",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e4"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "duplicate-required-capability",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "assessmentScope": {
+        "requiredCapabilities": [
+          "OBJECTIVE",
+          "OBJECTIVE"
+        ],
+        "requiredRuleIds": []
+      }
+    }
+  },
+  {
+    "id": "unbound-question",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "QUESTION",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "unknown-question-proof-slot",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "QUESTION",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "question": {
+        "kind": "YES_NO",
+        "proposition": "Does this candidate meet the supplied objective?",
+        "candidate": "e2e4",
+        "expected": "NO",
+        "proofSlotIds": [
+          "missing"
+        ],
+        "replacementRequired": false
+      }
+    }
+  },
+  {
+    "id": "same-a-b-candidate",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "QUESTION",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "question": {
+        "kind": "A_B",
+        "proposition": "Does this candidate meet the supplied objective?",
+        "expected": "B",
+        "proofSlotIds": [
+          "main-reply"
+        ],
+        "replacementRequired": false,
+        "aMove": "d2d4",
+        "bMove": "d2d4"
+      }
+    }
+  },
+  {
+    "id": "illegal-tested-candidate",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "QUESTION",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "question": {
+        "kind": "YES_NO",
+        "proposition": "Does this candidate meet the supplied objective?",
+        "candidate": "e2e5",
+        "expected": "NO",
+        "proofSlotIds": [
+          "main-reply"
+        ],
+        "replacementRequired": false
+      }
+    }
+  },
+  {
+    "id": "invalid-root",
+    "valid": false,
+    "rootFen": "8/8/8/8/8/8/8/8 w - - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "proof-line-under-a-different-candidate",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "QUESTION",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "d2d4",
+                    "d7d5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "question": {
+        "kind": "YES_NO",
+        "proposition": "Does this candidate meet the supplied objective?",
+        "candidate": "e2e4",
+        "expected": "NO",
+        "proofSlotIds": [
+          "main-reply"
+        ],
+        "replacementRequired": false
+      }
+    }
+  },
+  {
+    "id": "checkpoint-drill-uses-its-existing-wire-value",
+    "valid": true,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "CHECKPOINT_369",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      }
+    }
+  },
+  {
+    "id": "partially-accepted-authored-root",
+    "valid": true,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "partialDecisionMoves": [
+        "e2e4"
+      ]
+    }
+  },
+  {
+    "id": "partial-decision-move-must-be-authored-at-root",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "partialDecisionMoves": [
+        "d2d4"
+      ]
+    }
+  },
+  {
+    "id": "partial-decision-moves-are-distinct",
+    "valid": false,
+    "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rubric": {
+      "rubricId": "fixture",
+      "version": "1",
+      "positionId": "position",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "maxBasePoints": 3,
+      "items": [
+        {
+          "itemId": "idea",
+          "points": 3,
+          "required": true,
+          "alternatives": [
+            {
+              "moves": [
+                "e2e4"
+              ],
+              "verificationDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "creditPoints": 1
+            }
+          ],
+          "requiredDefenses": [
+            {
+              "defenseId": "main-reply",
+              "points": 2,
+              "alternatives": [
+                {
+                  "moves": [
+                    "e2e4",
+                    "e7e5"
+                  ],
+                  "verificationDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ],
+          "transpositionPolicy": "EXACT_HISTORY",
+          "applicability": "ASSESSED"
+        }
+      ],
+      "source": {
+        "sourceId": "synthetic",
+        "rights": "SYNTHETIC",
+        "locator": "fixture"
+      },
+      "partialDecisionMoves": [
+        "e2e4",
+        "e2e4"
+      ]
+    }
+  }
+]

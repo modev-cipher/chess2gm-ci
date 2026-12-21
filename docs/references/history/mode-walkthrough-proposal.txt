@@ -1,0 +1,110 @@
+Your local agent is thinking like a strong systems and product architect. You should **agree with its assessment, resolve the exact product tension it identified, and give it the concrete single-session walkthrough it asked for.**
+
+### Why Your Agent's Feedback Is Spot-On
+
+1. **It Caught a Genuine Logical Contradiction ("Assistance vs. Strict OTB Realism"):**
+Look at the tension the agent pointed out:
+* In **Strict OTB Mode**, the app must **never** tip off the player mid-calculation if they hallucinate a piece's location or forget a pin.
+* However, if **Target-First Auto-Resolution** is active (where tapping `d6` automatically looks up which friendly piece can legally move to `d6`, or pops up a radial menu showing `[♘ from f5]` vs. `[♕ from d1]`), the app is **leaking the true board state** to the user mid-calculation! If the user mistakenly thinks their Knight is still on `d4` when it is actually on `f5`, seeing `[♘ from f5]` in a radial menu immediately tells them they had a Retained Image error before they finish thinking.
+
+
+* Similarly, if a **Tisdall Stepping-Stone Checkpoint** at Ply 4 *immediately validates and corrects* the user's board reconstruction before unlocking Plies 5–8, that is a great **guided training drill**, but it breaks **unassisted OTB simulation**.
+
+
+* **The Fix:** We resolve this cleanly by separating **Guided Skill-Building Mode** (where auto-resolution and verified Ply-4 checkpoints act as training wheels) from **Strict OTB Mode** (where input requires explicit `Origin -> Target` coordinates on the relaxed `ShadowMailbox64` state, and any checkpoint is recorded *silently* without mid-calculation verification).
+
+
+2. **It Rightly Separated Product Requirements from Tunable Engineering Defaults:**
+Treating specific audio frequencies (`180 Hz`), probability cutoffs (`0.45`), or unmeasured latency targets as **tunable engineering configurations** rather than proven scientific laws keeps the specification honest and adaptable.
+3. **Walking Through One Complete Session Locks the UX Before Architecture:**
+Tracing exactly what the player sees, enters, receives, and learns in one canonical session removes all ambiguity for the agent before it writes the documentation files.
+
+---
+
+### What You Should Send to Your Agent Now (Copy & Paste)
+
+Send this exact reply to resolve the tension and walk through the complete canonical training session:
+
+```markdown
+You nailed the exact product tension we need to resolve, and I completely agree with separating product requirements from tunable engineering parameters/hypotheses.
+
+Here is the resolution to the "Assistance vs. Strict OTB Realism" tension, followed by the step-by-step walkthrough of one complete canonical training session.
+
+---
+
+### 1. Resolving the Assistance vs. Strict OTB Tension (3 Distinct Scaffolding Modes)
+
+A single mode cannot simultaneously provide legal-move auto-resolution/verified mid-line checkpoints AND remain a zero-leakage OTB simulation. We resolve this by binding assistance levels to **3 explicit Training Scaffolding Modes** (which can be auto-selected by rating tier or toggled by the user):
+
+1. **Mode 1: Guided Horizon Builder (Default for ~1400–1650 or Deliberate Visualization Drills)**
+   - **Move Input:** Both `Origin -> Target Ghost Drag` and `Target-First Auto-Resolving Tap` (with the radial disambiguation menu when 2+ pieces can legally reach the target square) are enabled to minimize input friction.
+   - **Legality:** Strict legal validation. Illegal moves in the mental position are rejected immediately so the player doesn't build a nonsense tree while learning basic visualization.
+   - **Stepping-Stone Checkpoints (Ply 4):** **Active & Immediately Verified.** After a 4-ply forcing exchange or pawn transformation, the app pauses deeper entry, hides the move list, and asks the player to confirm which pieces moved/were captured. It verifies and corrects their mental snapshot *before* they calculate Plies 5–8.
+
+2. **Mode 2: Standard Workbench (Default for ~1650–1950)**
+   - **Move Input:** `Origin -> Target Ghost Drag` and `Target-First Tap` are enabled, with only a brief fading trajectory trace for the most recent ply.
+   - **Legality:** Strict legal validation for `Target-First Tap`, OR optional relaxed recording for `Origin -> Target` drags.
+   - **Stepping-Stone Checkpoints (Ply 4):** **Silent Self-Anchor (Audited Post-Submission).** At a major transition node, the player can pause to mark a "Home Base" checkpoint (or commit their mental delta), but the app does **not** tell them if their snapshot is right or wrong until *after* they submit the entire tree.
+
+3. **Mode 3: Strict OTB / Grandmaster Blind (Default for 1950+ & Timed Test Blocks)**
+   - **Move Input:** **Explicit `Origin -> Target` Coordinate Input ONLY** (via Ghost Drag with zero piece silhouette—just a brief square border pulse confirming input registration—or `Tap Origin Square -> Tap Target Square`). **Target-First Auto-Resolution and Radial Legal-Mover Menus are DISABLED**, because resolving which piece can legally reach a destination square would leak the true mental board state.
+   - **Legality:** **100% Relaxed (No Mid-Calculation Feedback).** The app records every `Origin -> Target` move silently in a relaxed board state array, even if the user moves a pinned piece, moves from a square vacated 2 plies ago (Retained Image), or moves a Rook through a blocked square.
+   - **Stepping-Stone Checkpoints:** Disabled during calculation (or recorded purely as silent telemetry). All spatial drift and legality errors are revealed only after final submission.
+
+---
+
+### 2. Walkthrough of One Complete Canonical Training Session
+
+Here is the exact end-to-end flow of a single position inside a daily training session:
+
+#### Stage 1: Unlabeled Position Entry & Orientation (What the Player Sees)
+- **What the player sees:** The board displays a critical position from either a curated master game or one of the player's own imported rapid/classical games (e.g., Move 20, Black to move).
+- **Zero Prompt Bias:** The header shows only objective game context (`Position 2 of 4 · Black to Move · Rapid 15+10, Move 20`). There is **no** label saying "Find the win," "Defend," or "Quiet move."
+- **Initial Triage (Optional Quick Tagging):** The player looks at the opponent's last move and decides what the position demands. They can immediately start exploring a line on the board, or tag their initial assessment (e.g., whether the position is tactical/critical vs. quiet/strategic, and optionally mark a solid "Plan B" backup move).
+
+#### Stage 2: Static-Board Analysis & Tree Building (What the Player Enters)
+- **Visual Invariant:** Throughout Stage 2, the pieces on the main board **never move** from their starting squares.
+- **Exploratory Probe & Candidate Building:**
+  1. The player spots a tempting flank push (`20...b4`) and enters it on the static board (`Cand A: 20...b4`).
+  2. *Anti-Impulse Guardrail:* If the player tries to click `[Commit Decision]` after `< 10 seconds` having only looked at one obvious move, the app prompts them once: *"You've only examined one line. Before committing, check if your opponent has a forcing attack or if another candidate exists."*
+  3. The player continues `Cand A`: `20...b4 21.Bxg6 hxg6 22.Qh4` (entering moves via ghost-drag or target-tap depending on their Scaffolding Mode).
+  4. Realizing White's `h`-file attack looks dangerous because the `g5`-Knight cannot be kicked by `...h7-h6`, the player stamps `Cand A` with an unfavorable assessment (`+-` for White).
+  5. **Retroactive Discovery / New Candidate:** Using what they learned in `Cand A` (that the `g5`-Knight is the key attacker), the player returns to the root position and adds `Cand B: 20...Bf4!` (challenging the `g5`-Knight first).
+  6. Under `Cand B`, the player forks two White replies in the variation ribbon:
+     - Branch B1: `20...Bf4 21.Bxg6 hxg6 22.Qh4 Bxg5 23.Qxg5 b4` (stamping `=/+` for Black).
+     - Branch B2: `20...Bf4 21.Nxf4 Nxf4` (stamping `=` / `=/+`).
+- **Committing the Decision:** The player marks `Cand B: 20...Bf4` as their **Chosen Game Move** and clicks `[Commit Analysis]`.
+
+#### Stage 3: Multi-Dimensional Process Audit (What the App Assesses & Displays)
+Suppose instead that the player missed `20...Bf4!`, only calculated `20...b4 21.Bxg6 hxg6 22.Qh4`, assumed Black could defend with `22...Nf8`, and stopped calculating at Ply 4 (missing `23.Qh7+` / `Bxh7+`), committing `20...b4?`.
+When they submit, the app evaluates the entire submitted tree (comparing objective engine truth, human move probabilities at their rating, and symbolic board changes) and displays an **Analysis Receipt** that grades **process separately from outcome**:
+1. **Variation Tree Color-Coding:**
+   - Plies 1–3 (`20...b4 21.Bxg6 hxg6 22.Qh4`) are marked as accurately visualized.
+   - Ply 4 (`22...Nf8?`) is flagged in Muted Crimson as the **Breakdown Node**.
+2. **Process vs. Outcome Classification & Multi-Point Score:**
+   - Shows the multi-point score (e.g., `0.5 / 3.0 points` — credit for seeing White's `21.Bxg6` plan, `0` for the root move and missed defense).
+   - Displays human context: *"48% of players around your rating play 20...b4, overlooking White's h-file battery; only 6% spot the proactive defense at move 20."*
+   - **Crucially: The app does NOT reveal `20...Bf4!` or `23.Bxh7+` yet.**
+
+#### Stage 4: Progressive Socratic Discovery & Sparring (How the Player Repairs the Mistake)
+Instead of dumping the engine PV, the coach panel guides the player through **3 progressive stages** to fix their own analysis:
+- **Step 4A — Unassisted Self-Correction (Attempt 1):**
+  - *Prompt:* *"Your chosen line `20...b4` runs into trouble after `21.Bxg6 hxg6 22.Qh4`. Look one move deeper at the end of your line after `22...Nf8`—why does Black's defense collapse there?"*
+  - The player looks at their terminal position and inputs `23.Bxh7+!` (or `Qh8#`), realizing `22...Nf8` fails.
+- **Step 4B — Root Retroactive Question (Attempt 2):**
+  - Now the board **unlocks and animates** or resets to the root position (Move 20).
+  - *Prompt:* *"Since `21.Bxg6 hxg6` removes your `h7`-pawn, you can never play `...h7-h6` to kick White's Knight on `g5`. Before White captures on `g6`, how can you use a piece on Move 20 to challenge or eliminate that `g5`-Knight?"*
+- **Step 4C — Active Board Resolution:**
+  - The player plays `20...Bf4!` on the board.
+  - The app plays White's sharpest test (`21.Bxg6 hxg6 22.Qh4` or `22.d6!`) with a physical wooden thud, and the player plays `22...Bxg5!` on the board to prove they have mastered the defensive resource.
+
+#### Stage 5: Session Closure & Personalization Loop (What the Player Learns Over Time)
+- After completing the session's positions, the player receives a **Session Summary**:
+  1. **Peak Calculation Replay:** Replays the deepest, most accurate variation the player successfully visualized during the session to reinforce competence.
+  2. **Cognitive Telemetry Update:** Updates their longitudinal profile (e.g., flagging *"Missed Proactive Attacker Elimination"* and *"Premature Stopping at Ply 4"*), schedules a spaced-repetition follow-up, and uses that fault profile to select the next day's positions from their personal imported games and the curated position bank.
+
+---
+
+Does this 3-Mode Scaffolding split and 5-Stage Session Walkthrough resolve the tension cleanly so we can lock in the product requirements and move to the architecture/implementation specs?
+
+```
