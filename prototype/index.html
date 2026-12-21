@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chess2gm — prototype</title>
+<script>
+  // Old links used hash routes (#/today, #/session?p=1, #/settings?tab=train); each page now has its own file.
+  const [route, query] = location.hash.replace(/^#\/?/, '').split('?');
+  const page = ['today', 'session', 'summary', 'start', 'drills', 'games', 'progress', 'settings'].includes(route) ? route : 'today';
+  location.replace(`${page}.html${query ? `?${query}` : ''}${location.search && !query ? location.search : ''}`);
+</script>
+</head>
+<body><a href="today.html">Open chess2gm</a></body>
+</html>

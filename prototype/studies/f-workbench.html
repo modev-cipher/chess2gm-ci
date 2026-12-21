@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-board="diagram">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workbench · redesign mockup</title>
+<script>
+  try {
+    const q = new URLSearchParams(location.search);
+    document.documentElement.dataset.theme = q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/screens.css">
+<style>
+/* ===== Workbench redesign: the drawing on the desk =====
+   One drawing in the middle (the fixed position), everything needed while calculating on its edges:
+   sheet tabs for candidates above, the stack of trace sheets beside it, the line written under it as a caption,
+   the verdict as a measuring scale, and a margin for notes. The tree is a schematic on the left. */
+body { overflow: hidden; }
+.wbx { height: 100dvh; display: grid; grid-template-rows: 52px minmax(0, 1fr); }
+
+/* Title block bar */
+.tbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.tbar-l { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-3); }
+.tbar-l svg { width: 22px; height: 22px; }
+.tbar-c { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); }
+.tbar-c ol { display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.tbar-c li { width: 22px; height: 6px; box-shadow: inset 0 0 0 1px var(--line-2); border-radius: 1px; }
+.tbar-c li.done { background: var(--ink-2); box-shadow: none; }
+.tbar-c li.now { background: var(--you); box-shadow: none; }
+.tblock { justify-self: end; display: flex; height: 36px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--sheet); font-size: 13px; }
+.tblock > * { display: grid; align-content: center; padding: 0 12px; }
+.tblock > * + * { border-left: 1px solid var(--line); }
+.tblock small { font-size: 10px; line-height: 1; color: var(--ink-3); letter-spacing: 0.02em; }
+.tblock b { font-weight: 600; line-height: 1.2; }
+.tblock .mode b { color: var(--you-ink); }
+.tblock .clk b { font: 500 14px var(--mono); }
+.tblock button { border: 0; background: none; color: var(--ink-2); padding: 0 11px; }
+.tblock button svg { width: 16px; height: 16px; }
+
+/* Three zones: schematic | drawing | margin */
+.desk { display: grid; grid-template-columns: 248px minmax(0, 1fr) 300px; min-height: 0; }
+.zone-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.zone-h span { font-weight: 500; color: var(--ink-3); font-size: 12px; }
+
+/* Schematic: every line as a rail, every move a station. Depth, branches and verdicts at a glance. */
+.schem { padding: 22px 16px 16px 20px; border-right: 1px solid var(--line); overflow: auto; }
+.rails { position: relative; list-style: none; margin: 0; padding: 0; }
+.rails li { position: relative; display: flex; align-items: center; gap: 8px; height: 26px; padding-left: calc(18px + var(--lane) * 18px); font-size: 14px; color: var(--ink-2); cursor: pointer; border-radius: var(--r-1); }
+.rails li:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.rails li .st { position: absolute; left: calc(5px + var(--lane) * 18px); top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--desk); box-shadow: inset 0 0 0 1.5px var(--ink-3); z-index: 1; }
+.rails li.y .st { box-shadow: inset 0 0 0 1.5px var(--you); }
+.rails li.cur { background: var(--you-wash); color: var(--ink); }
+.rails li.cur .st { background: var(--you); box-shadow: 0 0 0 3px var(--you-wash-2); }
+.rails li.root { color: var(--ink-3); font-size: 13px; }
+.rails li.root .st { border-radius: 1px; box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.rails li .n { font: 500 12px var(--mono); color: var(--ink-3); min-width: 26px; }
+.rails li .tag { font: 600 11px var(--mono); color: var(--you-ink); margin-right: -2px; }
+.rails li .end { margin-left: auto; font: 600 12px var(--mono); padding: 1px 6px; border-radius: var(--r-1); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
+.rails li .open { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+.rails li .flag { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--you-ink); }
+.rails svg.track { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.track path { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+.track path.y { stroke: var(--you); stroke-width: 2.5; }
+.schem-foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 12px; color: var(--ink-3); }
+.schem-foot i { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid var(--you); vertical-align: middle; margin-right: 6px; }
+.schem-foot i.o { border-top: 1.5px solid var(--line-2); }
+
+/* The drawing: tabs, plate with its stack, caption, scale */
+.draw { --bs: min(100%, calc(100dvh - 52px - var(--below, 250px))); display: grid; grid-template-rows: auto auto auto 1fr; justify-items: center; align-content: start; padding: 22px 28px 16px; min-width: 0; min-height: 0; }
+.drawing { width: var(--bs); position: relative; }
+.tabs-s { display: flex; align-items: flex-end; gap: 4px; width: var(--bs); padding-left: 10px; }
+.tab { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-2) var(--r-2) 0 0; background: var(--sheet); font-size: 14px; font-weight: 600; color: var(--ink-2); top: 1px; }
+.tab b { font: 600 12px var(--mono); color: var(--ink-3); }
+.tab.on { background: var(--sheet-hi); color: var(--ink); height: 38px; z-index: 2; }
+.tab.on b { color: var(--you-ink); }
+.tab.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sheet-hi); }
+.tab .ck { font-size: 11px; font-weight: 600; color: var(--on-you); background: var(--you); padding: 1px 6px; border-radius: 99px; }
+.tab.add { background: none; border-style: dashed; color: var(--ink-3); font-weight: 500; }
+.tab .ev { font: 600 12px var(--mono); color: var(--ink-3); }
+.plate-wrap { position: relative; width: var(--bs); }
+/* Trace sheets stacked behind the plate: one edge per move deep, visible in the periphery without reading. */
+.stack { position: absolute; inset: 0; }
+.stack i { position: absolute; inset: 0; border: 1px solid color-mix(in srgb, var(--you) 45%, transparent); background: color-mix(in srgb, var(--you) 5%, var(--sheet)); border-radius: 2px; transform: translate(calc(var(--k) * 5px), calc(var(--k) * 5px)); }
+.plate { position: relative; padding: 3.2%; background: var(--sheet-hi); border: 1px solid var(--line-2); border-radius: 2px; z-index: 1; }
+.plate .mini { width: 100%; border-radius: 0; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }
+.plate .files, .plate .ranks { position: absolute; display: grid; font: 500 11px var(--mono); color: var(--ink-3); }
+.plate .files { left: 3.2%; right: 3.2%; bottom: 0; height: 3.2%; grid-template-columns: repeat(8, 1fr); place-items: center; }
+.plate .ranks { top: 3.2%; bottom: 3.2%; left: 0; width: 3.2%; grid-template-rows: repeat(8, 1fr); place-items: center; }
+.plate .ov { position: absolute; left: 3.2%; top: 3.2%; width: 93.6%; height: 93.6%; overflow: visible; pointer-events: none; }
+.ov .a line { stroke-width: 0.13; }
+.ov .a.you line { stroke: var(--arrow-you); } .ov .a.you polygon { fill: var(--arrow-you); }
+.ov .a.them line { stroke: var(--arrow-them); stroke-dasharray: 0.18 0.09; } .ov .a.them polygon { fill: var(--arrow-them); }
+.ov .num circle { fill: var(--sheet-hi); stroke-width: 0.03; }
+.ov .a.you .num circle { stroke: var(--arrow-you); } .ov .a.them .num circle { stroke: var(--arrow-them); }
+.ov .num text { font: 700 0.2px var(--mono); text-anchor: middle; dominant-baseline: central; fill: var(--ink); }
+.ov .mk { fill: var(--mark-coach-wash); stroke: var(--mark-coach); stroke-width: 0.05; }
+.ov .tr { fill: var(--mark-trace); }
+.plate-tag { margin-left: auto; align-self: center; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.plate-tag b { color: var(--ink-2); font-weight: 600; }
+.live .plate { border-color: var(--mark-coach); box-shadow: 0 0 0 1px var(--mark-coach); }
+
+/* Caption: the line you're picturing, written under the drawing, large enough to read in the periphery. */
+.caption { width: var(--bs); display: flex; align-items: flex-start; gap: 12px; padding: 18px 2px 0; }
+.caption .lt { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-1); background: var(--you); color: var(--on-you); font: 700 13px var(--mono); }
+.cl { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 2px; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.cl .t { padding: 2px 5px; border-radius: var(--r-1); color: var(--ink-2); }
+.cl .t .n { font: 500 13px var(--mono); color: var(--ink-3); margin-right: 1px; }
+.cl .t.cur { background: var(--you); color: var(--on-you); }
+.cl .t.cur .n { color: color-mix(in srgb, var(--on-you) 75%, transparent); }
+.cl .t.after { color: var(--ink-3); font-weight: 500; }
+.cl .t.bd { background: var(--coach-fill); color: var(--on-coach); }
+.cl .caret { width: 2px; height: 20px; background: var(--you); align-self: center; margin-left: 2px; }
+.steps-n { display: flex; gap: 2px; }
+.steps-n button { width: 32px; height: 32px; border: 0; border-radius: var(--r-2); background: none; color: var(--ink-2); display: grid; place-items: center; }
+.steps-n button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.steps-n svg { width: 16px; height: 16px; }
+
+/* Verdict as a measuring scale: one axis from White winning to Black winning, Unclear off the scale. */
+.scale { width: var(--bs); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 12px 2px 0; }
+.scale > span { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+.scale > span b { color: var(--ink-2); font-weight: 600; }
+.ruler { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); height: 58px; border-bottom: 1px solid var(--ink-3); background: repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px 10%) 0 100% / 100% 6px no-repeat; }
+.ruler button { position: relative; border: 0; background: none; padding: 0 0 10px; display: grid; justify-items: center; align-content: end; gap: 1px; color: var(--ink-2); border-radius: var(--r-1) var(--r-1) 0 0; }
+.ruler button::after { content: ''; position: absolute; bottom: -1px; left: 50%; width: 1px; height: 12px; background: var(--ink-3); }
+.ruler button b { font: 600 15px var(--mono); color: var(--ink); }
+.ruler button small { font-size: 11px; line-height: 1.2; color: var(--ink-3); text-align: center; max-width: 9ch; }
+.ruler button:hover { background: var(--you-wash); }
+.ruler button.on b, .ruler button.on small { color: var(--you-ink); }
+.ruler button.on::before { content: ''; position: absolute; bottom: -9px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-bottom-color: var(--you); }
+.ruler button.on::after { background: var(--you); width: 2px; height: 16px; margin-left: -0.5px; }
+.unclear { height: 36px; padding: 0 12px; border: 1px dashed var(--line-2); border-radius: var(--r-2); background: none; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.unclear b { font-family: var(--mono); margin-right: 6px; }
+
+/* Margin: one instruction while you calculate; the coach writes here later, in ochre */
+.margin { display: grid; grid-template-rows: minmax(0, 1fr) auto; border-left: 1px solid var(--line); min-height: 0; }
+.margin-in { padding: 22px 22px 16px; overflow: auto; display: grid; align-content: start; gap: 22px; }
+.mnote { padding-left: 14px; border-left: 2px solid var(--you); display: grid; gap: 6px; }
+.mnote .k { font-size: 12px; font-weight: 600; color: var(--you-ink); }
+.mnote h2 { margin: 0; font-size: 22px; line-height: 1.25; }
+.mnote h2 span { display: block; font-weight: 500; color: var(--ink-2); font-size: 17px; }
+.mnote p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.mnote.coach { border-left-color: var(--coach-fill); }
+.mnote.coach .k { color: var(--coach); display: flex; align-items: center; gap: 8px; }
+.mnote.coach .k i { width: 12px; height: 12px; border-radius: 2px; background: var(--coach-fill); }
+.mnote.coach h2 { font-size: 19px; }
+.mnote.coach p { color: var(--ink); }
+.mnote .acts { display: grid; gap: 8px; margin-top: 8px; }
+.mnote .acts .btn { justify-content: flex-start; }
+.mnote .acts .plunger { height: 42px; font-size: 14px; }
+.mtools { display: flex; flex-wrap: wrap; gap: 4px; }
+.mtools button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-2); background: none; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.mtools svg { width: 15px; height: 15px; color: var(--ink-3); }
+.mfacts { display: grid; gap: 6px; font-size: 13px; color: var(--ink-3); }
+.mfacts div { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+.mfacts b { color: var(--ink-2); font-weight: 600; }
+.ledger-m { display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.ledger-m .h { font-weight: 600; color: var(--ink-2); }
+.ledger-m div { display: flex; justify-content: space-between; } .ledger-m span { font-family: var(--mono); color: var(--ink-3); font-size: 12px; }
+/* The decisive act sits in the drawing's title-block corner */
+.file { border-top: 1px solid var(--line); padding: 14px 22px 16px; display: grid; gap: 10px; background: var(--sheet); }
+.file-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); }
+.file-row b { color: var(--ink-2); font-weight: 600; }
+.file .plunger { width: 100%; }
+
+/* Leader line from a coach note to the square it points at (pinpoint only; the self-check names no place). */
+.leader { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: visible; }
+.leader path { fill: none; stroke: var(--mark-coach); stroke-width: 1.5; }
+.leader circle { fill: var(--mark-coach); }
+
+/* Mockup chrome */
+.states { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 20; display: flex; gap: 2px; padding: 3px; border-radius: var(--r-3); background: var(--sheet-hi); box-shadow: var(--float-shadow); font-size: 12px; }
+.states a { padding: 6px 10px; border-radius: var(--r-2); text-decoration: none; color: var(--ink-3); font-weight: 600; }
+.states a[aria-current] { background: var(--you-wash-2); color: var(--ink); }
+.shots .states { display: none; }
+
+/* Phone: the drawing is everything; tabs above, caption and scale below, margin as one line, rails in a sheet */
+@media (max-width: 899px) {
+  body { overflow: auto; }
+  .wbx { height: auto; min-height: 100dvh; grid-template-rows: 48px auto; }
+  .tbar { grid-template-columns: auto 1fr auto; padding: 0 10px; gap: 8px; }
+  .tbar-l span, .tbar-c span { display: none; }
+  .tbar-c { justify-content: center; }
+  .tblock .mode, .tblock small { display: none; }
+  .desk { display: flex; flex-direction: column; }
+  .schem { display: none; }
+  .margin { border-left: 0; order: -1; }
+  .margin-in { padding: 12px 14px 4px; gap: 10px; }
+  .margin-in > :not(.mnote) { display: none; }
+  .mnote h2 { font-size: 17px; } .mnote h2 span { font-size: 14px; }
+  .mnote p { font-size: 13px; }
+  .file { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .file-row { display: none; }
+  .draw { padding: 10px 12px 100px; }
+  .drawing, .tabs-s, .caption, .scale, .coord, .plate-wrap { --bs: calc(100vw - 36px); }
+  .coord .note { display: none; }
+  .tabs-s { padding-left: 4px; overflow-x: auto; }
+  .tab { height: 32px; padding: 0 10px; font-size: 13px; } .tab.on { height: 34px; }
+  .plate-tag { display: none; }
+  .cl { font-size: 16px; }
+  .scale { grid-template-columns: minmax(0, 1fr) auto; }
+  .scale > span { display: none; }
+  .ruler button small { display: none; }
+  .phone-lines { display: inline-flex !important; }
+  .leader { display: none; }
+}
+.phone-lines { display: none; }
+
+/* ===== Mode gradation: what the screen holds for you, and what your head must hold ===== */
+.tblock .mode b { display: flex; align-items: center; gap: 7px; }
+.ladder { display: inline-flex; gap: 2px; }
+.ladder i { width: 5px; height: 11px; border-radius: 1px; box-shadow: inset 0 0 0 1px var(--line-2); }
+.ladder i.on { background: var(--you); box-shadow: none; }
+.rails li .hid { display: inline-block; width: 34px; height: 0; border-top: 2px dotted var(--line-2); }
+.rails li .cnt { font-size: 12px; color: var(--ink-3); }
+
+/* Strict: a scoresheet of candidates and depth; no written moves past the candidate itself. */
+.sheet-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sheet-l li { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--sheet); }
+.sheet-l li.cur { border-color: var(--you); box-shadow: inset 3px 0 0 var(--you); }
+.sheet-l .r1 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.sheet-l .r1 .tag { font: 600 12px var(--mono); color: var(--you-ink); }
+.sheet-l .r1 .end { margin-left: auto; font: 600 12px var(--mono); padding: 1px 6px; border-radius: var(--r-1); box-shadow: inset 0 0 0 1px var(--line-2); }
+.sheet-l .ticks { display: flex; flex-wrap: wrap; gap: 3px; }
+.sheet-l .ticks i { width: 8px; height: 14px; border-radius: 1px; background: var(--ink-3); opacity: 0.55; }
+.sheet-l .ticks i.y { background: var(--you); opacity: 1; }
+.sheet-l .r2 { font-size: 12px; color: var(--ink-3); }
+
+/* Strict caption: the line is in your head, not on the screen. Looking costs an entry in the evidence. */
+.caption.hidden-line { align-items: center; }
+.hl-box { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border: 1px dashed var(--line-2); border-radius: var(--r-2); font-size: 14px; color: var(--ink-2); }
+.hl-box b { font-weight: 600; color: var(--ink); }
+.hl-box .peek { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-2); background: none; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.hl-box .peek svg { width: 15px; height: 15px; }
+.hl-box .peek small { font-weight: 500; color: var(--ink-3); }
+
+/* Strict input: origin and destination typed or tapped as coordinates; recorded, never rejected. */
+.coord { width: var(--bs); display: flex; align-items: center; gap: 10px; padding: 14px 2px 0; font-size: 13px; color: var(--ink-3); }
+.coord .cf { display: inline-flex; align-items: center; gap: 6px; }
+.coord .cf span { display: grid; place-items: center; width: 52px; height: 40px; border: 1px solid var(--line-2); border-radius: var(--r-2); background: var(--sheet-hi); font: 600 17px var(--mono); color: var(--ink); }
+.coord .cf span.f { border-color: var(--you); box-shadow: 0 0 0 2px var(--you-wash-2); }
+.coord .cf span.f::after { content: ''; width: 2px; height: 18px; background: var(--you); margin-left: 2px; }
+.coord .rec { height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-2); background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600; }
+.coord .note { margin-left: auto; text-align: right; line-height: 1.35; }
+
+/* Board overlays per mode */
+.ov .reg { fill: none; stroke: var(--you); stroke-width: 0.07; }
+.ov .m-you { fill: var(--mark-trace); }
+.ov .m-ok { fill: var(--mark-ok-wash); stroke: var(--mark-ok); stroke-width: 0.05; }
+.ov .m-miss { fill: none; stroke: var(--mark-miss); stroke-width: 0.07; stroke-dasharray: 0.16 0.08; }
+.ov .m-ok-t, .ov .m-miss-t { font: 700 0.34px var(--mono); text-anchor: middle; dominant-baseline: central; }
+.ov .m-ok-t { fill: var(--mark-ok); } .ov .m-miss-t { fill: var(--mark-miss); }
+.plate.veiled .mini { filter: saturate(0.4); }
+.ckl { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); margin: 4px 0 0; padding: 0; list-style: none; }
+.ckl li { display: flex; gap: 8px; align-items: baseline; }
+.ckl b { font-family: var(--mono); min-width: 22px; }
+.ckl .ok { color: var(--mark-ok); } .ckl .miss { color: var(--mark-miss); }
+
+.states { flex-direction: column; gap: 3px; }
+.states div { display: flex; gap: 2px; }
+.states div + div { border-top: 1px solid var(--line); padding-top: 3px; }
+.states a.off { opacity: 0.4; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import { miniBoard, fig, MARK_SVG, ICONS } from './js/util.js';
+
+const q = new URLSearchParams(location.search);
+const MODES = { guided: 'Guided', standard: 'Standard', strict: 'Strict OTB' };
+const mode = MODES[q.get('mode')] ? q.get('mode') : 'guided';
+const S = { analyse: 'Analysing', checkpoint: 'Checkpoint', leaf: 'Verdict at a leaf', selfcheck: 'Self-check', pinpoint: 'Pinpoint' };
+let state = S[q.get('state')] ? q.get('state') : 'analyse';
+if (state === 'checkpoint' && mode === 'strict') state = 'analyse';
+if (q.has('shot')) document.body.classList.add('shots');
+const G = mode === 'guided', ST = mode === 'standard', X = mode === 'strict';
+const ROOT = '8/8/1KP5/3r4/8/8/8/k7 w - - 0 1';
+const PIN = '8/2P5/8/8/3r4/8/2K5/k7 w - - 0 1';
+
+// Line A of the mockup (Saavedra), with a side branch and a second candidate.
+const A = [['1.', 'c7', 'c6', 'c7', 'you'], ['1…', 'Rd6+', 'd5', 'd6', 'them'], ['2.', 'Kb5', 'b6', 'b5', 'you'], ['2…', 'Rd5+', 'd6', 'd5', 'them'], ['3.', 'Kb4', 'b5', 'b4', 'you'], ['3…', 'Rd4+', 'd5', 'd4', 'them'], ['4.', 'Kb3', 'b4', 'b3', 'you'], ['4…', 'Rd3+', 'd4', 'd3', 'them'], ['5.', 'Kc2', 'b3', 'c2', 'you'], ['5…', 'Rd4', 'd3', 'd4', 'them'], ['6.', 'c8=Q', 'c7', 'c8', 'you']];
+const curIdx = { analyse: 4, checkpoint: 3, leaf: 10, selfcheck: 10, pinpoint: 9 }[state];
+
+const xy = (sq) => ({ x: 'abcdefgh'.indexOf(sq[0]), y: 8 - Number(sq[1]) });
+// Guided draws the last four moves, Standard only the move just entered, Strict none.
+const KEEP = { guided: 4, standard: 1, strict: 0 }[mode];
+function arrows(moves, cur) {
+  return moves.slice(0, cur + 1).map(([, , f, t, who], i) => {
+    const age = cur - i;
+    if (age >= KEEP) return '';
+    const a = xy(f), b = xy(t), x1 = a.x + 0.5, y1 = a.y + 0.5, x2 = b.x + 0.5, y2 = b.y + 0.5;
+    const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    const sx = x1 + ux * 0.2, sy = y1 + uy * 0.2, ex = x2 - ux * 0.34, ey = y2 - uy * 0.34, hx = x2 - ux * 0.1, hy = y2 - uy * 0.1;
+    // Offset each repeat a little so a line that walks along one file stays readable.
+    const o = (i % 2 ? 1 : -1) * 0.12, ox = -uy * o, oy = ux * o;
+    const op = ST ? 0.85 : [1, 0.7, 0.48, 0.3][age];
+    const num = G ? `<g class="num"><circle cx="${(sx + ex) / 2 + ox}" cy="${(sy + ey) / 2 + oy}" r="0.17"/><text x="${(sx + ex) / 2 + ox}" y="${(sy + ey) / 2 + oy}">${i + 1}</text></g>` : '';
+    return `<g class="a ${who}" style="opacity:${op.toFixed(2)}"><line x1="${sx + ox}" y1="${sy + oy}" x2="${ex + ox}" y2="${ey + oy}"/><polygon points="${hx + ox},${hy + oy} ${ex + ox - uy * 0.2},${ey + oy + ux * 0.2} ${ex + ox + uy * 0.2},${ey + oy - ux * 0.2}"/>${num}</g>`;
+  }).join('');
+}
+const sqRect = (sq, cls, pad = 0.04) => { const { x, y } = xy(sq); return `<rect class="${cls}" x="${x + pad}" y="${y + pad}" width="${1 - pad * 2}" height="${1 - pad * 2}"/>`; };
+// Strict confirms only that the typed destination was registered: a ring on that square, nothing about the position.
+const registered = (sq) => sqRect(sq, 'reg', 0.08);
+
+const plate = (fen, ov, cls = '') => `<div class="plate-wrap ${cls}">
+  <div class="stack" aria-hidden="true">${[4, 3, 2, 1].slice(4 - Math.min(4, Math.ceil((curIdx + 1) / 2.5))).map((k) => `<i style="--k:${k}"></i>`).join('')}</div>
+  <div class="plate">${miniBoard(fen, { label: 'Start position. The pieces stay put while you calculate.' })}
+    <svg class="ov" viewBox="0 0 8 8" aria-hidden="true">${ov}</svg>
+    <div class="files">${'abcdefgh'.split('').map((f) => `<i>${f}</i>`).join('')}</div><div class="ranks">${[8, 7, 6, 5, 4, 3, 2, 1].map((r) => `<i>${r}</i>`).join('')}</div></div></div>`;
+
+// Rows: candidate roots are always written (you declared them); interior moves are written per mode.
+const rows = [
+  { lane: 0, root: true, label: 'Start position' },
+  ...A.map(([n, san], i) => ({ lane: 0, n, san, y: true, line: 'A', first: i === 0, tag: i === 0 ? 'A' : '', cur: i === curIdx, end: i === 10 ? '+−' : '' })),
+  { lane: 1, n: '5…', san: 'Rd2+', from: 9, y: false, line: 'A2', open: 'unfinished' },
+  { lane: 2, n: '1.', san: 'Kb7', from: 0, tag: 'B', y: false, line: 'B', first: true, branchRoot: true },
+  { lane: 2, n: '1…', san: 'Rb5+', y: false, line: 'B', end: '=' },
+];
+// Standard writes the current line (A) only; other lines keep their shape and verdicts.
+const written = (r) => G || r.first || (ST && r.line === 'A');
+function schematic() {
+  const H = 26;
+  const li = rows.map((r) => `<li class="${r.root ? 'root' : ''} ${r.y ? 'y' : ''} ${r.cur ? 'cur' : ''}" style="--lane:${r.lane}"><i class="st"></i>${r.root ? r.label
+    : `${r.tag ? `<span class="tag">${r.tag}</span>` : ''}${written(r) ? `<span class="n">${r.n}</span><span>${fig(r.san)}</span>` : '<span class="hid" aria-label="move not written"></span>'}${r.end ? `<span class="end">${r.end}</span>` : r.open ? `<span class="open">${r.open}</span>` : r.cur && state === 'analyse' ? '<span class="flag">you’re here</span>' : ''}`}</li>`).join('');
+  const cx = (lane) => 9.5 + lane * 18, cy = (i) => i * H + H / 2;
+  const iB = rows.findIndex((r) => r.branchRoot), iBr = rows.findIndex((r) => r.from === 9);
+  const paths = `<path class="y" d="M${cx(0)} ${cy(0)} V${cy(11)}"/>
+    <path d="M${cx(0)} ${cy(9)} C ${cx(0)} ${cy(9) + 14}, ${cx(1)} ${cy(9) + 8}, ${cx(1)} ${cy(10)} V${cy(iBr)}"/>
+    <path d="M${cx(0)} ${cy(0)} C ${cx(0)} ${cy(0) + 14}, ${cx(2)} ${cy(0) + 8}, ${cx(2)} ${cy(1)} V${cy(iB + 1)}"/>`;
+  const foot = G ? '<span><i></i>The line you’d play (A)</span><span><i class="o"></i>Other lines and side branches</span><span>Boxed sign: your verdict at the end of a line</span>'
+    : '<span><i></i>The line you’re on is written out</span><span><i class="o"></i>Other lines keep their shape and verdict; open one to read it</span>';
+  return `<div class="zone-h">Your lines <span>2 candidates</span></div>
+    <ol class="rails"><svg class="track" width="70" height="${rows.length * H}">${paths}</svg>${li}</ol>
+    <div class="schem-foot">${foot}</div>`;
+}
+// Strict: a scoresheet. Candidates and how deep each goes; the moves themselves stay in your head.
+function scoresheet() {
+  const depthA = state === 'analyse' ? curIdx + 1 : 11;
+  const ticks = (n, y) => Array.from({ length: n }, () => `<i class="${y ? 'y' : ''}"></i>`).join('');
+  return `<div class="zone-h">Your lines <span>2 candidates</span></div>
+    <ol class="sheet-l">
+      <li class="cur"><div class="r1"><span class="tag">A</span>1.c7${depthA === 11 ? '<span class="end">+−</span>' : ''}</div><div class="ticks" aria-label="${depthA} moves">${ticks(depthA, true)}</div><div class="r2">${depthA} moves${depthA === 11 ? ' · 1 side branch, unfinished' : ' · in progress'}</div></li>
+      <li><div class="r1"><span class="tag">B</span>1.${fig('Kb7')}<span class="end">=</span></div><div class="ticks" aria-label="2 moves">${ticks(2)}</div><div class="r2">2 moves</div></li>
+    </ol>
+    <div class="schem-foot"><span>Only candidates and depth are written. The moves are yours to hold, as at the board.</span></div>`;
+}
+
+const cur = A[curIdx];
+const capLine = (bd) => A.map(([n, san], i) => `<span class="t ${i === curIdx ? 'cur' : ''} ${i > curIdx ? 'after' : ''} ${bd === i ? 'bd' : ''}"><span class="n">${n.endsWith('.') || i === 0 ? n : ''}</span>${fig(san)}</span>`).join('');
+const moveName = (i) => `${A[i][0]}${fig(A[i][1])}`;
+const sideAfter = (i) => (A[i][4] === 'you' ? 'Black' : 'White');
+const icon = (k) => ICONS[k] ?? '';
+
+const ruler = (on) => `<div class="scale"><span>Verdict ${X ? `at move ${Math.ceil((curIdx + 1) / 2)}` : `after <b>${cur[0]}${cur[1]}</b>`}</span>
+  <div class="ruler" role="radiogroup" aria-label="Your verdict">${[['+−', 'White winning'], ['±', 'White better'], ['=', 'Equal'], ['∓', 'Black better'], ['−+', 'Black winning']].map(([s, l]) => `<button role="radio" aria-checked="${on === s}" class="${on === s ? 'on' : ''}"><b>${s}</b><small>${l}</small></button>`).join('')}</div>
+  <button class="unclear"><b>∞</b>Unclear</button></div>`;
+
+function caption() {
+  const steps = `<div class="steps-n"><button aria-label="Back">${icon('prev')}</button><button aria-label="Forward">${icon('next')}</button></div>`;
+  if (X && state !== 'pinpoint') {
+    const n = state === 'analyse' ? curIdx + 1 : 11;
+    return `<div class="caption hidden-line"><span class="lt">A</span><div class="hl-box"><span><b>${n} moves</b> recorded · not shown</span><button class="peek">${icon('eye')}Show line <small>· logged as help</small></button></div>${steps}</div>`;
+  }
+  if (state === 'selfcheck') return `<div class="caption"><span class="lt">A</span><div class="cl">${A.map(([n, san]) => `<span class="t"><span class="n">${n.endsWith('.') ? n : ''}</span>${fig(san)}</span>`).join('')}</div></div>`;
+  return `<div class="caption"><span class="lt">A</span><div class="cl">${capLine(state === 'pinpoint' ? 10 : null)}${state === 'analyse' ? '<span class="caret"></span>' : ''}</div>${steps}</div>`;
+}
+const coordEntry = () => `<div class="coord" aria-label="Enter a move as coordinates"><span class="cf"><span>d5</span>→<span class="f"></span></span><button class="rec">Record</button><span class="note">Type or tap the squares.<br>Every move is recorded as entered.</span></div>`;
+
+const modeFacts = { guided: 'Guided · learning aids on', standard: 'Standard · last move only', strict: 'Strict OTB · no aids' }[mode];
+let margin = '', ov = '', fen = ROOT, plateCls = '', tagTxt = '<b>Start position</b> · pieces stay put';
+if (state === 'analyse') {
+  if (X) {
+    ov = registered(A[curIdx][3]);
+    margin = `<div class="mnote"><span class="k">In your head · ${curIdx + 1} moves deep</span><h2>Move ${Math.ceil((curIdx + 2) / 2)} <span>${sideAfter(curIdx)} to move</span></h2><p>Enter ${sideAfter(curIdx)}’s reply as from and to squares. Nothing is checked until you submit.</p></div>
+      <div class="mtools"><button>${icon('note')}Note</button><button>${icon('trash')}Delete from here</button></div>
+      <div class="mfacts"><div><span>Mode</span><b>${modeFacts}</b></div><div><span>Checkpoint</span><b>off</b></div></div>`;
+  } else {
+    ov = arrows(A, curIdx);
+    margin = `<div class="mnote"><span class="k">In your head · ${curIdx + 1} moves deep</span><h2>After ${moveName(curIdx)} <span>${sideAfter(curIdx)} to move</span></h2><p>${G ? 'Play Black’s reply on the board, or step back with ←. Moves start from where the pieces are in your head.' : 'Play Black’s reply. Only your last move is traced; the rest of the position is yours to hold.'}</p></div>
+      <div class="mtools"><button>${icon('anchor')}Checkpoint</button><button>${icon('note')}Note</button><button>${icon('trash')}Delete from here</button></div>
+      <div class="mfacts">${G ? '<div><span>Material</span><b>Black +4</b></div>' : ''}<div><span>Mode</span><b>${modeFacts}</b></div><div><span>Checkpoint</span><b>${G ? 'checked straight away' : 'checked after you submit'}</b></div></div>`;
+  }
+} else if (state === 'checkpoint') {
+  // Stepping stone after 2…Rd5+: mark every square that differs from the start position.
+  const marks = ['c6', 'c7', 'b6', 'b5', 'd6'];
+  plateCls = '';
+  if (G) {
+    ov = ['c6', 'c7', 'b6', 'b5'].map((s) => sqRect(s, 'm-ok')).join('') + sqRect('d6', 'm-miss', 0.08);
+    margin = `<div class="mnote"><span class="k">Checkpoint after ${moveName(3)} · checked now</span><h2>4 of 5 marks right</h2><p>Mark every square that is different from the start position.</p>
+      <ul class="ckl"><li class="ok"><b>c6</b>empty now</li><li class="ok"><b>c7</b>your pawn</li><li class="ok"><b>b6</b>empty now</li><li class="ok"><b>b5</b>your king</li><li class="miss"><b>d6</b>empty: the rook went back to d5, where it started</li></ul>
+      <div class="acts"><button class="plunger">Fix and continue</button></div></div>`;
+  } else {
+    ov = marks.map((s) => sqRect(s, 'm-you')).join('');
+    margin = `<div class="mnote"><span class="k">Checkpoint after ${moveName(3)}</span><h2>Anchored <span>5 squares marked</span></h2><p>Your picture of the position is saved as it is. It is checked after you submit, with the rest of your analysis.</p>
+      <div class="acts"><button class="plunger">Continue from here</button></div></div>`;
+  }
+  tagTxt = '<b>Start position</b> · mark what has changed';
+} else if (state === 'leaf') {
+  ov = X ? registered('c8') : arrows(A, curIdx);
+  margin = `<div class="mnote"><span class="k">End of line A · 11 moves</span><h2>${X ? 'Move 6 <span>Black to move</span>' : `After ${moveName(10)} <span>Black to move</span>`}</h2><p>The line ends here. Say how it stands on the scale, then choose the line you’d play or start another.</p></div>
+    <div class="mtools"><button>${icon('note')}Note</button><button>${icon('trash')}Delete from here</button></div>`;
+} else if (state === 'selfcheck') {
+  margin = `<div class="mnote coach"><span class="k"><i></i>Coach · Attempt 1 is filed</span><h2>Something in your analysis doesn’t hold.</h2><p>Go back over your lines as if your opponent were checking them. No square or move is named here.</p>
+      <div class="acts"><button class="plunger">Recheck my lines</button><button class="btn">Pinpoint the problem</button></div></div>
+    <div class="ledger-m"><span class="h">Evidence so far</span><div>#1 First submission · ${MODES[mode]}<span>06:12</span></div>${X ? '<div>Line shown (help)<span>04:51</span></div>' : ''}</div>`;
+  tagTxt = '<b>Start position</b> · Attempt 1 is kept as filed';
+} else if (state === 'pinpoint') {
+  fen = PIN; plateCls = 'live';
+  ov = `<rect class="mk" x="2.04" y="1.04" width="0.92" height="0.92"/><rect class="mk" x="2.04" y="0.04" width="0.92" height="0.92" style="fill:none;stroke-dasharray:.12 .08"/>`;
+  margin = `<div class="mnote coach" id="pinnote"><span class="k"><i></i>Coach · pinpoint you asked for</span><h2>Look here.</h2><p>Your line stops before the pawn is safely promoted. What does Black do after 6.${fig('c8=Q')}?</p>
+      <div class="acts"><button class="plunger ink">Work it out on the board</button><button class="btn">Edit my lines</button></div></div>
+    <div class="ledger-m"><span class="h">Evidence so far</span><div>#1 First submission · ${MODES[mode]}<span>06:12</span></div><div style="color:var(--coach)">Pinpoint requested<span>07:40</span></div></div>`;
+  tagTxt = '<b>Your line, after 5…Rd4</b> · shown for the pinpoint';
+}
+
+const ladder = `<span class="ladder" aria-hidden="true">${[0, 1, 2].map((k) => `<i class="${k <= Object.keys(MODES).indexOf(mode) ? 'on' : ''}"></i>`).join('')}</span>`;
+const lines = X && state !== 'pinpoint' ? scoresheet() : schematic();
+const below = state === 'analyse' ? (X ? coordEntry() + ruler(null) : ruler(null)) : state === 'leaf' ? ruler('+−') : '';
+
+document.getElementById('root').innerHTML = `<div class="wbx">
+  <header class="tbar"><div class="tbar-l">${MARK_SVG}<span>Today’s session</span></div>
+    <div class="tbar-c"><ol><li class="done"></li><li class="now"></li><li></li><li></li></ol><span>Position 2 of 4 · White to move</span></div>
+    <div class="tblock"><div class="mode"><small>Mode</small><b>${ladder}${MODES[mode]}</b></div><div class="clk"><small>Time</small><b>06:12</b></div><button aria-label="Pause">${icon('pause')}</button></div></header>
+  <div class="desk">
+    <aside class="schem" aria-label="Your lines">${lines}</aside>
+    <section class="draw" aria-label="Board"${X && state === 'analyse' ? ' style="--below:306px"' : ''}>
+      <div class="tabs-s"><span class="tab ${state !== 'pinpoint' ? 'on' : ''}"><b>A</b>1.c7 ${state === 'analyse' || state === 'checkpoint' ? '' : '<span class="ck">You’d play</span>'}</span><span class="tab"><b>B</b><span>1.${fig('Kb7')}</span><span class="ev">=</span></span>${state === 'analyse' || state === 'leaf' ? '<span class="tab add">+ New line</span>' : ''}<span class="tab add phone-lines">All lines</span><span class="plate-tag">${tagTxt}</span></div>
+      <div class="drawing">${plate(fen, ov, plateCls)}</div>
+      ${state === 'checkpoint' ? '' : caption()}
+      ${below}
+    </section>
+    <aside class="margin" aria-label="Notes"><div class="margin-in">${margin}</div>
+      ${state === 'analyse' || state === 'leaf' || state === 'checkpoint' ? `<div class="file"><div class="file-row"><span>Attempt 1 · draft</span><b>2 lines · 13 moves</b></div><button class="plunger">Submit · play A 1.c7</button></div>` : `<div class="file"><div class="file-row"><span>Attempt 1</span><b>filed 06:12 · unchanged</b></div></div>`}
+    </aside>
+  </div></div>
+  <svg class="leader" aria-hidden="true"></svg>
+  <nav class="states"><div>${Object.entries(MODES).map(([k, l]) => `<a href="studies/f-workbench.html?mode=${k}&state=${state}&theme=${document.documentElement.dataset.theme}" ${k === mode ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</div>
+    <div>${Object.entries(S).map(([k, l]) => `<a class="${k === 'checkpoint' && X ? 'off' : ''}" href="studies/f-workbench.html?mode=${mode}&state=${k}&theme=${document.documentElement.dataset.theme}" ${k === state ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</div></nav>`;
+
+// Leader line: from the coach's note to the square it points at.
+function leader() {
+  const svg = document.querySelector('.leader');
+  const note = document.getElementById('pinnote');
+  if (!note) { svg.innerHTML = ''; return; }
+  const sq = document.querySelectorAll('.plate .mini i')[1 * 8 + 2].getBoundingClientRect();
+  const n = note.getBoundingClientRect();
+  const x1 = n.left - 4, y1 = n.top + 40;
+  // Route above the drawing so the leader never crosses squares.
+  const p = document.querySelector('.plate').getBoundingClientRect();
+  const top = p.top - 10, cx = sq.left + sq.width / 2;
+  svg.innerHTML = `<path d="M${x1} ${y1} H${p.right + 18} V${top} H${cx} V${sq.top + 6}"/><circle cx="${cx}" cy="${sq.top + 6}" r="3.5"/>`;
+}
+requestAnimationFrame(leader);
+addEventListener('resize', leader);
+</script>
+</body>
+</html>
