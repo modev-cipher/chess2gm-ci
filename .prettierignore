@@ -1,0 +1,13 @@
+node_modules
+.local-tools
+target
+docs
+books
+books-extractors
+researches
+youtube-extractors
+packages/chess-domain/generated
+packages/contracts/src/generated.ts
+apps/mobile/src-tauri/gen
+apps/mobile/src-tauri/icons
+**/dist

@@ -1,0 +1,21 @@
+[Unit]
+Description=chess2gm API server and background supervisors
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=chess2gm
+Group=chess2gm
+EnvironmentFile=/etc/chess2gm/chess2gm.env
+ExecStart=/usr/local/bin/chess2gm-api
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=30s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

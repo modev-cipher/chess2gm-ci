@@ -1,0 +1,95 @@
+[
+  {
+    "id": "bishop-crosses-vacated-e2",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": [
+      "e2e4",
+      "e7e5",
+      "f1b5"
+    ],
+    "legalPlies": 3,
+    "status": "OBSERVED",
+    "evidence": [
+      [
+        "n1",
+        "n3"
+      ]
+    ]
+  },
+  {
+    "id": "rook-crosses-vacated-a2",
+    "fen": "7k/7p/8/8/8/8/P7/R3K3 w - - 0 1",
+    "line": [
+      "a2a4",
+      "h7h6",
+      "a1a3"
+    ],
+    "legalPlies": 3,
+    "status": "OBSERVED",
+    "evidence": [
+      [
+        "n1",
+        "n3"
+      ]
+    ]
+  },
+  {
+    "id": "knight-occupies-square-on-rook-ray",
+    "fen": "7k/7p/8/8/8/8/8/RN2K3 w - - 0 1",
+    "line": [
+      "b1a3",
+      "h7h6",
+      "a1a4"
+    ],
+    "legalPlies": 2,
+    "status": "OBSERVED",
+    "evidence": [
+      [
+        "n1",
+        "n3"
+      ]
+    ]
+  },
+  {
+    "id": "open-rook-ray-from-setup",
+    "fen": "7k/7p/8/8/8/8/8/R3K3 w - - 0 1",
+    "line": [
+      "a1a4"
+    ],
+    "legalPlies": 1,
+    "status": "OBSERVED",
+    "evidence": []
+  },
+  {
+    "id": "pinned-rook-legal-adjacent-step",
+    "fen": "k3r3/8/8/8/8/8/4R3/4K3 w - - 0 1",
+    "line": [
+      "e2e3"
+    ],
+    "legalPlies": 1,
+    "status": "OBSERVED",
+    "evidence": []
+  },
+  {
+    "id": "legal-knight-return-is-not-a-sliding-ray",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": [
+      "b1c3",
+      "e7e5",
+      "c3b1"
+    ],
+    "legalPlies": 3,
+    "status": "OBSERVED",
+    "evidence": []
+  },
+  {
+    "id": "fixed-blocker-without-a-recorded-board-change",
+    "fen": "7k/7p/8/8/8/8/P7/R3K3 w - - 0 1",
+    "line": [
+      "a1a4"
+    ],
+    "legalPlies": 0,
+    "status": "NOT_ASSESSED",
+    "evidence": []
+  }
+]

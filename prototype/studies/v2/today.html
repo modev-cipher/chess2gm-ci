@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today · v2</title>
+<script>try { const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studies/v2/lit.css">
+<style>
+/* Same rhythm as the workbench: 20px gutters, a 40px header row above every card, cards whose edges line up across columns. */
+.td { --gap: 20px; max-width: 1200px; margin: 0 auto; padding: 28px var(--gap) 40px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 40px auto 40px auto; column-gap: var(--gap); row-gap: 12px; }
+.colh { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.colh h2 { font-size: 15px; font-weight: 700; color: var(--ink-2); letter-spacing: 0; }
+.colh .chip { margin-left: auto; }
+.pagehead { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 16px; margin-bottom: 12px; }
+.pagehead p { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.pagehead h1 { font-size: 40px; font-weight: 800; }
+.pagehead .sum { margin-left: auto; display: flex; gap: 8px; }
+
+/* Session spans both right-hand cards so its bottom edge meets the focus card's. */
+.ses { grid-column: 1; grid-row: 3 / 6; display: grid; grid-template-rows: auto auto 1fr auto; gap: 20px; }
+.sheets { display: flex; align-items: stretch; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sh { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.sh .face { position: relative; aspect-ratio: 1; border-radius: var(--r-2); background: repeating-conic-gradient(var(--raised-2) 0 25%, color-mix(in srgb, var(--line) 70%, var(--raised-2)) 0 50%) 0 0 / 25% 25%; border: 1px solid var(--line); display: grid; place-items: center; }
+.sh .face b { font: 500 26px var(--mono); color: var(--ink-3); }
+.sh.now .face { border-color: var(--you); box-shadow: 0 0 0 1px var(--you), 0 14px 30px -18px var(--you); }
+.sh.now .face b { color: var(--you-ink); }
+.sh .tag { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--raised); color: var(--coach); border: 1px solid var(--line); }
+.sh .tag svg { width: 14px; height: 14px; }
+.sh .meta { display: flex; align-items: center; justify-content: space-between; font: 500 12px var(--mono); color: var(--ink-3); }
+.side { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink-3); }
+.side.w { background: #f2efe8; } .side.b { background: #17191d; }
+.rest { flex: none; display: grid; justify-items: center; align-content: center; gap: 4px; width: 24px; padding-bottom: 20px; color: var(--ink-3); }
+.rest::before, .rest::after { content: ''; width: 1px; height: 18px; border-left: 1px dashed var(--line-2); }
+.sub { display: flex; align-items: center; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.sub span { margin-left: auto; font-weight: 500; color: var(--ink-3); }
+.modes { align-self: stretch; grid-auto-rows: 1fr; }
+.modes .mode-t { align-content: center; }
+.modes .mode-t { padding: 18px 8px 16px; }
+.ses .go { width: 100%; }
+
+/* Gains */
+.gain { grid-column: 2; grid-row: 3; display: grid; gap: 16px; }
+.hl { display: flex; align-items: center; gap: 10px; }
+.hl b { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.trees { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.trees figure { flex: 1; min-width: 0; margin: 0; display: grid; justify-items: center; gap: 8px; }
+.trees figure .tree { width: 100%; max-width: 64px; height: auto; opacity: 0.5; }
+.trees figure.now .tree { opacity: 1; }
+.trees figcaption { font: 500 11px var(--mono); color: var(--ink-3); white-space: nowrap; }
+.trees figure.now figcaption { color: var(--you-ink); font-weight: 600; }
+.trees figure:not(.now) .tree .br.m, .trees figure:not(.now) .tree .n.m { stroke: var(--ink-3); }
+.trees figure:not(.now) .tree .lf.m { fill: var(--ink-3); }
+.wins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.wins .stat { gap: 6px; }
+.wins .stat .v { font-size: 28px; }
+.wins .stat .l { display: flex; align-items: center; gap: 4px; }
+.wins .stat .l svg { width: 14px; height: 14px; }
+.wins .best .v { color: var(--you-ink); }
+
+/* Focus */
+.focus { grid-column: 2; grid-row: 5; display: grid; gap: 16px; }
+.focus svg.fv { width: 100%; height: auto; overflow: visible; }
+.focus h3 { font-size: 18px; font-weight: 800; }
+.fv .ln { fill: none; stroke: var(--you); stroke-width: 2.6; stroke-linecap: round; }
+.fv .ln.more { stroke: var(--ink-3); stroke-dasharray: 3 5; stroke-width: 2; }
+.fv .n { fill: var(--raised); stroke: var(--you); stroke-width: 1.8; }
+.fv .stop { fill: var(--you); }
+.fv .fire { fill: var(--error-wash); stroke: var(--error); stroke-width: 1.5; }
+.fv text { font: 600 11px var(--ui); fill: var(--ink-3); }
+.fv .q { fill: var(--error); font: 800 14px var(--ui); }
+
+@media (max-width: 899px) {
+  .td { display: flex; flex-direction: column; padding: 16px 12px 64px; gap: 12px; }
+  .pagehead { flex-wrap: wrap; margin: 0; }
+  .pagehead h1 { font-size: 32px; }
+  .pagehead .sum { margin-left: 0; width: 100%; }
+  .colh { height: 32px; margin-top: 8px; }
+  .wins { grid-template-columns: 1fr 1fr; }
+  .wins .best { grid-column: 1 / -1; }
+  .trees figure:nth-child(-n+2) { display: none; }
+  .modes .mode-t small { display: none; }
+  .appbar { grid-template-columns: auto 1fr auto; padding: 0 12px; }
+  .appbar .nav { justify-content: center; }
+  .nav a { padding: 8px; font-size: 13px; }
+  .wordmark span { display: none; }
+}
+</style>
+</head>
+<body class="lamp">
+<div id="root"></div>
+<script type="module">
+import { I, appbar, modeGlyph, MODE, tree, mock, params } from './studies/v2/kit.js';
+
+const q = params();
+const mode = MODE[q.get('mode')] ? q.get('mode') : 'guided';
+const theme = q.get('theme') ?? 'dark';
+
+// Sample data. Positions stay face down: side to move, review or new, minutes. Nothing that hints at the solution.
+const SHEETS = [['w', 9], ['b', 12, true], ['w', 8], ['b', 10]];
+const sheets = SHEETS.map(([s, min, rv], i) => `<li class="sh ${i === 0 ? 'now' : ''}">
+    <div class="face"><b>${String(i + 1).padStart(2, '0')}</b>${rv ? `<span class="tag" title="Review">${I.review}</span>` : ''}</div>
+    <div class="meta"><span class="side ${s}" title="${s === 'w' ? 'White' : 'Black'} to move"></span>${min} min</div></li>${i === 1 ? `<li class="rest" title="Eye break">${I.rest}</li>` : ''}`).join('');
+
+const modes = Object.entries(MODE).map(([k, m]) => `<button class="mode-t" aria-pressed="${k === mode}">
+    ${k === 'standard' && mode === 'guided' ? '<span class="chip you flag">Ready</span>' : ''}
+    ${modeGlyph(k, 72)}<b>${m.name}</b><small>${m.short}</small></button>`).join('');
+
+// One tree per week: the average shape of your submitted trees, drawn to one scale so growth is visible.
+const WEEKS = [
+  ['Sep 21', [{ d: 3, m: 1 }]],
+  ['Sep 28', [{ d: 3, m: 1 }, { d: 1 }]],
+  ['Oct 5', [{ d: 4, m: 1 }, { d: 2 }]],
+  ['Oct 12', [{ d: 4, m: 1, side: [[2, 2]] }, { d: 2 }]],
+  ['Oct 19', [{ d: 5, m: 1, side: [[3, 2]] }, { d: 3 }]],
+  ['Now', [{ d: 6, m: 1, side: [[3, 2]] }, { d: 3, side: [[1, 2]] }, { d: 2 }]],
+];
+const trees = WEEKS.map(([l, s], i) => `<figure class="${i === WEEKS.length - 1 ? 'now' : ''}">${tree(s, { u: 15, g: 13, r: 3.4, w: 72, h: 112 })}<figcaption>${l}</figcaption></figure>`).join('');
+
+const focusVis = `<svg class="fv" viewBox="0 0 300 64" aria-hidden="true">
+  <path class="ln" d="M20 34 H170"/><path class="ln more" d="M170 34 H280"/>
+  ${[20, 70, 120].map((x) => `<circle class="n" cx="${x}" cy="34" r="6"/>`).join('')}<circle class="stop" cx="170" cy="34" r="8"/>
+  <circle class="fire" cx="220" cy="34" r="11"/><text class="q" x="220" y="39" text-anchor="middle">+</text>
+  <text x="170" y="62" text-anchor="middle">you stop</text><text x="220" y="12" text-anchor="middle">a capture left</text></svg>`;
+
+document.getElementById('root').innerHTML = `${appbar('Today')}
+<main class="td">
+  <header class="pagehead"><div><p>Monday 26 October</p><h1>Today</h1></div>
+    <div class="sum"><span class="chip">${I.target}4 positions</span><span class="chip">${I.pause}39 min</span><span class="chip coach">${I.review}1 review</span></div></header>
+
+  <div class="colh" style="grid-column:1;grid-row:2"><h2>Session</h2><span class="chip">face down until you play</span></div>
+  <section class="card ses" aria-label="Session">
+    <ol class="sheets" aria-label="Today’s positions">${sheets}</ol>
+    <div class="sub">Mode<span>how much the screen shows you</span></div>
+    <div class="modes">${modes}</div>
+    <button class="go">${I.play}Start · ${MODE[mode].name}</button>
+  </section>
+
+  <div class="colh" style="grid-column:2;grid-row:2"><h2>What you’ve built</h2><span class="chip">${MODE[mode].name} · 6 weeks</span></div>
+  <section class="card gain" aria-label="What you’ve built">
+    <div class="hl"><b>Your trees grew</b><span class="up">▲ 2× since Sep</span></div>
+    <div class="trees" role="img" aria-label="Average analysis tree per week, growing from one short line to three candidates with side branches">${trees}</div>
+    <div class="wins">
+      <div class="stat"><span class="v">5.1</span><span class="l">${I.depth}moves deep</span><span class="up">+1.7</span></div>
+      <div class="stat"><span class="v">6</span><span class="l">${I.shield}defences caught</span><span class="up">this week</span></div>
+      <div class="stat best"><span class="v">11</span><span class="l">${I.star}best sound line</span><span class="up">new</span></div>
+    </div>
+  </section>
+
+  <div class="colh" style="grid-column:2;grid-row:4"><h2>Today’s focus</h2><span class="chip">${I.flame}from your receipts</span></div>
+  <section class="card focus" aria-label="Today’s focus">${focusVis}<h3>Don’t stop while a capture or check is left</h3></section>
+</main>
+${mock([
+  Object.entries(MODE).map(([k, m]) => [`studies/v2/today.html?mode=${k}&theme=${theme}`, m.name, k === mode]),
+  [[`studies/v2/workbench.html?mode=${mode}&theme=${theme}`, 'Workbench →', false], [`studies/v2/today.html?mode=${mode}&theme=${theme === 'dark' ? 'light' : 'dark'}`, theme === 'dark' ? 'Light' : 'Dark', false]],
+])}`;
+</script>
+</body>
+</html>

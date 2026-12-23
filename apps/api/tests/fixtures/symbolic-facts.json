@@ -1,0 +1,277 @@
+{
+  "single-line": {
+    "nodes": {
+      "root": {
+        "mode": "STANDARD",
+        "legalFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "boardAnchor": "root",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": null,
+        "declaredVerdict": null,
+        "objectiveKnown": true
+      },
+      "n1": {
+        "mode": "STANDARD",
+        "legalFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "boardAnchor": "n1",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      }
+    },
+    "replies": [
+      {
+        "parentNodeId": "n1",
+        "move": "e7e5",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "objectiveKnown": true
+      }
+    ],
+    "equalHistoryGroups": []
+  },
+  "transpositions": {
+    "nodes": {
+      "root": {
+        "mode": "STANDARD",
+        "legalFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "boardAnchor": "root",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": null,
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "a1": {
+        "mode": "STANDARD",
+        "legalFen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+        "boardAnchor": "a1",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "a2": {
+        "mode": "STANDARD",
+        "legalFen": "rnbqkb1r/pppppppp/5n2/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 2 2",
+        "boardAnchor": "a2",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "a3": {
+        "mode": "STANDARD",
+        "legalFen": "rnbqkb1r/pppppppp/5n2/8/8/2N2N2/PPPPPPPP/R1BQKB1R b KQkq - 3 2",
+        "boardAnchor": "a3",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "a4": {
+        "mode": "STANDARD",
+        "legalFen": "r1bqkb1r/pppppppp/2n2n2/8/8/2N2N2/PPPPPPPP/R1BQKB1R w KQkq - 4 3",
+        "boardAnchor": "a4",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "b1": {
+        "mode": "STANDARD",
+        "legalFen": "rnbqkbnr/pppppppp/8/8/8/2N5/PPPPPPPP/R1BQKBNR b KQkq - 1 1",
+        "boardAnchor": "b1",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "b2": {
+        "mode": "STANDARD",
+        "legalFen": "r1bqkbnr/pppppppp/2n5/8/8/2N5/PPPPPPPP/R1BQKBNR w KQkq - 2 2",
+        "boardAnchor": "b2",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "b3": {
+        "mode": "STANDARD",
+        "legalFen": "r1bqkbnr/pppppppp/2n5/8/8/2N2N2/PPPPPPPP/R1BQKB1R b KQkq - 3 2",
+        "boardAnchor": "b3",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "b4": {
+        "mode": "STANDARD",
+        "legalFen": "r1bqkb1r/pppppppp/2n2n2/8/8/2N2N2/PPPPPPPP/R1BQKB1R w KQkq - 4 3",
+        "boardAnchor": "b4",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      }
+    },
+    "replies": [],
+    "equalHistoryGroups": []
+  },
+  "strict-ghost": {
+    "nodes": {
+      "root": {
+        "mode": "STRICT_OTB",
+        "legalFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "boardAnchor": "root",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": null,
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "ghost1": {
+        "mode": "STRICT_OTB",
+        "legalFen": null,
+        "boardAnchor": "root",
+        "corruption": "GHOST_ORIGIN",
+        "firstIllegalPly": 1,
+        "attributes": null,
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "ghost2": {
+        "mode": "STRICT_OTB",
+        "legalFen": null,
+        "boardAnchor": "root",
+        "corruption": "INHERITED",
+        "firstIllegalPly": 1,
+        "attributes": null,
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "real1": {
+        "mode": "STRICT_OTB",
+        "legalFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "boardAnchor": "real1",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      }
+    },
+    "replies": [],
+    "equalHistoryGroups": []
+  },
+  "maximum-history": {
+    "nodes": {
+      "root": {
+        "mode": "STANDARD",
+        "legalFen": "8/6k1/3B2P1/7p/7P/1PPK4/2n4P/8 w - - 112 2049",
+        "boardAnchor": "root",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": null,
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "a1": {
+        "mode": "STANDARD",
+        "legalFen": "8/2B3k1/6P1/7p/7P/1PPK4/2n4P/8 b - - 113 2049",
+        "boardAnchor": "a1",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      }
+    },
+    "replies": [],
+    "equalHistoryGroups": []
+  },
+  "structural": {
+    "nodes": {
+      "root": {
+        "mode": "STANDARD",
+        "legalFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "boardAnchor": "root",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": null,
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      },
+      "n1": {
+        "mode": "STANDARD",
+        "legalFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "boardAnchor": "n1",
+        "corruption": null,
+        "firstIllegalPly": null,
+        "attributes": {
+          "capture": false,
+          "check": false,
+          "promotion": null
+        },
+        "declaredVerdict": null,
+        "objectiveKnown": false
+      }
+    },
+    "replies": [],
+    "equalHistoryGroups": []
+  }
+}

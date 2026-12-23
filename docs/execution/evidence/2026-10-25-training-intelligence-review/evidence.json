@@ -1,0 +1,280 @@
+{
+  "localWorkDate": "2026-10-25",
+  "recordedAtUtc": "2026-10-25T18:54:00.909519+00:00",
+  "status": "PRODUCT_TRAINING_REVIEW_AND_AUTHORIZED_DOCUMENTATION_CORRECTIONS_COMPLETE; IMPLEMENTATION_AND_EMPIRICAL_LEARNING_VALIDATION_OPEN",
+  "scope": "Daily selection, own-game mining, pedagogy/faults/grading/coaching, calibration/progression, training-mode/journey consistency; no architecture/backend feature/UI implementation",
+  "ownerDecisions": [
+    {
+      "id": "TP-01",
+      "decision": "Balanced demonstrated needs/revisits/broad coverage with player override",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "TP-02",
+      "decision": "Only task-required or decision-supporting failures block; other abandoned work is process feedback",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "TP-03",
+      "decision": "Mine own decisions including successful/quiet/defensive/missed opportunities",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "TP-04",
+      "decision": "Proof matching the question, NO refutation and replacement only if asked",
+      "status": "CONFIRMED_AFTER_EVIDENCE_INFORMED_RECOMMENDATION; LEARNING_EFFECTS_UNVALIDATED"
+    },
+    {
+      "id": "TP-05",
+      "decision": "Prototype named-side/White-relative verdict meanings",
+      "status": "CONFIRMED_AFTER_PROTOTYPE_WORDING_CLARIFICATION"
+    },
+    {
+      "id": "TP-06",
+      "decision": "Expiry preserves submissions and unsubmitted drafts, then offers review",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "TP-07",
+      "decision": "Recommend difficulty changes for player acceptance",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "TP-08",
+      "decision": "Any supported standard-game time control; preserve/separate context",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "TP-09",
+      "decision": "3/6/9 active-thinking minutes pause; shared timed-block clock runs through interruptions",
+      "status": "CONFIRMED_AFTER_EXPLANATION"
+    }
+  ],
+  "approvalProvenance": "Direct human replies to questions in this conversation on 2026-10-25, transcribed in docs/PRODUCT_DECISIONS.md; recommended options were not treated as approvals before replies.",
+  "unresolvedOwnerQuestionsRaisedInThisReview": [],
+  "checks": [
+    {
+      "command": "npm --prefix docs ci --ignore-scripts",
+      "exitCode": 0,
+      "log": "docs-install.log"
+    },
+    {
+      "command": "npm --prefix docs run verify",
+      "exitCode": 0,
+      "log": "docs-final.log",
+      "canonicalDocuments": 71,
+      "relativeLinks": 818,
+      "preservedReferenceHashes": 67,
+      "legacyFixtures": 25,
+      "legacyExamples": 10,
+      "schemaTaskDecisionChecksPassed": 33
+    },
+    {
+      "command": "npm exec -- prettier --ignore-path /dev/null --check docs/verification/backend-core.test.cjs docs/specification/documents.json",
+      "exitCode": 0,
+      "log": "format-check.log"
+    },
+    {
+      "check": "Synthetic chess.js 1.4.0 absolute-pin counterexample",
+      "result": "PASS",
+      "log": "chess-counterexamples.log",
+      "scope": "e2e3 and e2e8 legal; e2f2 rejected in declared FEN; not a detector/engine/book-authenticity test"
+    },
+    {
+      "check": "Exact independent 9-round equiprobable W/D/L model enumeration",
+      "result": "PASS",
+      "log": "statistical-scope.log",
+      "outcomes": 19683,
+      "exactExpectedAbsoluteDeviation": "2123/2187",
+      "decimal": 0.9707361682670325,
+      "extractionClaimedExact": 0.970761477,
+      "scope": "Conditional mathematical calculation, not empirical chess/telemetry validation; original extraction preserved"
+    }
+  ],
+  "newContractChecks": {
+    "count": 2,
+    "scope": "One-ply NEXT_MOVE and NO question capture across GUIDED/STANDARD/STRICT_OTB; no replacement candidate required; root-only proof rejected",
+    "regressionSensitivity": "Added positive/boundary coverage starts green; no failed pre-fix production behavior or chess answer correctness is claimed. No executable schema was changed."
+  },
+  "sourceCoverage": {
+    "normalizedDetectorRows": 28,
+    "groupedEndgameAnchors": 13,
+    "extractionFilesIndexed": 25,
+    "sourcePathIdentifierPairs": 121,
+    "videoSynthesisMatrices": 5,
+    "focusedReadings": [
+      "Hendriks",
+      "Yusupov",
+      "Ramesh",
+      "Aagaard strategic arenas",
+      "Shankland calculation benchmarks",
+      "Muller/Pajeken",
+      "Perfect Your Chess question/mode passages"
+    ],
+    "prototype": "Read-only named-side verdict wording",
+    "limit": "Not a fresh audit of every book page/video, extraction attribution or original research study method"
+  },
+  "newExternalEvidence": [
+    {
+      "source": "https://pubmed.ncbi.nlm.nih.gov/19586265/",
+      "inspection": "Study abstract; general-knowledge/word-associate retrieval, not chess"
+    },
+    {
+      "source": "https://www.public.asu.edu/~mtchi/papers/Self-explanations94.pdf",
+      "inspection": "Abstract in author-hosted paper; small school-text self-explanation study, not chess"
+    },
+    {
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20804289/",
+      "inspection": "Study abstract; prose/concept delayed retention/transfer, not chess"
+    },
+    {
+      "source": "https://eric.ed.gov/?id=EJ786797",
+      "inspection": "Authors study abstract in ERIC; spaced/mixed mathematics practice"
+    },
+    {
+      "source": "https://selfdeterminationtheory.org/SDT/documents/2009_NiemiecRyan_TRE.pdf",
+      "inspection": "Author/theory education overview; not a Chess2GM product experiment"
+    },
+    {
+      "source": "https://www.psychologicalscience.org/journals/psychological-science/09567976261452568/",
+      "inspection": "Publisher abstract only; observational chess activity/performance associations; full methods not inspected"
+    },
+    {
+      "source": "https://handbook.fide.com/chapter/e012023",
+      "inspection": "Official indexed laws article 3.9.2; initial direct uppercase URL timed out, subsequent official search result supplied article text"
+    }
+  ],
+  "protectedBaselineHashesVerified": {
+    "apps/api/Cargo.toml": "56a9129aa058da75ec7b02807f62be9ed8830bb13ec1a9c5000911b094ab9b0a",
+    "apps/api/build.rs": "fd22ec9f2a1de535641a5f9cf0ae12b2d91500a6ee79f399d5a8c5adfd168680",
+    "apps/api/migrations/0001_backend_core.sql": "c5c5f4d23693a13085d202307a07dd8a5f36c8ef8958ea8ef6dbf916c0ae3c33",
+    "apps/api/migrations/0002_core_transitions.sql": "f888cc571a045e6e109226c1551b02c67a42689973b99bbfbaa5fe2911e23683",
+    "apps/api/migrations/0003_acceptance_integrity.sql": "b3e935d7a284b5f612b8a3abc89586a545a8ba1b8d40af9ea7f09de36fab01c8",
+    "apps/api/migrations/0004_context_and_disclosure.sql": "0d978ac281af9a445adca637579df005bc18273abe004118e5fe39c3e96d588a",
+    "apps/api/migrations/0005_worker_bounds.sql": "82186955fe3d25c0b4a4480f2163f1305a7c3ee32aba467cb92244f43d7867ae",
+    "apps/api/migrations/0006_erasure_and_work_guards.sql": "e0df65f0348634d17b9f6443f9dc0c8ad0ba9e562750af2f3c996877b66083da",
+    "apps/api/migrations/0007_final_core_consistency.sql": "cd0ec54aa283153a3b5b5b8b07b11a054d50047c0935f5bc37a02976ec3cb5a7",
+    "apps/api/migrations/0008_database_design_guards.sql": "1d2e5f359e17daf55fd024821e35a6be1fefe12a70b23703543953581b4ec891",
+    "apps/api/src/lib.rs": "0a525d33e60f1da89cff24baf338fecd1e22913e3fb65f4e8b6bf0a9c07c9ac9",
+    "apps/api/src/main.rs": "9ee3f34d5a79457ebbdb4784ed96505faa2b90f003c16e14a3f8ee8bc26c1e42",
+    "apps/api/src/storage.rs": "909e1d59fce9d10f00c460f8c76bd3f720a1336d9a663cdd017fc764c0cef374",
+    "apps/api/tests/database_design.rs": "20c9fa79af1e2bba6ec9e0705a66463c1be6620392a7279a079cfb069b7399e0",
+    "apps/api/tests/health.rs": "5d58592d8802ffb7ac2a7d7fd28d2b2278a181557b19d3eaba0b875d6e072ffd",
+    "apps/api/tests/review_regressions.rs": "4144643a76c13edd0ee19c75e2b5773d543b95cf151c37fec9d0012b3457883e",
+    "apps/api/tests/storage.rs": "1028dc652ce1ec5c4a26886850dba9a2d5f23c5389692b9a87919083f2a2fa82",
+    "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md": "c28fbbcc6ad6b0dfe4df8eda03f11f2353f5a13fde2a73bcdef953a51d1dabcc",
+    "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md": "dd650940232ff47f2746ac59a37e75c793af2c0254e76ab8b8e70d1069226ce1",
+    "books-extractors/dvoretsky_endgame_pedagogical_specifications.md": "631fa910cd236db75ec08aa6a4c96d0c3f68dc27edaa91d91b3fe65a757942b7",
+    "books-extractors/dvoretsky_pedagogical_rule_specifications.md": "99fc9b15d795478849584833cd0fe29bb2f27d1442e4cef5c16b6b3f05ad9c28",
+    "books-extractors/fischer_calculation_discipline_pedagogical_rule_specifications.md": "637d983499d4950ece450c4bb8b04bd66ed4c63e6b5db4072bc5a33027b9dd20",
+    "books-extractors/hendriks_design_and_coaching_rules.md": "0802d5ffe94867446dd4f2e9d303c4ab21a6d0e6b4c67a12dd45d609e840c8cf",
+    "books-extractors/kasparov_and_botvinnik_pedagogical_rule_specifications.md": "6300d782b04f13ba6f9739ecd56aa2340589880fbd7827d7c172ac7b30943277",
+    "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md": "257aaca2f0102c8e622607ceecc01b5920191fb20ef135a285ee01c8596229fe",
+    "books-extractors/pedagogical_rule_specifications.md": "36de98eb316a9d473b18e146a131a395f3a27209c6ecbf3864751d5696e75445",
+    "books-extractors/pedagogical_rule_specifications_gelfand_excerpts.md": "0095563105c3abbadd95db1e94e9019b5149fbca36103fa5d7e3cf0a1422b5e8",
+    "books-extractors/pedagogical_rule_specifications_gm_jacob_aagaard.md": "3ac3c9e6d78064e01a52fa3455743354ecb3245f850d5c5d5489a79c2a920381",
+    "books-extractors/pedagogical_rule_specifications_gm_jonathan_tisdall.md": "9930baea2f90498466abe161f5f4918305b6e2496f07ce2747983200784eb053",
+    "books-extractors/pedagogical_rule_specifications_gm_rb_ramesh.md": "2a134304abb95c168128d3f662a6e17f915e629e808ba6e470f67fce2d99ec54",
+    "books-extractors/pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md": "566cd33300fdc7d80d90944fab2cbf9ca6a09f238505136ef81379b4054eabb1",
+    "books-extractors/perfect_your_chess_drill_mode_specifications.md": "61925afb77c28b86abb6b774191e109dc810909da36f37d2018ba4741cd3304c",
+    "books-extractors/shankland_calculation_pedagogical_rule_specs.md": "b327371466e8fc4d36c9b214658d0d4b27426054dc9aa135ef481b318f525e5f",
+    "books-extractors/shankland_pedagogical_rule_specifications.md": "ed1cc48c4e5ef2f4a9801c3315179eaa2a3169c5e8b4e6fa2d8bae6faf1111eb",
+    "books-extractors/shereshevsky_endgame_strategy_analysis_and_pedagogicalrulespec_json.md": "1385a84c061dd6e7869698cf919539baff95571c27c3fa6a9a397bff42823ec2",
+    "books-extractors/skinnerian_mechanics_state_audit_extraction.md": "d6dd876b3e2c0de45bb93c6d036889b6286f8da142e5ea90d605673ab7090f79",
+    "books-extractors/yusupov_pedagogical_specifications_comp_2_comp_5.md": "86df7a22125e149044f29b69efca82685e0f9fbc5fb46e73dc924863d1310eff",
+    "docs/specification/backend-core.ts": "b6c08648e2ab27b4a181d42b5755ae3efa443b22164af9f0fe411c5f5812b0f0",
+    "docs/specification/contracts.ts": "c091cd5cfcff73ffbd3647c8a321e9a2bdb1f2b2bb11bf71cca67cc7d87fd9e2",
+    "docs/specification/source-rules.json": "63d49e994dc7621afe74de632ab0793ad7b626e22e0947a6e6a667f1f1e689db",
+    "packages/chess-domain/src/lib.rs": "48b6d27fc5d189a80a41d4824a9f5422aecaa7a20d70ba43d3ae99b1e7e841d2",
+    "packages/chess-domain/src/pgn.rs": "ccd05c6f5b067248580b09a1ff20d548d2c1f77d37c7ecc5084a229e0161f008",
+    "packages/chess-domain/src/rules.rs": "d230f49104dcc8454ed9d3e307b84ac5b82f521e7ccf4bfdf4836958e8000994",
+    "packages/chess-domain/tests/replay.rs": "9657cf1aa08c0d81c4c8abcae57c6f5d1822ce9b5eea2c916f3ba5240242bc87",
+    "packages/chess-domain/tests/snapshots.rs": "e32014930cdbbca32bb828f122d09fcae0ef83599def906fcf454241c6270e9e",
+    "packages/contracts/fixtures/snapshots-v2.json": "c7c4738f5e53be91db9a0b54350297a61d0ee3318229415580d4391aefea516a",
+    "packages/contracts/rust/bin/export-contracts.rs": "838cb06f07f0fdabfcabd884b0d328bcf139d4e2d8fa79894cd15b0481e54175",
+    "packages/contracts/rust/canonical.rs": "6c7391324593e524717542e9fa1c8ea32788845d86a3ef94502a25d74d09e50a",
+    "packages/contracts/rust/lib.rs": "95158768a49652a177330cd997787d397b7b240c40bbaf331519cd367a457fd1",
+    "packages/contracts/rust/training.rs": "f8df19d876f92a3f959ac05ba80db85569bfe42cccad057872162a94f0155fcf",
+    "researches/AI Chess Startup Market Research.md": "746d816baaa2bdb32a0a5da40b456c6de7e314ca2f29cd464cab5ae715589d89",
+    "researches/Chess Calculation Cognitive Research.md": "d8cb338f821cc080150df73650ea2f0f387514e9b0c4ee8c55625c2675e5557f",
+    "researches/Chess Calculation Platform UX Architecture.md": "52531a0e9398697db45336709dc87f04ae6a1b34f9bbcdc6b51cedae5efe5c1e",
+    "researches/Chess Literature Analysis and Extraction.md": "30b840315b9ff9142aa9ec2a73e3cffe414b02d66787957feaa323e032ac42fb",
+    "researches/Chess YouTube Pedagogy Research.md": "2abcb7ff7e083756ebe0c8b82226ee844d436fa7f60b904a3187b9f8913a2cfd",
+    "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_a.md": "ec8660ac1cc750ef4ed90e47d78d81faa76fbde2a1c15656ab7744c0717a608f",
+    "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_b.md": "be92a031fadd3c53ef57191aa6aca51ce4bc133f3071a4c9d7cab88bc4f03ddf",
+    "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_c.md": "f20bcb6e6c4c302b9e4bad12dad2e826812e6be24110ca8180cc8ce0aa1ab338",
+    "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_d.md": "0a99e93f6e8b7decd1c52a62acbd0808c14e011e7e9902a1ca5263db1b2b3a71",
+    "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_e.md": "3732ef7c8445ed8d002919b25ca761bdadb8481a85aac61b787fe65a00abc44f"
+  },
+  "sourceHashes": {
+    "PLAN.md": "de5733255e3810cd09d6bcf77f6e88c312e5d3e482df0af0e09ddeabaaf81cab",
+    "README.md": "bfc770ed28a27a76bed696f571f1d69870d9f5e95be5e53b58593fa06b3d372c",
+    "docs/CONTRACTS_AND_SCHEMAS.md": "c5c5e4932b2d0dd4230ee51ad17a7ef1a77cf61996bc0ae1e7fa3f449dce4e4c",
+    "docs/ENGINE_AND_AUDIT_SPEC.md": "f199872741af3ea0badcede0c9bb92d2a0a1bc6f63a17cd1e195b67da464b3bd",
+    "docs/GRADING_AND_TELEMETRY.md": "07f5152623e1ea1c54046dd01bd4ddb3cdcaaabfb5e83db0b0fd8f9ae01f95e9",
+    "docs/INGESTION_PIPELINES.md": "b8d8daca9a80dd189240f88df2ebbe1a5d8359dbb19f0b559648fa55b9e4cb7b",
+    "docs/OPEN_QUESTIONS.md": "5198a17243926af5c3d9e73376555da75f01ec7fda1efe7ff27acfd0312dda94",
+    "docs/PEDAGOGICAL_RULES_CATALOG.md": "7cf03e90642ce1223493130efa17395abbe4f34838df5bbab880942e2a606939",
+    "docs/PRODUCT_DECISIONS.md": "3d45c56062e82582a912e96b8933d61e8fe4a90f4096b48fa5399adec1cd5251",
+    "docs/PRODUCT_REQUIREMENTS.md": "e1d0f1cb2577f81823fdb513f5af3ed88a638056360cd37451377e798fdbe112",
+    "docs/README.md": "5fd774a22404fb721e09d5eb8c786f73a75d2cd2eb1ae6bc34cb604d6012d762",
+    "docs/RULE_SOURCE_INDEX.md": "c181a286c6f85cad9df68fbadc836067c369b256070a83e39297a0343bfdf4e1",
+    "docs/SOURCES.md": "ea545e8b72627af4c86239a7fd03c3ad604b0ab23370f8fadfea4a29d8af43b9",
+    "docs/STATE_MACHINES.md": "20900f14dc787711e200656013608eb61b67313aac38d3a818480840c4095494",
+    "docs/TESTING_AND_ACCEPTANCE.md": "daf0719c7b2927b617611a1ab4d1a0f222a74615fe75ac47a5be91b9b08181cc",
+    "docs/USER_JOURNEYS.md": "c9fde5aac71730eca69c96e5e42ecaa63821f076485d4515d20cec0e33bc899a",
+    "docs/VALIDATION_ERRATA.md": "48da324d002abaf175e92c89fb0c6105e4672e81de09b747f2d85aa4d9b8eea4",
+    "docs/VERIFICATION_REPORT.md": "75ebd6cd3b3198ca9bd0f52772b12cf164fcc56a0ff617ba557b37be084a806c",
+    "docs/execution/PROGRESS.md": "aab3ec1df4331fa6af27d212913c7eb6d384d24431d635bb8b01015d36f56f97",
+    "docs/execution/tasks/T-010.md": "df60d08531ca039c66367f17d67a71613171626a5ae7de4ab1642d4282c4ae92",
+    "docs/execution/tasks/T-011.md": "d803c820a9af113c761997a23920312ffb38ee672feac64083be7f5f20ec0962",
+    "docs/execution/tasks/T-012.md": "ab34ab64b23c3ed070281302f8a82fe8abbcb6653cf945d737f8258b8d3c1562",
+    "docs/execution/tasks/T-013.md": "aaaf5e1d787b37361c64df7871bf8e2a53fb3d721e97aa2a4161757c5aaa9fb3",
+    "docs/execution/tasks/T-014.md": "4d341a54527046cbd1c3a6b98a00791514556e331c10bba3f7b9a026540aec65",
+    "docs/execution/tasks/T-015.md": "cf225336c2c9760a601a73991487dab5e9d758d82afdcf3c813d56e9dc51babb",
+    "docs/execution/tasks/T-016.md": "6af0a59c99add1d28d97863098de8b2d1f02fa8621512bbdbc0c61fdb88a6f5f",
+    "docs/execution/tasks/T-017.md": "8760b7647a197327b4615a738648f3dfe20c91a18fd5b724e824f8177827f91b",
+    "docs/execution/tasks/T-019.md": "31733952f917754214658d57060aa440aff4edfa82ac5d004b6ce2566a94dc0d",
+    "docs/verification/backend-core.test.cjs": "a8b1058e689d36ee3eb81996734b22dcec76eac64363d41e95d7ed15bda1e981",
+    "docs/TRAINING_INTELLIGENCE_REVIEW.md": "0145f8a233c3c2958c9832c332f62b7fa5252922e909d66c22435dd44c640d54",
+    "docs/specification/documents.json": "bd26b122ef16b32a5644a0e90b5bbc23abd97735a7de7b1b9c034640fe9e3a9b",
+    "docs/verification/results.json": "d64d1b2bbf5aa3eb099a1a0a037704c651c0d4ad1090e9d3c8e9d0ec728da4ac"
+  },
+  "logsSha256": {
+    "chess-counterexamples.log": "7d5284744699abbbc18f769b6b43ed88db606e73088e9494e28ada2d2e56ffc3",
+    "docs-check.log": "79acb27900f2a52b700e71fb295fb2e4933c7d8a962a5bd15198deffa5d387ac",
+    "docs-final.log": "04b5eab610db2ba6b41bdc5bd9bd5a112a47e8124daf5b87a356830cedfb0529",
+    "docs-install.log": "701e93e0962a339b701aabda22b02105eec6752a9c9fd97ab0e9b605b6e21f26",
+    "format-check.log": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+    "statistical-scope.log": "ab71a3b4ffb9cadd4c1fa61ab7a0a2e150be6b43bc24e42f537d39ace2e55f73"
+  },
+  "actualDocsToolchain": {
+    "node": "v24.22.0",
+    "typescript": "5.7.3",
+    "zod": "3.24.4",
+    "chess": "1.4.0",
+    "npm": "11.19.1"
+  },
+  "implementationGates": [
+    "Versioned question proposition/options/candidate/proof binding",
+    "Separate typed observation/applicability/blocker/rubric evidence",
+    "Current mining/exposure/selection/telemetry boundary beyond legacy V1 shapes",
+    "Real trained/verified exercise selection, detector/rubric execution and controllers",
+    "3/6/9 and block interruption/expiry implementation"
+  ],
+  "empiricalGates": [
+    "Detector false positives/negatives and scope",
+    "Queue proportions, difficulty parameters and revisit spacing",
+    "Question proof versus additional replacement task, delayed unfamiliar performance and burden",
+    "Real-game transfer retaining time-control/platform context",
+    "Voluntary engagement/useful practice and attention claims; no broad brain-improvement guarantee"
+  ],
+  "unrun": [
+    "Native/Rust/WASM/database suites (sources unchanged)",
+    "Real engines/models or published provider integration",
+    "Learning/attention/retention experiment and detector accuracy evaluation",
+    "Frontend/mobile/UI/UX and device validation",
+    "Independent-agent review"
+  ],
+  "preservation": "No production source, executable schema, SQL migration, prior capture vector, research text or prototype was edited by this review; no Git initialization/commit/publication/deployment. Task statuses and dependencies unchanged."
+}

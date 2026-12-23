@@ -1,0 +1,48 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test closed_block_cannot_reopen_or_accept_late_members ... ok
+test completed_work_is_immutable_even_during_its_active_lease ... ok
+test drafts_cannot_cross_run_conflicts_or_move_identity ... ok
+test populated_upgrade_preserves_evidence_and_accepts_additive_columns ... ok
+test queue_cleanup_skips_locked_exhausted_jobs ... ok
+test terminal_job_rechecks_coverage_after_waiting_for_its_lock ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+
+running 1 test
+test readiness_queries_real_postgres ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s
+
+
+running 2 tests
+test final_review_closes_draft_context_and_precommit_giveup_gaps ... ok
+test final_review_separates_assessment_work_from_objective_scores ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 1 test
+test storage_preserves_ownership_attempts_and_fenced_durable_work ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+   Compiling chess2gm-api v0.1.0 (/home/medo/torkiv-labs/chess2gm/apps/api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.21s
+     Running unittests src/lib.rs (target/debug/deps/chess2gm_api-81e49c6e1bb3aeda)
+     Running unittests src/main.rs (target/debug/deps/chess2gm_api-4bdb8946a5dfea90)
+     Running tests/database_design.rs (target/debug/deps/database_design-9c56de583672c1de)
+     Running tests/health.rs (target/debug/deps/health-ff8bee225bb7ea7a)
+     Running tests/review_regressions.rs (target/debug/deps/review_regressions-dad2804605f43ad0)
+     Running tests/storage.rs (target/debug/deps/storage-9749ccce11ac8023)

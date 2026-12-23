@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study D · Pencil, then ink</title>
+<script>
+  try {
+    const q = new URLSearchParams(location.search).get('theme');
+    const t = q || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+    if (t === 'night') document.documentElement.dataset.theme = 'night';
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens-pencil.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--desk); color: var(--ink); font: 400 var(--t-body) / var(--lh-body) var(--font); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+:focus { outline: none; }
+:focus-visible { box-shadow: var(--focus); border-radius: var(--r-control); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.meta { font-size: var(--t-meta); color: var(--graphite-soft); }
+.fig { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.24em; background: currentColor; -webkit-mask: var(--fig) center / contain no-repeat; mask: var(--fig) center / contain no-repeat; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Study chrome: not part of the proposed product */
+.study-bar { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; padding: var(--s-3) var(--s-5); border-bottom: 1px dashed var(--line-strong); font-size: var(--t-small); color: var(--graphite); }
+.study-bar b { color: var(--ink); }
+.study-label { max-width: 1440px; margin: var(--s-7) auto var(--s-3); padding: 0 var(--s-5); font-size: var(--t-small); color: var(--graphite-soft); }
+.study-label b { color: var(--ink); font-weight: 600; }
+
+/* Controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); height: var(--control-h); padding: 0 var(--s-4); border-radius: var(--r-control); border: 1px solid var(--line-strong); background: transparent; font-weight: 600; font-size: var(--t-small); white-space: nowrap; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.btn:hover { background: var(--sheet-hi); border-color: var(--ink); }
+.btn:active { background: var(--line); }
+.btn.sm { height: var(--control-h-sm); padding: 0 var(--s-3); }
+.btn.quiet { border-color: transparent; color: var(--graphite); }
+.btn.quiet:hover { color: var(--ink); background: var(--sheet-hi); }
+.btn.ink { background: var(--ink); border-color: var(--ink); color: var(--on-ink); height: 48px; padding: 0 var(--s-5); font-size: var(--t-body); font-weight: 700; }
+.btn.ink:hover { background: color-mix(in srgb, var(--ink) 88%, var(--sheet)); }
+.btn.ink:active { transform: translateY(1px); }
+.btn.coach { border-color: var(--coach); color: var(--coach); }
+.btn.coach:hover { background: var(--coach-wash); }
+.iconbtn { width: var(--control-h); height: var(--control-h); display: inline-grid; place-items: center; border: 0; border-radius: var(--r-control); background: none; color: var(--graphite); }
+.iconbtn:hover { background: var(--sheet-hi); color: var(--ink); }
+.iconbtn svg { width: 20px; height: 20px; }
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); height: 32px; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-control); font-size: var(--t-meta); font-weight: 600; color: var(--graphite); background: transparent; }
+.chip:hover { color: var(--ink); border-color: var(--ink); }
+
+/* App bar */
+.appbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 56px; padding: 0 var(--s-5); border-bottom: 1px solid var(--line); background: var(--desk); }
+.wordmark { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.wordmark svg { width: 22px; height: 22px; }
+.nav { display: flex; gap: var(--s-1); }
+.nav a { display: inline-flex; align-items: center; height: 56px; padding: 0 var(--s-3); font-size: var(--t-small); font-weight: 600; color: var(--graphite); text-decoration: none; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--ink); }
+.appbar .end { justify-self: end; display: flex; align-items: center; gap: var(--s-2); }
+
+/* Mark: one square in pencil, one in ink */
+.mk-pencil { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 2.4 1.6; opacity: 0.7; }
+.mk-ink { fill: currentColor; }
+
+/* Board */
+.bd { position: relative; width: 100%; aspect-ratio: 1; user-select: none; box-shadow: 0 0 0 1px var(--board-edge); }
+.bd-grid { position: absolute; inset: 0; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); }
+.bd-sq { position: relative; background: var(--sq-d); }
+.bd-sq.l { background: var(--sq-l); }
+.bd-sq.prev::after, .bd-sq.mark::after { content: ''; position: absolute; inset: 0; }
+.bd-sq.prev::after { background: var(--prev); }
+.bd-sq.mark::after { background: var(--marker); }
+.bd-sq.hint::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px var(--coach-stroke); }
+.bd-pc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+:root[data-theme='night'] .bd-pc { filter: brightness(0.9); }
+.bd-co { position: absolute; font: 500 clamp(9px, 1.6cqw, 12px) / 1 var(--font-mono); pointer-events: none; }
+.bd-co.r { top: 5%; left: 6%; }
+.bd-co.f { bottom: 5%; right: 7%; }
+.bd-sq.l .bd-co { color: var(--sq-d); }
+.bd-sq.d .bd-co { color: var(--sq-l); }
+.bd-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.arw .case { stroke: var(--pencil-casing); stroke-width: 0.24; stroke-linecap: round; fill: none; }
+.arw .shaft { stroke: var(--pencil-stroke); stroke-width: 0.12; stroke-linecap: round; fill: none; }
+.arw .head { fill: var(--pencil-stroke); stroke: var(--pencil-casing); stroke-width: 0.04; }
+.arw.them .shaft { stroke-dasharray: 0.2 0.14; stroke-linecap: butt; }
+.arw.past { opacity: 0.45; }
+.arw.coach .shaft { stroke: var(--coach-stroke); }
+.arw.coach .head { fill: var(--coach-stroke); }
+.anum circle { fill: var(--sheet-hi); stroke: var(--pencil-stroke); stroke-width: 0.03; }
+.anum text { font: 700 0.2px var(--font); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+
+/* Workbench: one sheet, diagram left, notes right */
+.wb { max-width: 1440px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+.wb-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); height: 56px; padding: 0 var(--s-5); border-bottom: 1px solid var(--line); }
+.wb-top .crumb { font-size: var(--t-small); color: var(--graphite); }
+.wb-top .crumb b { color: var(--ink); font-weight: 600; }
+.wb-top .right { display: flex; align-items: center; gap: var(--s-3); }
+.wb-top .crumb { display: inline-flex; align-items: center; gap: var(--s-1); text-decoration: none; }
+.wb-top .crumb svg { width: 18px; height: 18px; }
+.wb-top .crumb:hover span { color: var(--ink); }
+.clock { font: 500 var(--t-lead) / 1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.wb-body { display: grid; grid-template-columns: minmax(0, 1fr) 420px; }
+.stage { padding: var(--s-5); border-right: 1px solid var(--line); container-type: inline-size; }
+.stage-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); margin-bottom: var(--s-3); font-size: var(--t-small); color: var(--graphite); }
+.stage-head b { color: var(--ink); font-weight: 600; }
+.stage .bd { max-width: min(100%, calc(100vh - 220px)); margin: 0 auto; }
+.notes { display: flex; flex-direction: column; min-width: 0; }
+.notes section { padding: var(--s-5); border-bottom: 1px solid var(--line); }
+.task-where { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-meta); color: var(--graphite-soft); }
+.pencil-ico { width: 14px; height: 14px; }
+.task h2 { margin-top: var(--s-2); font-size: var(--t-title); line-height: var(--lh-tight); font-weight: 700; }
+.task p { margin-top: var(--s-2); color: var(--graphite); }
+.task .meta { margin-top: var(--s-2); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--s-3); }
+.sec-head h3 { font-size: var(--t-body); font-weight: 700; }
+.lines { display: grid; gap: var(--s-2); }
+.ln { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--s-2); align-items: start; padding: var(--s-2) 0; }
+.ln + .ln { border-top: 1px dashed var(--line); padding-top: var(--s-3); }
+.ln .id { font-weight: 700; color: var(--graphite-soft); padding-top: 1px; }
+.ln .mv { color: var(--graphite); line-height: 1.7; }
+.ln .mv .n { color: var(--graphite-soft); }
+.ln .mv .cur { color: var(--ink); font-weight: 700; background: linear-gradient(transparent 58%, var(--marker) 58%); padding: 0 2px; }
+.ln .mv .ev { margin-left: var(--s-1); font-family: var(--font-mono); color: var(--ink); }
+.ln.current .id { color: var(--ink); }
+.ln .pick { font-size: var(--t-meta); }
+.ln .picked { display: inline-flex; align-items: center; gap: var(--s-1); font-size: var(--t-meta); font-weight: 600; color: var(--ink); height: var(--control-h-sm); }
+.newline { margin-top: var(--s-2); }
+.verdict { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+.vd { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: var(--s-1); min-height: 48px; padding: var(--s-1) var(--s-2); border: 1px solid var(--line-strong); border-radius: var(--r-control); background: transparent; text-align: left; font-size: var(--t-meta); line-height: 1.25; color: var(--graphite); }
+.vd .g { font: 500 var(--t-lead) / 1 var(--font-mono); color: var(--ink); text-align: center; }
+.vd:hover { border-color: var(--ink); color: var(--ink); background: var(--sheet-hi); }
+.vd[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+.vd[aria-pressed='true'] .g { color: var(--on-ink); }
+.tools { display: flex; gap: var(--s-1); margin-top: var(--s-3); }
+.notes .foot { margin-top: auto; padding: var(--s-4) var(--s-5); display: flex; align-items: center; gap: var(--s-2); border-bottom: 0; border-top: 1px solid var(--line); }
+.notes .foot .submit { margin-left: auto; text-align: right; }
+.notes .foot .submit .meta { display: block; margin-top: var(--s-1); }
+
+/* Page layouts */
+.page { max-width: 1440px; margin: 0 auto; background: var(--desk); }
+.page-in { padding: var(--s-7) var(--s-7) var(--s-8); }
+.page h1 { font-size: var(--t-page); line-height: var(--lh-tight); font-weight: 700; }
+.lede { margin-top: var(--s-2); color: var(--graphite); font-size: var(--t-lead); max-width: 58ch; }
+
+/* Today */
+.today { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s-7); margin-top: var(--s-6); align-items: start; }
+.plan { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+.plan-row { display: grid; grid-template-columns: 32px 72px minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; padding: var(--s-4) var(--s-5); border-top: 1px solid var(--line); }
+.plan-row:first-child { border-top: 0; }
+.plan-row .num { font: 500 var(--t-lead) / 1 var(--font-mono); color: var(--graphite-soft); }
+.plan-row.next .num { color: var(--ink); }
+.veil { position: relative; width: 72px; aspect-ratio: 1; box-shadow: 0 0 0 1px var(--board-edge); background: repeating-conic-gradient(var(--sq-d) 0 25%, var(--sq-l) 0 50%) 0 0 / 25% 25%; }
+.veil::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--sheet) 35%, transparent) 0 3px, color-mix(in srgb, var(--sheet) 75%, transparent) 3px 6px); }
+.plan-row h3 { font-size: var(--t-body); font-weight: 700; }
+.plan-row p { font-size: var(--t-small); color: var(--graphite); }
+.state { font-size: var(--t-meta); font-weight: 600; color: var(--graphite); }
+.state.next { color: var(--ink); }
+.plan-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); border-top: 1px solid var(--line); }
+.record h2 { font-size: var(--t-body); font-weight: 700; }
+.record .big { margin-top: var(--s-2); font-size: var(--t-title); font-weight: 700; }
+.record .big span { font-weight: 400; color: var(--graphite); font-size: var(--t-body); }
+.marks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-top: var(--s-3); max-width: 260px; }
+.marks i { aspect-ratio: 1; border-radius: var(--r-round); border: 2px solid var(--ink); }
+.marks i.held { background: var(--ink); }
+.marks i.help { border-color: var(--coach); }
+.marks i.shown { border-color: var(--graphite-soft); border-style: dotted; }
+.key { display: grid; gap: var(--s-1); margin-top: var(--s-3); font-size: var(--t-meta); color: var(--graphite); }
+.key span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.key i { width: 12px; height: 12px; border-radius: var(--r-round); border: 2px solid var(--ink); }
+.key i.held { background: var(--ink); }
+.key i.help { border-color: var(--coach); }
+.key i.shown { border-color: var(--graphite-soft); border-style: dotted; }
+.record hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-5) 0; }
+.record dl { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--s-4); margin: 0; font-size: var(--t-small); }
+.record dt { color: var(--graphite); }
+.record dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+a.more { color: var(--ink); font-size: var(--t-small); font-weight: 600; text-underline-offset: 3px; }
+
+/* Receipt */
+.receipt { display: grid; grid-template-columns: minmax(0, 1fr) 340px; max-width: 1440px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+.receipt main { padding: var(--s-6) var(--s-7); min-width: 0; }
+.receipt aside { padding: var(--s-6) var(--s-5); border-left: 1px solid var(--line); }
+.seal { display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-3) var(--s-1) var(--s-2); border: 1.5px solid var(--ink); border-radius: var(--r-control); font-size: var(--t-meta); font-weight: 700; color: var(--ink); }
+.seal svg { width: 16px; height: 16px; }
+.receipt h1 { margin-top: var(--s-4); font-size: var(--t-page); font-weight: 700; line-height: var(--lh-tight); }
+.receipt .sub { margin-top: var(--s-2); color: var(--graphite); font-size: var(--t-lead); }
+.rc-sec { margin-top: var(--s-6); }
+.rc-sec h2 { font-size: var(--t-body); font-weight: 700; margin-bottom: var(--s-2); }
+.inked { font-size: var(--t-lead); line-height: 1.8; color: var(--ink); font-weight: 600; }
+.inked .n { color: var(--graphite-soft); font-weight: 400; }
+.facts { display: grid; grid-template-columns: auto auto 1fr; gap: var(--s-2) var(--s-5); align-items: baseline; font-size: var(--t-small); }
+.facts .mv { font-weight: 700; }
+.facts .sc { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.facts .w { color: var(--graphite); }
+.receipt .unavail { color: var(--graphite); font-size: var(--t-small); }
+.margin-head { display: flex; align-items: center; gap: var(--s-2); color: var(--coach); font-weight: 700; font-size: var(--t-small); }
+.margin-head svg { width: 16px; height: 16px; }
+.margin p { margin-top: var(--s-2); color: var(--ink); }
+.margin details { margin-top: var(--s-3); font-size: var(--t-small); color: var(--graphite); }
+.margin summary { cursor: pointer; color: var(--coach); font-weight: 600; }
+.margin ul { margin: var(--s-2) 0 0; padding-left: 18px; }
+.rc-next { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.rc-next p { color: var(--graphite); font-size: var(--t-small); max-width: 48ch; }
+
+/* System sheet */
+.sys { max-width: 1440px; margin: 0 auto var(--s-8); padding: 0 var(--s-5); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s-5); }
+.sys > div { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-sheet); padding: var(--s-5); }
+.sys h2 { font-size: var(--t-body); font-weight: 700; margin-bottom: var(--s-3); }
+.sw { display: grid; grid-template-columns: 36px 1fr; gap: var(--s-3); align-items: center; padding: var(--s-1) 0; font-size: var(--t-small); }
+.sw i { width: 36px; height: 36px; border-radius: var(--r-sheet); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sw b { font-weight: 600; }
+.sw span { color: var(--graphite); }
+.ts > * { margin: 0 0 var(--s-2); }
+.pi { display: grid; gap: var(--s-3); }
+.pi .row { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-small); }
+.pi .row svg { width: 120px; height: 20px; flex: none; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .wb-body { grid-template-columns: minmax(0, 1fr) 360px; }
+  .today { grid-template-columns: 1fr; }
+  .receipt { grid-template-columns: 1fr; }
+  .receipt aside { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 860px) {
+  .study-bar { padding: var(--s-3) var(--s-4); }
+  .study-label { padding: 0 var(--s-4); }
+  .appbar { grid-template-columns: auto 1fr auto; padding: 0 var(--s-4); }
+  .nav { justify-self: center; }
+  .nav a { padding: 0 var(--s-2); }
+  .wb { border-radius: 0; border-left: 0; border-right: 0; }
+  .wb-top { padding: 0 var(--s-4); }
+  .wb-top .crumb > span, .wb-top .crumb > b { font-size: var(--t-meta); }
+  .wb-top .crumb > span { display: none; }
+  .wb-top .right { gap: var(--s-1); }
+  .stage-head { flex-direction: column; gap: 0; }
+  .wb-body { grid-template-columns: 1fr; }
+  .stage { padding: var(--s-3) 0 0; border-right: 0; }
+  .stage-head { padding: 0 var(--s-4); }
+  .stage .bd { max-width: 100%; }
+  .notes section { padding: var(--s-4); }
+  .notes .foot { position: sticky; bottom: 0; background: var(--sheet); padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom)); }
+  .notes .foot .steps { display: none; }
+  .notes .foot .submit { margin-left: 0; width: 100%; text-align: left; }
+  .notes .foot .submit .btn { width: 100%; }
+  .page-in { padding: var(--s-5) var(--s-4) var(--s-7); }
+  .plan-row { grid-template-columns: 24px 56px minmax(0, 1fr); padding: var(--s-3) var(--s-4); }
+  .plan-row .state { grid-column: 3; }
+  .veil { width: 56px; }
+  .receipt { border-radius: 0; border-left: 0; border-right: 0; }
+  .receipt main { padding: var(--s-5) var(--s-4); }
+  .receipt aside { padding: var(--s-5) var(--s-4); }
+  .facts { grid-template-columns: auto auto; }
+  .facts .w { grid-column: 1 / -1; margin-top: calc(var(--s-2) * -1); }
+  .sys { padding: 0 var(--s-4); }
+}
+@media (max-width: 520px) {
+  .wordmark { font-size: 0; gap: 0; }
+  .nav { gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="study-bar" role="region" aria-label="About this study">
+  <span><b>Study D · Pencil, then ink.</b> Proposed design system, shown on sample data. Not wired to the prototype.</span>
+  <span style="display:flex;gap:8px">
+    <button class="btn sm" id="theme" type="button" aria-pressed="false">Night theme</button>
+  </span>
+</div>
+
+<!-- Logo + app bar -->
+<p class="study-label"><b>1. Workbench</b>, in the middle of a line. The busiest screen. During a position the main navigation is replaced by the session bar.</p>
+<div class="wb" id="wb">
+  <div class="wb-top">
+    <a class="crumb" href="../#/today"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg><span>Today's session ·</span> <b>Position 1 of 4</b></a>
+    <div class="right">
+      <button class="chip" type="button" aria-label="Assistance mode: Standard. Fixed for this position.">Standard mode</button>
+      <span class="clock" aria-label="Time on this position, 4 minutes 12 seconds">04:12</span>
+      <button class="iconbtn" type="button" aria-label="Pause"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3" height="12" rx="1"/><rect x="12" y="4" width="3" height="12" rx="1"/></svg></button>
+    </div>
+  </div>
+  <div class="wb-body">
+    <div class="stage">
+      <div class="stage-head"><span><b>White to move.</b> Black just played 12…Rd8.</span><span>Start position. The pieces stay put.</span></div>
+      <div class="bd" id="board"></div>
+    </div>
+    <div class="notes">
+      <section class="task" aria-live="polite">
+        <span class="task-where"><svg class="pencil-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12z"/><path d="M9.5 4l2.5 2.5"/></svg>In your head, after 14.Rd1 Qe6</span>
+        <h2>White to move</h2>
+        <p>Play White's next move on the board, or step back with ←.</p>
+        <p class="meta">4 moves deep. Moves start from where the pieces are in your head, not on the board.</p>
+      </section>
+      <section>
+        <div class="sec-head"><h3>Your lines</h3><span class="meta">Attempt 1 · in pencil</span></div>
+        <div class="lines">
+          <div class="ln current">
+            <span class="id">A</span>
+            <span class="mv" id="lineA"></span>
+            <span class="picked"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Your move</span>
+          </div>
+          <div class="ln">
+            <span class="id">B</span>
+            <span class="mv" id="lineB"></span>
+            <button class="btn sm quiet pick" type="button">Play this</button>
+          </div>
+          <div class="ln">
+            <span class="id">C</span>
+            <span class="mv" id="lineC"></span>
+            <button class="btn sm quiet pick" type="button">Play this</button>
+          </div>
+        </div>
+        <button class="btn sm quiet newline" type="button">+ New line from the start position</button>
+      </section>
+      <section>
+        <div class="sec-head"><h3>Your verdict after 14…Qe6</h3><span class="meta">Keys 1 to 6</span></div>
+        <div class="verdict" role="group" aria-label="Verdict">
+          <button class="vd" type="button" aria-pressed="false"><span class="g">+−</span>White winning</button>
+          <button class="vd" type="button" aria-pressed="true"><span class="g">±</span>White better</button>
+          <button class="vd" type="button" aria-pressed="false"><span class="g">=</span>Equal</button>
+          <button class="vd" type="button" aria-pressed="false"><span class="g">∓</span>Black better</button>
+          <button class="vd" type="button" aria-pressed="false"><span class="g">−+</span>Black winning</button>
+          <button class="vd" type="button" aria-pressed="false"><span class="g">∞</span>Unclear</button>
+        </div>
+        <div class="tools">
+          <button class="btn sm quiet" type="button">Anchor</button>
+          <button class="btn sm quiet" type="button">Note</button>
+          <button class="btn sm quiet" type="button">Delete move</button>
+          <button class="btn sm quiet" type="button" aria-label="More tools">More</button>
+        </div>
+      </section>
+      <section class="foot">
+        <span class="steps">
+          <button class="iconbtn" type="button" aria-label="Back to the start position"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4v12M15 4l-6 6 6 6"/></svg></button>
+          <button class="iconbtn" type="button" aria-label="Previous move"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button>
+          <button class="iconbtn" type="button" aria-label="Next move"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
+        </span>
+        <span class="submit">
+          <button class="btn ink" type="button">Submit · play 13.Rxd7</button>
+          <span class="meta">Attempt 1 can't be changed after this.</span>
+        </span>
+      </section>
+    </div>
+  </div>
+</div>
+
+<p class="study-label"><b>2. Today.</b> A plan and a record, not a dashboard.</p>
+<div class="page">
+  <header class="appbar">
+    <a class="wordmark" href="../#/today" aria-label="chess2gm, Today">
+      <svg viewBox="0 0 22 22" aria-hidden="true"><rect class="mk-pencil" x="1.75" y="1.75" width="8.5" height="8.5"/><rect class="mk-ink" x="11.5" y="11.5" width="9" height="9"/><rect class="mk-pencil" x="11.75" y="1.75" width="8.5" height="8.5" style="opacity:.25"/><rect class="mk-pencil" x="1.75" y="11.75" width="8.5" height="8.5" style="opacity:.25"/></svg>
+      chess2gm
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#/today" aria-current="page">Today</a><a href="../#/drills">Drills</a><a href="../#/games">Games</a><a href="../#/progress">Progress</a>
+    </nav>
+    <div class="end"><button class="iconbtn" type="button" aria-label="Settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6"/></svg></button></div>
+  </header>
+  <div class="page-in" style="background:var(--desk)">
+    <p class="meta">Thursday 22 October</p>
+    <h1>Today's session</h1>
+    <p class="lede">4 positions, about 40 minutes. One is a review of a position that didn't hold last time.</p>
+    <div class="today">
+      <div class="plan">
+        <div class="plan-row next"><span class="num">1</span><span class="veil" aria-hidden="true"></span><div><h3>White to move</h3><p>New position · about 10 min</p></div><span class="state next">Next</span></div>
+        <div class="plan-row"><span class="num">2</span><span class="veil" aria-hidden="true"></span><div><h3>White to move</h3><p>New position · about 12 min</p></div><span class="state">Hidden until you play it</span></div>
+        <div class="plan-row"><span class="num">3</span><span class="veil" aria-hidden="true"></span><div><h3>White to move</h3><p>New position · about 10 min</p></div><span class="state">Hidden until you play it</span></div>
+        <div class="plan-row"><span class="num">4</span><span class="veil" aria-hidden="true"></span><div><h3>Black to move</h3><p>Review · first tried 3 days ago, didn't hold · about 8 min</p></div><span class="state">Review</span></div>
+        <div class="plan-foot"><button class="btn ink" type="button">Start position 1</button><button class="chip" type="button">Standard mode · change</button></div>
+      </div>
+      <div class="record">
+        <h2>First attempts, Standard mode</h2>
+        <p class="big">7 held <span>of your last 20</span></p>
+        <div class="marks" aria-label="Last 20 first attempts, oldest first">
+          <i class="held"></i><i></i><i class="help"></i><i class="held"></i><i class="shown"></i><i class="held"></i><i></i><i class="help"></i><i class="help"></i><i class="held"></i>
+          <i></i><i class="help"></i><i class="held"></i><i class="shown"></i><i></i><i class="help"></i><i class="held"></i><i class="help"></i><i></i><i class="held"></i>
+        </div>
+        <div class="key"><span><i class="held"></i>Held first time</span><span><i></i>Fixed on your own</span><span><i class="help"></i>Resolved with help</span><span><i class="shown"></i>Solution shown</span></div>
+        <hr>
+        <dl><dt>Positions this week</dt><dd>10</dd><dt>Reviews today</dt><dd>1</dd><dt>Reviews waiting</dt><dd>7</dd></dl>
+        <p style="margin-top:var(--s-4)"><a class="more" href="../#/progress">All progress</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="study-label"><b>3. Receipt</b>, only after the position is resolved. Attempt 1 is shown in ink.</p>
+<div class="receipt">
+  <main>
+    <span class="seal"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 8.5l2 2 4-5"/></svg>Attempt 1 · submitted 14:02</span>
+    <h1>It held on the first attempt</h1>
+    <p class="sub">13.Rxd7 was the move, and your line covered Black's best replies.</p>
+    <div class="rc-sec">
+      <h2>Your line, as submitted</h2>
+      <p class="inked" id="inked"></p>
+    </div>
+    <div class="rc-sec">
+      <h2>Engine check at the start position</h2>
+      <div class="facts">
+        <span class="mv">Rxd7</span><span class="sc">+5.01</span><span class="w">Your move. Best by more than a pawn.</span>
+        <span class="mv">Rd5</span><span class="sc">+3.95</span><span class="w">Next best.</span>
+        <span class="mv">Rd3</span><span class="sc">+3.89</span><span class="w"></span>
+      </div>
+      <p class="meta" style="margin-top:var(--s-2)">Stockfish 18, depth 18. Scores are in pawns from White's side.</p>
+    </div>
+    <div class="rc-sec">
+      <h2>Played by people</h2>
+      <p class="unavail">Not available for this position yet.</p>
+    </div>
+    <div class="rc-next">
+      <button class="btn ink" type="button">Next position</button>
+      <p>You've been at the board for 20 minutes. Look at something across the room for about 20 seconds first.</p>
+    </div>
+  </main>
+  <aside class="margin" aria-label="Coach note">
+    <span class="margin-head"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12z"/></svg>Coach note</span>
+    <p>You compared three first moves before choosing, and your main line ran to mate. The pin on d7 was the point: your rook, bishop and queen all bore on it.</p>
+    <details><summary>Based on 3 checked facts</summary><ul><li>Your submitted lines (Attempt 1)</li><li>The engine check above</li><li>Your session record</li></ul></details>
+  </aside>
+</div>
+
+<p class="study-label"><b>4. The system.</b> Every value lives in <span class="mono">css/tokens-pencil.css</span>.</p>
+<div class="sys">
+  <div>
+    <h2>Surfaces and writing</h2>
+    <div class="sw"><i style="background:var(--desk)"></i><span><b>Desk</b> · the page</span></div>
+    <div class="sw"><i style="background:var(--sheet)"></i><span><b>Sheet</b> · where work is written</span></div>
+    <div class="sw"><i style="background:var(--ink)"></i><span><b>Ink</b> · text, and what you've submitted</span></div>
+    <div class="sw"><i style="background:var(--graphite)"></i><span><b>Graphite</b> · drafts and secondary text</span></div>
+    <div class="sw"><i style="background:var(--coach)"></i><span><b>Blue pencil</b> · the coach, only</span></div>
+    <div class="sw"><i style="background:var(--danger)"></i><span><b>Danger</b> · destructive actions and errors</span></div>
+    <div class="sw"><i style="background:var(--sq-l);box-shadow:inset 0 0 0 1px var(--line-strong), inset 0 0 0 36px var(--marker)"></i><span><b>Marker</b> · where you are, on the board only</span></div>
+  </div>
+  <div class="ts">
+    <h2>Type · Atkinson Hyperlegible Next and Mono</h2>
+    <p style="font-size:var(--t-page);font-weight:700;line-height:1.2">Page 28</p>
+    <p style="font-size:var(--t-title);font-weight:700">Title 22</p>
+    <p style="font-size:var(--t-lead)">Lead 18. Short summaries.</p>
+    <p>Body 16. Instructions and explanations.</p>
+    <p style="font-size:var(--t-small);color:var(--graphite)">Small 15. Controls and secondary text.</p>
+    <p class="meta">Meta 13. The floor. Nothing smaller.</p>
+    <p class="mono">04:12 · e2e4 · +5.01 · 7 / 20</p>
+  </div>
+  <div class="pi">
+    <h2>Pencil, ink, margin</h2>
+    <div class="row"><svg viewBox="0 0 120 20" aria-hidden="true"><line x1="4" y1="10" x2="116" y2="10" stroke="var(--pencil-stroke)" stroke-width="3" stroke-linecap="round"/></svg>Your move in the line you're picturing</div>
+    <div class="row"><svg viewBox="0 0 120 20" aria-hidden="true"><line x1="4" y1="10" x2="116" y2="10" stroke="var(--pencil-stroke)" stroke-width="3" stroke-dasharray="7 5"/></svg>The reply you expect</div>
+    <div class="row"><svg viewBox="0 0 120 20" aria-hidden="true"><line x1="4" y1="10" x2="116" y2="10" stroke="var(--coach-stroke)" stroke-width="3" stroke-linecap="round"/></svg>The coach, after you submit</div>
+    <div class="row"><span class="seal">Attempt 1</span>Ink: submitted, can't change</div>
+    <h2 style="margin-top:var(--s-3)">Shape</h2>
+    <p style="font-size:var(--t-small);color:var(--graphite)">Sheets 4 px: paper is cut square. Controls 8 px: things you press are softened. Round only for state marks. One shadow, on dialogs. No blur, no glow, no gradients.</p>
+  </div>
+</div>
+
+<script type="module">
+import { parseFen } from './shared.js';
+const FILES = 'abcdefgh';
+const FEN = '3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13';
+const PIECES = '../assets/pieces/book';
+const NAMES = { K: 'king', Q: 'queen', R: 'rook', B: 'bishop', N: 'knight' };
+
+function xy(sq) { return { x: FILES.indexOf(sq[0]), y: 8 - +sq[1] }; }
+function arrow(from, to, cls, n) {
+  const a = xy(from), b = xy(to);
+  const x1 = a.x + 0.5, y1 = a.y + 0.5, x2 = b.x + 0.5, y2 = b.y + 0.5;
+  const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+  const sx = x1 + ux * 0.3, sy = y1 + uy * 0.3, ex = x2 - ux * 0.34, ey = y2 - uy * 0.34;
+  const head = `${x2 - ux * 0.1},${y2 - uy * 0.1} ${ex - uy * 0.17},${ey + ux * 0.17} ${ex + uy * 0.17},${ey - ux * 0.17}`;
+  const mx = (sx + ex) / 2, my = (sy + ey) / 2;
+  return `<g class="arw ${cls}"><line class="case" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"/><line class="shaft" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"/><polygon class="head" points="${head}"/>${n ? `<g class="anum"><circle cx="${mx}" cy="${my}" r="0.17"/><text x="${mx}" y="${my}">${n}</text></g>` : ''}</g>`;
+}
+function board(el, fen, { marks = {}, arrows = [] } = {}) {
+  const pos = parseFen(fen);
+  let html = '<div class="bd-grid">';
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const sq = FILES[x] + (8 - y), light = (x + 8 - y) % 2 === 1, p = pos[sq];
+    let co = '';
+    if (x === 0) co += `<span class="bd-co r">${8 - y}</span>`;
+    if (y === 7) co += `<span class="bd-co f">${FILES[x]}</span>`;
+    html += `<div class="bd-sq ${light ? 'l' : 'd'} ${marks[sq] || ''}">${co}${p ? `<img class="bd-pc" alt="" src="${PIECES}/${p.color}${p.type.toUpperCase()}.svg">` : ''}</div>`;
+  }
+  html += `</div><svg class="bd-arrows" viewBox="0 0 8 8" aria-hidden="true">${arrows.map((a) => arrow(...a)).join('')}</svg>`;
+  el.innerHTML = html;
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', 'Start position, White to move. Your line so far: 13.Rxd7 Rxd7 14.Rd1 Qe6, drawn as arrows. The pieces have not moved.');
+}
+board(document.getElementById('board'), FEN, {
+  marks: { e6: 'mark' },
+  arrows: [['d1', 'd7', 'you past', 1], ['d8', 'd7', 'them past', 2], ['h1', 'd1', 'you past', 3], ['e7', 'e6', 'them', 4]],
+});
+
+function fig(san) {
+  return san.replace(/^([KQRBN])/, (m) => `<i class="fig" style="--fig:url(${PIECES}/b${m}.svg)" aria-hidden="true"></i><span class="sr-only">${NAMES[m]} </span>`);
+}
+function line(moves, start, curIdx, ev) {
+  return moves.map((san, i) => {
+    const num = start + Math.floor(i / 2);
+    const n = i % 2 === 0 ? `<span class="n">${num}.</span>` : '';
+    return `${n}<span class="${i === curIdx ? 'cur' : ''}">${fig(san)}</span>`;
+  }).join(' ') + (ev ? `<span class="ev" title="${ev[1]}">${ev[0]}</span>` : '');
+}
+document.getElementById('lineA').innerHTML = line(['Rxd7', 'Rxd7', 'Rd1', 'Qe6'], 13, 3);
+document.getElementById('lineB').innerHTML = line(['Bxf6', 'Qxf6', 'Rxd7', 'Rxd7'], 13, -1, ['=', 'Equal']);
+document.getElementById('lineC').innerHTML = line(['Qa4'], 13, -1, ['∞', 'Unclear']);
+document.getElementById('inked').innerHTML = line(['Rxd7', 'Rxd7', 'Rd1', 'Qe6', 'Bxd7+', 'Nxd7', 'Qb8+', 'Nxb8', 'Rd8#'], 13, -1);
+
+const t = document.getElementById('theme');
+const sync = () => { const night = document.documentElement.dataset.theme === 'night'; t.setAttribute('aria-pressed', String(night)); t.textContent = night ? 'Day theme' : 'Night theme'; };
+t.addEventListener('click', () => { const r = document.documentElement; if (r.dataset.theme === 'night') delete r.dataset.theme; else r.dataset.theme = 'night'; sync(); });
+sync();
+</script>
+</body>
+</html>

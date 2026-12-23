@@ -1,0 +1,1170 @@
+### 00 / Delivery Status & Source Inventory Audit
+
+> **Filesystem Access Notice:** Direct write access to your local filesystem (`chess2gm/`) is not available in this environment. All files below are provided with complete, production-ready contents labeled by their exact target path so they can be saved directly to disk. Because a complete, non-truncated specification across 20+ files and 12 task briefs exceeds a single generation turn's token ceiling, this delivery is structured as **Batch 1 of 2 (Foundational Root, Errata, Product Requirements, Architecture, Tech Stack, Contracts/Schemas, and ADRs)** with an explicit **Completion Checklist and Continuation Point** at the end of this response.
+
+#### 00.1 Inventory of Actually Reviewed Materials vs. Unavailable Inputs
+
+1. **Reviewed In-Context Research Reports (`chess2gm/researches/`):**
+* `Chess Calculation Platform UX Architecture.pdf` (38 pages: UX psychology of Chess.com vs. Lichess vs. ChessTempo, Quiet Luxury tokens, `torkiv.com` design analysis, Hermann Grid suppression, Dual-Mode Spatial-Motor Engine, Zero-Scroll 6-band mobile viewport, FSD + Hexagonal architecture, and initial Comp 1–5 contracts).
+
+
+* `Chess Calculation Cognitive Research.pdf` (26 pages: Eye-tracking empty-square indexing, Bilalić Einstellung effect, Robbins et al. Baddeley-Hitch working memory experiments, Leitão's critique of Kotov's single-pass tree and `24.Nxg7!` retroactive loop, Aagaard's 4 decision types, Heisman's Real Chess / Retained Image / Tactical Rating equations, Studer's process-vs-outcome grading, Ramesh's Socratic habits, and Maia-1/Maia-2 alignment).
+
+
+* `Chess Literature Analysis and Extraction.pdf` (48 pages: World Champion analytical methods, Yusupov 9-volume spiral curriculum, Aagaard's 8 calculation techniques, Dvoretsky/Van Perlo/Shereshevsky/Müller endgame corpus, Tisdall's Stepping Stones, Hendriks's critique of checklists, Shankland's 5 pawn questions, Ramesh's 5 tiers, Top 20 book catalog, and the 4-stage AI book-grounding pipeline).
+
+
+* `Chess YouTube Pedagogy Research.pdf` (43 pages: First 5-second board triage, tier-adaptive speedrun punishments, 7 spoken GM micro-heuristics, SLCC/PROChess/USCS/Toth/ChessDojo workflows, Pruess aphantasia delta tracking, 4 Socratic Personas with $\le 280$-character constraint, Top 25 YouTube playlist catalog, and API `[%clk]` clock-timestamp synchronization with phonetic beam search).
+
+
+* *Missing/Summarized Input Identified:* `AI Chess Startup Market Research.pdf` / `.md` (listed in `chess2gm/researches/` directory tree) was not attached as a raw PDF in the current window; only its unit-economics figures (`$14.99/mo` B2C, `$29–$49/mo` B2B2C coach studio, `~$0.26/user/mo` compute cost, `98.2%` gross margin) were carried over via conversation context. Those market-sizing numbers are flagged as context-derived rather than primary-verified.
+
+
+
+
+2. **Reviewed In-Context Book Extractions (`chess2gm/books-extractors/` — All 20 Files Inspected):**
+* `pedagogical_rule_specifications_gm_rb_ramesh.md` (*Improve Your Chess Calculation*, 2022).
+
+
+* `pedagogical_rule_specifications_gm_jacob_aagaard.md` (*GM Preparation: Calculation*, 2012 — *Note: source PDF truncated at p. 150 inside Ch. 6*; & *Excelling at Chess Calculation*, 2004 — *truncated at p. 99*).
+
+
+* `pedagogical_rule_specifications_gm_jonathan_tisdall.md` (*Improve Your Chess Now*, 1997/2023).
+
+
+* `dvoretsky_pedagogical_rule_specifications.md` (*Recognizing Your Opponent's Resources*, 2015 & *Dvoretsky's Analytical Manual*, 2008).
+
+
+* `yusupov_pedagogical_specifications_comp_2_comp_5.md` (Yusupov 9-Volume Series — *Note: extracted from 8 volumes + Revision & Exam 1; Boost 3 and Evolution 3 PDFs were present in `books/` but not in the extractor's 8-volume subset*).
+
+
+* `shankland_pedagogical_rule_specifications.md` (*Small Steps to Giant Improvement*, 2018).
+
+
+* `dvoretsky_endgame_pedagogical_specifications.md` (*Dvoretsky's Endgame Manual*, 5th/FastTrack Ed.).
+
+
+* `perfect_your_chess_drill_mode_specifications.md` (*Perfect Your Chess*, 2007 — *Note: pp. 1–100 present; pp. 101–159 containing Part 3 "Answer a Question" verbatim prompts were blank in the PDF stream*).
+
+
+* `fischer_calculation_discipline_pedagogical_rule_specifications.md` (*My 60 Memorable Games*, 1969).
+
+
+* `pedagogical_rule_specifications_gelfand_excerpts.md` (*Positional Decision Making*, 2015 & *Dynamic Decision Making*, 2016).
+
+
+* `kasparov_and_botvinnik_pedagogical_rule_specifications.md` (*My Great Predecessors* Vols. I–IV).
+
+
+* `pedagogical_rule_specifications.md` (*The Life and Games of Mikhail Tal*, 1997 & Bronstein's *Zurich 1953*, 1979).
+
+
+* `skinnerian_mechanics_state_audit_extraction.md` (*Bobby Fischer Teaches Chess* — *Note: pp. 1–100 / Frames 1–66 rendered; pp. 101–348 unrendered in PDF stream*).
+
+
+* `de_la_villa_endgame_pedagogical_fault_specifications.md` (*100 Endgame Patterns You Must Know*, 2021 & *100 Endgames You Must Know*, 2008).
+
+
+* `aagaard_positional_and_strategic_pedagogical_rule_specifications.md` (*GM Preparation: Positional Play*, 2012 & *Strategic Play*, 2013).
+
+
+* `shankland_calculation_pedagogical_rule_specs.md` (*GM Training Camp 1: Calculation!*, 2023 — *Note: scanned PDF OCR-read for pp. 1–100; Solutions 16–300 on pp. 101–362 unrendered; Converting an Extra Pawn is a separate work not in `books/*`).
+
+
+* `hendriks_design_and_coaching_rules.md` (*Move First, Think Later*, 2012 & *On the Origin of Good Moves*, 2020).
+
+
+* `shereshevsky_endgame_strategy_analysis_and_pedagogicalrulespec_json.md` (*Endgame Strategy*, 2022 ed. — *Note: Endgame Contours / Mastering the Endgame is a separate book not in `books/*`).
+
+
+* `m_ller_pajeken_pedagogicalrulespec_extraction.md` (*How to Play Chess Endgames*, 2008).
+
+
+* `pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md` (*Van Perlo's Endgame Tactics*).
+
+
+* *Unextracted Raw PDF in `chess2gm/books/`:* `Botvinnik's Best Games_ Volume 3_ 1957-1970.pdf` is present in `chess2gm/books/` but was covered via Kasparov's *My Great Predecessors* Vol. II rather than a standalone extractor file.
+
+
+
+
+3. **Reviewed In-Context YouTube Extractions (`Batch A` through `Batch E` — All 5 Files / 30 Videos Inspected):**
+* `gm_calculation_workbench_phase_3_video_extraction_batch_a.md` (Videos 1–6: Naroditsky 1000–1800 speedruns & Bartholomew LPDO Type-1/Type-2).
+
+
+* `gm_calculation_workbench_phase_3_video_extraction_batch_b.md` (Videos 7–12: Kavutskiy Quiescence & Stopping Short, ChessDojo Drittman13, Pruess Aphantasia, Ramesh Obvious-Move Quarantine & Static/Dynamic Balance).
+
+
+* `gm_calculation_workbench_phase_3_video_extraction_batch_c.md` (Videos 13–18: Panchanathan Calculation & Leaf Evaluation, Zherebukh & Kraai 3-6-9 Method, Aagaard Three Questions & Endgame Play, Cordova Blurry Horizon).
+
+
+* `gm_calculation_workbench_phase_3_video_extraction_batch_d(1).md` (Videos 19–24: Lenderman Endgame Races & Prophylaxis, Hellsten Tactical Surprises & Taboo Squares, Shankland Irreversible Decisions & *Topalov–Anand* `23.Ne4!`, Bryan Smith Move-Order Permutations, Denby $K+P$ Endgames).
+
+
+* `gm_calculation_workbench_phase_3_video_extraction_batch_e.md` (Videos 25–30: Seirawan Secret Life of Pawns, Calculating Squares & Petite Combinations, Seirawan/Finegold Blocked Centers & Bad Bishops, Denby Opposite-Colored Bishops, Carlsen Positional Squeeze).
+
+
+
+
+4. **Reviewed Neighboring `torkiv-labs` Directory Tree (`tree`):**
+* Used strictly for documentation structure conventions (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md -> AGENTS.md`, `ARCHITECTURE.md`, `TECH_STACK.md`, `PLAN.md`, `docs/VALIDATION_ERRATA.md`, `docs/decisions/`, `docs/execution/PROGRESS.md`, and `docs/execution/tasks/T-*.md`).
+
+
+
+
+
+---
+
+### 00.2 Master Epistemic Classification Ledger
+
+Every requirement and design element in this package is classified into one of five epistemic categories:
+
+1. **`[APPROVED-DECISION]` (Explicitly Requested or Approved by Owner):**
+* Target audience: serious adult improvers ($1400\text{--}2200+$ Elo) aiming to bridge club play to titled mastery ($\text{CM} \to \text{FM} \to \text{IM} \to \text{GM}$).
+* 5-Component Lego Composable Architecture (`Comp 1` Board/Tree, `Comp 2` Hybrid Auditor, `Comp 3` Socratic Coach, `Comp 4` Game/Content Miner, `Comp 5` Telemetry).
+
+
+* Static-board calculation training without moving physical pieces on the visual root board, solving the Deep-Ply Coordinate Conflict (Plies 2–6+) and preserving OTB realism (no mid-calculation legal-move hints/highlights in advanced mode).
+
+
+* Mobile Portrait Zero-Scroll 50/50 viewport allocation (`6-band layout`).
+
+
+* High-craft "Quiet Luxury" visual language inspired by Anthropic Claude, Linear, and `torkiv.com` (`#141413` Warm Obsidian, `#F5F4ED` Archival Parchment, `3.4:1` square contrast, acoustic/haptic feedback).
+
+
+* Use of `Maia-3` (Chessformer) over `Maia-1`/`Maia-2`, and utilization of the 20 extracted books and 30 extracted YouTube lectures across `Comp 1`–`Comp 5`.
+
+
+
+
+2. **`[SOURCE-SUPPORTED]` (Empirically or Textually Grounded in Primary Literature / Official Docs):**
+* Eye-tracking empty-square relational fixations and Einstellung attentional tethering; Baddeley-Hitch Visuospatial Sketchpad (VSSP) & Central Executive (CE) dominance over the Articulatory Loop.
+
+
+* Pedagogical frameworks from Ramesh, Aagaard, Tisdall, Dvoretsky, Yusupov, Shankland, Volokitin, Fischer, Gelfand, Kasparov/Botvinnik, Tal/Bronstein, De la Villa, Hendriks, Shereshevsky, Müller/Pajeken, Van Perlo, and the 30 master video lectures.
+
+
+* Upstream technical contracts verified against official repositories (`maia3-js`, `CSSLab/maia3`, `official-stockfish`, `nmrugg/stockfish.js`, `@lichess-org/chessground`, Chess.com & Lichess APIs).
+
+
+3. **`[PROPOSED-ENGINEERING]` (Engineered Heuristics, Thresholds & Translations Designed Around Source Principles):**
+* All specific centipawn thresholds (e.g., $\Delta E \ge 90\text{--}180\text{ cp}$), Maia-3 probability cutoffs (e.g., $P_{\text{Maia3}} \ge 0.40\text{--}0.50$), `ShadowMailbox64` data structures, the Human-Criticality Composite Score equation $C(d_i)$, and the 3-Slot $\le 280$-character prompt template. These are explicitly marked as tunable engineering parameters with documented failure directions—never presented as laws stated by the chess authors.
+
+
+
+
+4. **`[HYPOTHESIS-TO-VERIFY]` (Unmeasured Claims Requiring Empirical Benchmarking Before Lock-In):**
+* Interaction speed estimates (`~210ms` for single-tap auto-resolution, `~420ms` for ghost-dragging).
+
+
+* Full multi-branch tree audit latency (`< 400ms`) across concurrent Stockfish WASM + `maia3-js` runs on mid-range Android/iOS hardware.
+
+
+* Memory footprint of simultaneous `stockfish.wasm` + `onnxruntime-web` (`maia3-js`) on iOS Safari tab limits.
+
+
+5. **`[SUPERSEDED]` (Explicitly Rejected or Replaced Approaches):**
+* Generic RAG over chess podcasts/interviews or verbatim copyrighted book prose.
+* Kotov's rigid single-pass tree of analysis (no return to root).
+
+
+* `Maia-1` (9 separate Leela weight files) and `Maia-2` ResNet in favor of `Maia-3` (`maia3-js` Chessformer).
+
+
+* Rejecting illegal moves via `chess.js` during deep-ply static input in `Level 3: Grandmaster Blind` mode (replaced by `ShadowMailbox64` relaxed recording).
+* Negative point deductions (`-1.0 pt`) in Yusupov grading (replaced by Yusupov's true $0$-floor, deferred root scoring, and $1$-point consolation credit).
+
+
+
+
+
+---
+
+## File 01: `README.md`
+
+```markdown
+# chess2gm — The GM Calculation Workbench
+
+> **Studio:** Torkiv Labs (`torkiv.com` — Independent Software, Demonstrated)
+> **Current Status:** `PHASE 0 — SPECIFICATION COMPLETE / PRE-IMPLEMENTATION` (Zero application source code exists yet; repository currently contains the canonical documentation vault, 29 reference books, 20 book rule extractors, 5 YouTube batch extractors covering 30 lectures, and 5 foundational research reports).
+
+---
+
+## 01 / Product Overview
+
+**The GM Calculation Workbench (`chess2gm`)** is a cognitive prosthetic and diagnostic calculation training platform engineered for serious chess improvers (**1400 to 2400+ Elo**).
+
+Existing platforms force a false choice:
+- **Consumer Edutainment (Chess.com):** Warm acoustic/tactile feel and ego-cushioning post-game narratives, but corrupted by commercial clutter, shallow heuristic labels, and single-line "move-first" puzzle guessing.
+- **Austere Utilities (Lichess / ChessTempo):** Fast, open, and pedagogically dense, but reliant on unmediated engine verdicts (`-3.4`) that induce cognitive dissonance without diagnosing *where* or *why* the player's mental visualization broke down.
+
+`chess2gm` bridges club play (`1500–1800`) to titled mastery (`CM -> FM -> IM -> GM`) by training **Over-The-Board (OTB) static-board calculation**:
+1. **Spatial-Motor Isomorphism (`Comp 1`):** Build multi-branch variation trees directly on a static root board (`rootFen`) via **Mental-Origin Ghost Dragging**, **Target-First Auto-Resolving Radial Taps**, and **Tisdall Stepping-Stone Checkpoints**—never typing algebraic syntax and never moving the physical root pieces.
+2. **Strict OTB Realism (`ShadowMailbox64`):** In advanced blind mode, the board never tips you off when you hallucinate an illegal move at Ply 5 (such as forgetting a pin or moving a piece from a square it vacated at Ply 2). It records your raw mental trajectory and audits the exact root ply of spatial corruption upon submission.
+3. **Hybrid Neural-Symbolic Auditing (`Comp 2`):** Runs **Stockfish 17.1+ / 19 NNUE WASM** (objective truth) in parallel with **Maia-3 (`maia3-js` Chessformer)** (human move probabilities across 600–2600 Elo) and a **50+ Rule Symbolic Delta Engine** to grade variation trees using **Yusupov's Multi-Point DAG Rubric**.
+4. **Constrained Socratic Sparring (`Comp 3`):** Never spoils the engine line. Guides self-correction across **Ramesh's 3-Attempt Protocol** and **4 Titled Coaching Personas** (`Naroditsky/Shankland`, `Toth/Ramesh`, `Seirawan/Aagaard`, `Dvoretsky/Kavutskiy`) under a strict `<= 280`-character Zero-Leakage guardrail.
+5. **Zero-Friction Personal Blunder Mining (`Comp 4`) & Longitudinal Telemetry (`Comp 5`):** Extracts critical calculation failures from your recent Chess.com or Lichess games using only your public username (zero OAuth wall) and tracks your **Effective Visualization Horizon**, **Unsafe-Move Decay Curve**, and **Kraai 3-6-9 Decision Trajectory**.
+
+---
+
+## 02 / Repository Map
+
+```text
+chess2gm/
+├── README.md                                  # This file: overview, status, and navigation
+├── AGENTS.md                                  # Operating instructions & invariants for AI coding agents
+├── CLAUDE.md                                  # Mirror/symlink to AGENTS.md
+├── GEMINI.md -> AGENTS.md                     # Symlink to AGENTS.md
+├── ARCHITECTURE.md                            # System topology, FSD layers, Comp 1..5 & boundaries
+├── TECH_STACK.md                              # Dependency versions, licensing audit & verification sources
+├── PLAN.md                                    # Dependency-ordered implementation waves & completion gates
+├── docs/                                      # Canonical Engineering & Product Specifications
+│   ├── README.md                              # Documentation index & precedence hierarchy
+│   ├── VALIDATION_ERRATA.md                   # Binding truth adjudication ledger (overrides raw research)
+│   ├── PRODUCT_REQUIREMENTS.md                # Full feature inventory, user stories, modes & scope
+│   ├── REQUIREMENTS_TRACEABILITY.md           # Req ID -> Source -> Spec -> Task -> Acceptance Check
+│   ├── CONTRACTS_AND_SCHEMAS.md               # Comp 1..5 Zod/TS contracts, Worker RPC & XState machine
+│   ├── PEDAGOGICAL_RULES_CATALOG.md           # 50+ deterministic detectors, endgame tabiyas & prompts
+│   ├── DESIGN_SYSTEM_AND_UX.md                # Quiet Luxury tokens, 3.4:1 board, audio & 6-band mobile UI
+│   ├── DATA_MODEL_AND_PERSISTENCE.md          # Dexie.js IndexedDB + Drizzle PostgreSQL + Sync/Auth
+│   ├── INGESTION_PIPELINES.md                 # 4-Stage Book Grounding & YouTube [%clk] Phonetic Sync
+│   ├── TESTING_AND_ACCEPTANCE.md              # Golden fixtures, E2E gates & device benchmark protocol
+│   ├── OPEN_QUESTIONS.md                      # Unresolved product/licensing/technical decisions
+│   ├── decisions/                             # Architectural Decision Records (ADR-0001..0007)
+│   └── execution/
+│       ├── PROGRESS.md                        # Implementation progress tracker
+│       └── tasks/                             # Self-contained task briefs (T-001..T-012)
+├── books/                                     # [Reference Corpus] 29 raw chess literature PDFs
+├── books-extractors/                          # [Primary Extractions] 20 book rule specification files
+├── youtube-extractors/                        # [Primary Extractions] 5 batches (30 master video lectures)
+└── researches/                                # [Discovery Archive] 5 initial Deep Research reports
+
+```
+
+---
+
+## 03 / Getting Started for Coding Agents
+
+1. Read `AGENTS.md` and `docs/VALIDATION_ERRATA.md` first.
+2. Check `docs/OPEN_QUESTIONS.md` for any blocking owner rulings (specifically `OQ-01` regarding GPLv3 board library licensing).
+3. Inspect `docs/execution/PROGRESS.md` and begin with `docs/execution/tasks/T-001.md`.
+
+```
+
+---
+
+## File 02: `AGENTS.md` (with `CLAUDE.md` copy & `GEMINI.md` symlink)
+
+```markdown
+# AGENTS.md — Operating Instructions for Coding Agents (`chess2gm`)
+
+> **Repository Status:** Pre-Implementation Specification Vault (`0%` application code written; `100%` research and specification corpus complete).
+> **Applies To:** Claude Code (`CLAUDE.md`), Gemini (`GEMINI.md`), Cursor, and human engineers.
+
+---
+
+## 01 / Document Precedence Hierarchy (Read Order)
+
+When any conflict arises between files in this repository, resolve it strictly using this precedence order (highest to lowest):
+
+1. **Owner Rulings in `docs/OPEN_QUESTIONS.md` & `docs/VALIDATION_ERRATA.md`** — Overrides all earlier drafts and raw research reports.
+2. **`docs/CONTRACTS_AND_SCHEMAS.md` & `ARCHITECTURE.md`** — Canonical component boundaries, Zod schemas, Worker RPC protocols, and state machines.
+3. **`docs/PRODUCT_REQUIREMENTS.md`, `docs/PEDAGOGICAL_RULES_CATALOG.md`, `docs/DESIGN_SYSTEM_AND_UX.md`, `docs/DATA_MODEL_AND_PERSISTENCE.md`, `docs/INGESTION_PIPELINES.md`** — Domain specifications.
+4. **Primary Extractions (`books-extractors/*.md` & `youtube-extractors/*.md`)** — Source-grounded pedagogical rules.
+5. **Discovery Archive (`researches/*.md` / `*.pdf`)** — Historical context only; contains known superseded claims cataloged in `docs/VALIDATION_ERRATA.md`.
+
+---
+
+## 02 / Core Engineering Rules & Constraints
+
+1. **Deterministic Core; AI Is Never a Chess Authority:**
+   - Never pass a raw FEN string or variation tree to an LLM to ask "what is the best move?" or "why is this move bad?"
+   - All tactical, positional, and human-policy facts must be computed deterministically by `Comp 1` (`ShadowMailbox64` + `chess.js`) and `Comp 2` (`Stockfish WASM` + `maia3-js` + Symbolic Detectors).
+   - `Comp 3` only formats verified `AuditReport` symbolic deltas into `<= 280`-character Socratic prompts and must pass the deterministic **Zero-Leakage Post-Filter** (stripping refutation SAN/UCI strings and centipawn numbers).
+
+2. **Never Pass Illegal Mental FENs to Stockfish or Maia-3:**
+   - Stockfish 19+ terminates its process with `info string CRITICAL ERROR` if fed an invalid FEN (e.g., $>32$ pieces, impossible check states, or illegal moves), and `maia3-js` throws a runtime error.
+   - `Comp 2` MUST check `node.isStrictlyLegal === true && node.strictMentalFen !== null` before dispatching any node to Stockfish WASM or `maia3-js`. Nodes where `isStrictlyLegal === false` (captured via `ShadowMailbox64` in Strict OTB mode) are audited exclusively by the deterministic `ShadowMailbox64` spatial-corruption analyzer.
+
+3. **Feature-Sliced Design (FSD) Isolation:**
+   - Enforce downward-only imports: `app -> pages -> widgets -> features -> entities -> shared`.
+   - Never import across slices on the same layer (`features/tactile-tree-input` must never import from `features/hybrid-tree-auditor`). Compose features exclusively inside `widgets/` or `pages/` via versioned `entities/` contracts.
+
+4. **Epistemic Honesty in Thresholds & Telemetry:**
+   - Keep chess authors' qualitative principles distinct from our tunable engineering thresholds (`--wb-*` config constants). Every numeric threshold in `Comp 2` and `Comp 4` must reside in a typed configuration object with documented units and failure direction.
+
+5. **Copyright & Content Hygiene:**
+   - Never copy verbatim prose annotations or proprietary puzzle sequences from `books/`. Serve only public-domain game positions (user games, TWIC, Lichess Elite) and algorithmic rule detections.
+
+---
+
+## 03 / Verification Commands
+
+> **IMPORTANT STATUS NOTE:** All commands below are **PLANNED** (to be scaffolded in Task `T-001`). Do not assume `package.json` exists until `T-001` is executed.
+
+```bash
+# [PLANNED - T-001] Install dependencies & verify workspace
+pnpm install
+
+# [PLANNED - T-001] TypeScript strict check & FSD boundary lint
+pnpm run typecheck
+pnpm run lint
+pnpm run lint:boundaries
+
+# [PLANNED - T-002..T-006] Unit & Contract Schema Tests (Vitest)
+pnpm run test:unit
+pnpm run test:contracts     # Replays golden VariationTreeDAG & AuditReport fixtures
+
+# [PLANNED - T-003..T-008] Pedagogical Detector & Endgame Tabiya Suite
+pnpm run test:detectors
+
+# [PLANNED - T-009..T-012] Playwright E2E & Mobile 390x844 Zero-Scroll Gate
+pnpm run test:e2e
+
+```
+
+```
+
+---
+
+## File 03: `docs/README.md`
+
+```markdown
+# `chess2gm/docs/` — Canonical Documentation Index
+
+This directory contains the authoritative implementation specifications for **The GM Calculation Workbench (`chess2gm`)**.
+
+---
+
+## 01 / Navigation & Ownership Table
+
+| Document Path | Canonical Scope & Ownership |
+| :--- | :--- |
+| `docs/VALIDATION_ERRATA.md` | **Truth Adjudication Ledger:** Reconciles all conflicts across the 5 research reports, 20 book extractions, 30 video extractions, and prior architectural drafts. |
+| `docs/PRODUCT_REQUIREMENTS.md` | **Product Requirements (PRD):** Target audience, user personas, complete feature inventory (Phases 1–3), end-to-end user stories, business rules, and non-goals. |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | **Traceability Matrix:** Maps every requirement ID (`REQ-*`) to its origin, epistemic status, canonical spec section, task brief (`T-*`), and acceptance test. |
+| `docs/CONTRACTS_AND_SCHEMAS.md` | **Contracts & State Machines:** TypeScript + runtime Zod schemas for `Comp 1`–`Comp 5`, Web Worker RPC messages, API payloads, valid/invalid examples, and the 9-state `XState v5` machine. |
+| `docs/PEDAGOGICAL_RULES_CATALOG.md` | **Pedagogical Engine Catalog:** 50+ deterministic detectors, 13 Dvoretsky/De la Villa/Van Perlo endgame tabiya anchors, counting algorithms, and Socratic templates. |
+| `docs/DESIGN_SYSTEM_AND_UX.md` | **Design System & HCI Mechanics:** Quiet Luxury tokens (`--wb-*`), `3.4:1` board contrast, Web Audio/Haptic parameters, Dual-Mode Spatial-Motor input, and 6-band mobile layout. |
+| `docs/DATA_MODEL_AND_PERSISTENCE.md` | **Data & Sync Architecture:** Local-first `Dexie.js` (IndexedDB) schema, `Drizzle ORM` PostgreSQL schema, anonymous-to-Passkey migration, conflict resolution, and GDPR erasure. |
+| `docs/INGESTION_PIPELINES.md` | **Offline & Live Ingestion Pipelines:** Chess.com/Lichess public API fetcher, 4-stage Book Grounding pipeline, and YouTube `[%clk]` clock-aligned phonetic beam search. |
+| `docs/TESTING_AND_ACCEPTANCE.md` | **Verification & Performance Protocol:** Golden fixture specs, zero-leakage AST test gates, and empirical latency/RAM measurement protocols across target device classes. |
+| `docs/OPEN_QUESTIONS.md` | **Open Decisions & Feasibility Spikes:** Tracks unresolved licensing, UX, and technical questions requiring owner sign-off or pre-implementation spikes. |
+| `docs/decisions/0001..0007-*.md` | **Architectural Decision Records (ADRs):** Formal records of consequential architectural and licensing trade-offs. |
+| `docs/execution/PROGRESS.md` | **Execution Ledger:** Tracks completion state of tasks `T-001` through `T-012`. |
+
+```
+
+---
+
+## File 04: `docs/VALIDATION_ERRATA.md`
+
+```markdown
+# VALIDATION_ERRATA.md — Conflict Reconciliation & Technical Verification Audit
+
+> **Status:** Canonical & Binding.
+> **Scope:** Audits all 5 Deep Research reports (`researches/`), 20 Book Extractions (`books-extractors/`), 5 YouTube Batch Extractions (`youtube-extractors/`), and our previous draft reply against primary literature and upstream technical documentation.
+
+---
+
+## 01 / Audit of Previous Draft Reply & Technical Claims
+
+| Errata ID | Competing Claims & Location | Upstream / Primary Source Verification | Binding Resolution & Rationale | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **ERR-01** | **Board UI State Machine State Count:** Previous draft reply header stated *"8-state deterministic finite automaton"* but listed **9 states** (`01_QUICK_SCAN_AND_TRIAGE`, `02_STATIC_TREE_BUILDING`, `02A_GHOST_DRAGGING`, `02B_RADIAL_DISAMBIGUATING`, `02C_STEPPING_STONE_CHECKPOINT_LOCK`, `03_AUDITING_TREE`, `04_AUDIT_REVEAL_AND_SELF_CHECK`, `05_SOCRATIC_SPARRING`, `06_POSITION_COMPLETED`), whereas Report 2 §5.2 listed a 6-state machine without Quick Scan or Stepping-Stone states. | Audited against Report 2 §5.2 (pp. 30–33) and Tisdall/Leitão requirements in Reports 3–4. | Reconciled as a **hierarchical XState v5 statechart** with **6 top-level macro-states** (`01_TRIAGE_AND_CANDIDATES`, `02_STATIC_TREE_BUILDING` [containing 4 substates: `IDLE`, `02A_GHOST_DRAGGING`, `02B_RADIAL_DISAMBIGUATING`, `02C_STEPPING_STONE_LOCK`], `03_AUDITING_TREE`, `04_AUDIT_REVEAL`, `05_SOCRATIC_SPARRING`, `06_POSITION_COMPLETED`) plus explicit `ERROR` and `CANCELLED` recovery states. Fully specified in `docs/CONTRACTS_AND_SCHEMAS.md` §06. | **RESOLVED** |
+| **ERR-02** | **Stockfish UCI `qsearch` & `eval` Command Myth:** `Batch B` (Video 7) and the previous draft referenced `abs(Stockfish_qsearch - Stockfish_static_eval) > 120cp` as a direct Stockfish output. | Verified against Official Stockfish UCI Wiki (`official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html`). Stockfish UCI has **no** `go qsearch` command, and `eval` is a non-standard debug command returning raw static NNUE trace text ("only provides a very rough evaluation... not recommended for most use cases"). | Never invoke `go qsearch` or parse raw `eval` ASCII tables in production. Compute **Tactical Volatility / Quiescence Status** deterministically in `Comp 2` by combining: (1) `ShadowMailbox64` legal forcing-move check (checks, captures of undefended units, or captures with Static Exchange Evaluation $\text{SEE} \ge 0$), and (2) comparing Stockfish shallow search (`go depth 1`, which natively runs 1 ply + internal quiescence search) against deep search (`go depth 16`). | **RESOLVED** |
+| **ERR-03** | **Stockfish 19+ Process Crash on Invalid Mental FENs:** Previous draft did not specify what happens if an illegal `ShadowMailbox64` state is passed to Stockfish or `maia3-js`. | Verified against Official Stockfish UCI Wiki ("Since Stockfish 19, the engine has a stricter position validation. If the position is invalid, Stockfish will output `info string CRITICAL ERROR`... and immediately terminate the process") and `maia3-js` docs ("illegal FEN, checkmate -> returns Error"). | `Comp 2` enforces a strict **Pre-Engine Legality Gate**: only nodes with `isStrictlyLegal === true && strictMentalFen !== null` are sent to Stockfish WASM or `maia3-js`. Once a user makes an illegal mental move at Ply $k$ in `ShadowMailbox64`, Ply $k$ and all its descendant plies bypass engine workers and are audited purely by the deterministic `ShadowMailbox64` spatial-corruption analyzer against the last valid ancestor `strictMentalFen` at Ply $k-1$. | **RESOLVED** |
+| **ERR-04** | **`maia3-js` API Contract, History Conditioning & Variants:** Report 2 §4.1 claimed Maia ONNX models are isolated 2.2–2.4 MB files (`maia_1100`–`maia_2200`) taking only a single FEN, and Report 3 §5 conflated `Maia-2` (NeurIPS 2024) with `Chessformer` (ICLR/ICML 2026). | Verified against `CSSLab/maia3`, `CSSLab/maia-chess`, and npm `maia3-js` v0.1+ documentation (`jsdelivr.com/package/npm/maia3-js`). | 1. `Maia-2` (NeurIPS 2024) and `Maia-3` (built on the 2026 `Chessformer` architecture) are distinct; `CSSLab` recommends `Maia-3` (`maia3-js`) for new projects.<br>2. `maia3-js` supports model variants `"3m"`, `"5m"` (default browser variant), `"23m"`, and `"79m"`.<br>3. **History Input:** `Maia3` conditions on **up to 8 prior board positions** (`priorFens` or `priorMoves`), which significantly improves human policy accuracy over bare single-FEN inference.<br>4. **Batch WDL Cost:** In `maia.predictBatch()`, `topK` defaults to `0` because computing per-candidate WDL requires $N \times (1 + K)$ forward passes with swapped Elos (`selfElo` $\leftrightarrow$ `oppoElo`). Therefore, `Comp 4` bulk game scanning uses `topK: 0` (1 pass/position), while `Comp 2` single-tree auditing uses `topK: 5`. | **RESOLVED** |
+| **ERR-05** | **GPL-3.0 Licensing Conflict (`@lichess-org/chessground` & `nmrugg/stockfish.js`):** Report 2 §5.3 recommended bundling `@lichess-org/chessground` and `stockfish.wasm` without analyzing GPLv3 copyleft obligations for a commercial SaaS. | Verified against `@lichess-org/chessground` npm README ("Chessground is distributed under the GPL-3.0 license... When you use Chessground for your website, your combined work may be distributed only under the GPL. You must release your source code to the users of your website") and `nmrugg/stockfish.js` ("Stockfish.js engine code is GPL v3"). | **Critical Architectural Separation:**<br>1. **Stockfish WASM:** Runs as an unmodified, isolated program in a separate Web Worker process communicating solely over standard ASCII UCI strings (`postMessage`), served from `/public/engines/stockfish/` alongside `COPYING.txt` and source links (matching Chess.com's `nmrugg/stockfish.js` deployment model).<br>2. **Board Renderer (`OQ-01`):** Statically importing `@lichess-org/chessground` into a proprietary Next.js bundle triggers GPLv3 client source disclosure. `Comp 1` wraps the board behind a clean `IBoardRendererPort` interface (`src/shared/lib/board-renderer/`), allowing the owner to choose between: **(Option A - Default for Proprietary SaaS)** an MIT-licensed renderer (`cm-chessboard` + custom SVG overlay / custom 64-square DOM grid) or **(Option B)** `@lichess-org/chessground` with a GPLv3 open-source client repository. | **FLAGGED IN `OQ-01` & `ADR-0007`** |
+| **ERR-06** | **Chess.com & Lichess Public API Browser CORS & `User-Agent` Constraints:** Report 2 §3.1 and Report 5 §5.1 assumed direct unproxied browser `fetch()` works unconditionally for all endpoints. | Verified against Chess.com Published Data API docs and Lichess API docs. Chess.com requires a descriptive `User-Agent` header containing contact info (browsers forbid custom `User-Agent` headers in `fetch` or strip them) and enforces rate limits on parallel requests. Lichess `/api/games/user/{username}` streams `application/x-ndjson` or `application/x-chess-pgn` rate-limited to 1 concurrent request per IP. | Route `Comp 4` archive fetches through a lightweight, stateless Next.js Edge/Server Route Handler (`/api/v1/import/chesscom` and `/api/v1/import/lichess`) that attaches `User-Agent: chess2gm/1.0 (https://torkiv.com; support@torkiv.com)`, enforces serial request queuing, and streams normalized NDJSON to the client worker. | **RESOLVED** |
+| **ERR-07** | **Zero-Regressions / Zero-Leakage / `<400ms` Overstatement:** Report 2 claimed architecture "guarantees zero regressions," Report 5 claimed regex "guarantees zero leakage," and Report 2 claimed `<400ms` tree audits as a proven fact. | Audited against `user:problem-solving-investigation-law` and `user:system-design-craft`. | Replaced absolute guarantees with verifiable engineering controls and honest measurement gates: (1) Contract tests provide **scoped boundary verification**, not mathematical immunity; (2) Zero-Leakage filters block explicit SAN/UCI/numeric strings but cannot prevent subtle semantic hints without prompt evaluation; (3) `<400ms` is an **unmeasured latency target** contingent on tree node count ($N \le 12$ nodes) and device class, requiring empirical verification in Task `T-003`. | **RESOLVED** |
+
+---
+
+## 02 / Pedagogical Source vs. Engineering Heuristic Reconciliation
+
+| Errata ID | Book / Video Source | Author's Actual Teaching Principle (`[SOURCE-SUPPORTED]`) | Superseded Misattribution or Overclaim | Our Engineered Heuristic (`[PROPOSED-ENGINEERING]`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **ERR-08** | **Yusupov** (*9-Volume Series*, Intro p. 7) | Every exercise has $1\text{--}4\star$ ($= 1\text{--}4$ max base points). Root sacrifices often carry $0\text{ pts}$ with points deferred to the Ply 3–7 punchline; suboptimal move orders earn `1 consolation point`; **minimum score is `0` (never negative)**. Pass mark is $\approx 50\%$, Good $\approx 68\text{--}75\%$, Excellent $\approx 84\text{--}88\%$. | Report 4 §3.3 proposed a `-1.0 Point` negative penalty for hallucinations and fixed 3-point scales for all problems. | `YusupovDagGrader` uses the problem's star rating $S \in \{1,2,3,4\}$, enforces a strict $0$-point floor, supports deferred root weights ($w_{\text{root}} = 0$), awards `1 consolation point` for inverted move orders, and tracks bonus points separately. |
+| **ERR-09** | **Dvoretsky** (*ROR* pp. 132–133, 138–139; *AM* pp. 36, 349) vs. **Tisdall** (*IYCN* Ch. 1) | **Tisdall** formulates testing weak defences first when attacking/sacrificing (to harvest motifs) and testing critical threats first when defending. **Dvoretsky** formulates **Sharp-First Verification with a Pre-Identified Solid Backup ("Plan B")**, Process of Elimination via strongest refutations, and the **Fallback Exit** rule gated by root evaluation. | Report 4 §2 attributed Tisdall's weak-replies-first OTB rule to Dvoretsky (who only used weak-to-strong ordering for written book exposition in *ROR* Ex. 1-178). | Both rules are preserved under their true authors: `TISDALL_CH1_003` governs task-polarity branch ordering, while `DVORETSKY-COMP2-ASYMMETRIC-ORDERING-001` & `003` govern `Plan B` backup registration and 4-regime Emergency Exit verification. |
+| **ERR-10** | **Shereshevsky** (*Endgame Strategy*, 2022 ed., pp. 27, 110, 534, 644) | **Knights** (with a centralized King) are ideal blockaders of isolated pawns, or isolated pawns should be *attacked and won* (Larsen, p. 534). Explicitly rejects placing the King in front of passed pawns when Rooks + OCBs remain due to mating risk (p. 644). In mutual-flank-passer Rook endings, **King supports own passers; Rook stops enemy passers at rank 6/3 ($\ge 2$ squares before promotion)**. | Report 4 table claimed Shereshevsky taught "King-as-blockader of isolated pawns rather than the knight." | `RULE-BLK-001` assigns Knights to blockade isolated pawns when piece count $\ge 3$, routes Kings to blockade only in simplified endings without mating risk, and enforces the King-supports / Rook-stops-at-rank-6/3 division in mutual-race Rook endings. |
+| **ERR-11** | **Hendriks** (*Move First, Think Later*, Ch. 1, 7, 8, 15, 23) vs. **Aagaard / Ramesh** | **Hendriks** shows moves and features are perceived simultaneously ("Move First"), conscious calculation is trial-and-error refutation inversion ("Think Later"), "counter in the center against `g4`" works in only $1.8\%$ ($2/110$) of games, and 9-game tournament variance is $\pm 0.97$ pts. **Aagaard/Ramesh** teach structured pre-calculation scans (3 Questions / Static-Dynamic audit) when intuition stalls or in quiet/critical positions. | Treating positional checklists as a mandatory gate before *every* move, or diagnosing "bad form / psychological tilt" from small-sample rating dips. | `Comp 1` never blocks immediate exploratory move input with a verbal questionnaire. `Comp 3` uses Hendriks's trial-and-error refutation prompts for tactical errors and routes to Aagaard's 3 Questions (`Persona C`) only when the user drifts in quiet positions or hits a calculation impasse. `Comp 5` suppresses "form/slump" alerts within $\pm 0.97\text{ pts / 9 games}$ or $N < 50$ games. |
+| **ERR-12** | **Ramesh** (*Improve Your Chess Calculation*, pp. 10–11, 24, 85–88, 138, 221) | Uses "assembly line" *positively* (p. 138) for a reliable analytical workflow; criticizes *"complete trust in obvious moves"* (p. 24) and *"too mechanical"* play (p. 221). Teaches a **3-Attempt Socratic Helper Protocol** before revealing the divergence node, and proves 1400–1800 players can calculate Level 4/5 deep lines with Socratic guidance. | Report 4 used "assembly-line thinking" negatively and assumed rigid ply ceilings per rating tier. | `Comp 3` implements Ramesh's exact 3-Attempt progressive intervention machine (`MECH_04_SOCRATIC_HELPER_QUESTIONS`), and `Comp 5` uses ply depth targets as adaptive baselines rather than hard ceilings. |
+
+```
+
+---
+
+## File 05: `docs/PRODUCT_REQUIREMENTS.md`
+
+```markdown
+# PRODUCT_REQUIREMENTS.md — Complete Product Vision, User Journeys & Scope
+
+> **Product Name:** The GM Calculation Workbench (`chess2gm`)
+> **Target Audience:** Serious Adult Improvers, Tournament Club Players, and Title Aspirants (**1400 to 2400+ Online / FIDE Elo**), plus Titled Chess Coaches (**B2B2C**).
+
+---
+
+## 01 / Problem Statement & Core Value Proposition
+
+1. **The 1800 Plateau & Ego Depletion:** Players between 1400 and 2200 solve thousands of tactics puzzles where a prompt announces *"White to play and win"* (Heisman Level 1/2 recognition)[cite: 51], yet blunder in real games because:
+   - No external "red flag" announces when a position is critical vs. quiet (Heisman Level 3/4)[cite: 51, 53].
+   - Conventional trainers grade only the **first move played on the board**, rewarding *"Right Solution, Wrong Process"* (playing the right move while blind to opponent threats) and punishing *"Wrong Solution, Smart Process"* (calculating deeply but missing one leaf-node detail) (Studer)[cite: 52].
+   - Existing static-board/blindfold tools destroy working memory by forcing users to type algebraic notation (`1.Nf5 Bxf5`), activating the verbal Articulatory Loop and collapsing the Visuospatial Sketchpad (Robbins et al., 1996; Sweller CLT)[cite: 6, 7, 42, 43].
+2. **The Solution:** An OTB-realistic calculation workbench where users build multi-branch variation trees directly on a static root board using spatial-motor gestures, audited by a dual Stockfish + Maia-3 + Symbolic Delta engine, and coached via a 4-Persona Socratic sparring loop.
+
+---
+
+## 02 / Complete Feature Inventory & Phased Delivery Scope
+
+To preserve the complete product vision while enabling disciplined engineering execution, features are partitioned into three delivery phases (**no feature is silently dropped**):
+
+| Req ID | Feature / Capability | Phase | Owning Components | Epistemic Class |
+| :--- | :--- | :--- | :--- | :--- |
+| **REQ-UX-01** | **Quiet Luxury Dual-Theme Workspace:** Warm Obsidian (`#141413`) & Archival Parchment (`#F5F4ED`), `3.4:1` Hermann-Grid-suppressed board squares, `2px` editorial corners, `01 /` monospace indexing, and bi-modal Web Audio/Haptic synthesis (`180 Hz` mental tap vs. `125 Hz` physical thud). | **Phase 1 (Core)** | `shared`, `Comp 1` | `[APPROVED-DECISION]` |
+| **REQ-UX-02** | **Dual-Mode Spatial-Motor Tree Input (Plies 1–10+):** Simultaneous `Mode A (Mental-Origin Ghost Dragging)` and `Mode B (Target-First Auto-Resolving Radial Tap)` with `160ms` elastic snap-back, gesture branching (`Alt+Drag` / `24px` pill pull-down), and 5-segment radial evaluation tagging (`+-`, `+/-`, `=`, `-/+`, `-+`). | **Phase 1 (Core)** | `Comp 1` | `[APPROVED-DECISION]` |
+| **REQ-UX-03** | **Progressive Ephemeral Scaffolding (Levels 1–3):** `Level 1` (1400–1650: `6%` opacity monochrome occupancy dots on breadcrumb hover), `Level 2` (1650–1950: `500ms` fading terracotta trajectory vector for latest ply), `Level 3` (1950+ GM Blind: `120ms` target border pulse only). | **Phase 1 (Core)** | `Comp 1` | `[APPROVED-DECISION]` |
+| **REQ-UX-04** | **Mobile Portrait Zero-Scroll 6-Band Layout (`390x844px`):** Strict pixel budget (`44px` Header + `390px` Board + `36px` Candidate Strip + `60px` 2D Horizontal Tree Scrubber with vertical odometer branch flipping + `184px` Contextual Deck + `56px` Thumb Bar). | **Phase 1 (Core)** | `widgets`, `Comp 1`, `Comp 3` | `[APPROVED-DECISION]` |
+| **REQ-UX-05** | **Zero-Friction Value-First Onboarding & Username Game Scan:** Immediate interactive board on landing (`25%` Endowed Progress bar), 3 calibrated diagnostic positions, Cognitive Calculation Dossier reveal, and zero-OAuth Chess.com/Lichess username PGN scan before optional Passkey/Magic-Link save. | **Phase 1 (Core)** | `Comp 1`, `Comp 2`, `Comp 4`, `Comp 5` | `[APPROVED-DECISION]` |
+| **REQ-CHESS-01** | **Strict OTB Realism (`ShadowMailbox64` Relaxed State):** In `Level 3` mode, allow illegal imagined moves at Plies 2–8 without mid-calculation rejection; log `RETAINED_IMAGE_FAULT`, `GHOST_VACATED_SQUARE_CONFLICT`, `GHOST_OCCUPIED_SQUARE_CONFLICT`, `PHANTOM_PIN_FAULT`, `UNPINNED_DEFENDER_ERROR`, and `VACATED_FLIGHT_SQUARE_ERROR` for post-commit auditing. | **Phase 1 (Core)** | `Comp 1`, `Comp 2` | `[APPROVED-DECISION]` |
+| **REQ-CHESS-02** | **Tisdall Stepping-Stone Checkpoint Lock:** At Ply $k \in [3, 6]$ (post-capture chain, pawn structure change, or pre-branching "Home Base"), hide written move list and require a 3-step Delta Commit (moved pieces, removed pieces, altered pawn files) before unlocking Plies $k+1\dots 8$. | **Phase 1 (Core)** | `Comp 1` | `[APPROVED-DECISION]` |
+| **REQ-CHESS-03** | **Exploratory Browsing, Obvious-Move Quarantine & Retroactive Loop:** Allow initial single-line exploratory probe (Tisdall/Hendriks); trigger Ramesh Obvious-Move Quarantine (`CCTP` prompt) if user commits a high-Maia-prior ($P \ge 0.50$) move in $<10\text{s}$ with 1 branch; reward retroactive move-order inversion (`24.Nxg7!` / Shankland Rule) and penalize circular thrashing ($\ge 3$ uncommitted switches). | **Phase 1 (Core)** | `Comp 1`, `Comp 2` | `[APPROVED-DECISION]` |
+| **REQ-AUDIT-01** | **Client-Side Hybrid Engine Pool (`Stockfish 17.1+/19 WASM` + `Maia-3 ONNX`):** Dedicated Web Workers running multi-PV Stockfish NNUE alongside `maia3-js` (`5m` default browser variant, conditioning on up to 8 prior FENs) with automatic single-threaded fallback when `SharedArrayBuffer` is unavailable. | **Phase 1 (Core)** | `Comp 2` | `[APPROVED-DECISION]` |
+| **REQ-AUDIT-02** | **Yusupov Multi-Point DAG Grader ($1\text{--}4\star$, Zero Negative Floor):** Grades user variation DAGs against $G_{\text{ref}}$ weighted by Human-Criticality $C(d_i)$, supporting deferred root scoring ($0\text{ pts}$ at root for obvious sacrifices), dual-branch split credit, `+0.5 pt` fast-elimination bonus, and `1 consolation point` for inverted move orders. | **Phase 1 (Core)** | `Comp 2` | `[APPROVED-DECISION]` |
+| **REQ-AUDIT-03** | **50+ Pedagogical Fault Detectors & 13 Endgame Tabiya Anchors:** Deterministic symbolic detection across tactical, positional, structural, and endgame domains (full catalog in `docs/PEDAGOGICAL_RULES_CATALOG.md`). | **Phase 1 (Core)** / **Phase 2 (Extended)** | `Comp 2` | `[APPROVED-DECISION]` |
+| **REQ-COACH-01** | **Ramesh 3-Attempt Socratic State Machine & 4 Titled Personas:** Progressive self-correction (Stage 1 self-check $\rightarrow$ Stage 2 unassisted refutation hunt up to 3 attempts $\rightarrow$ Stage 3 interior node pinpoint + board animation $\rightarrow$ Stage 4 sector hint) voiced by 4 Personas (`Naroditsky/Shankland`, `Toth/Ramesh`, `Seirawan/Aagaard`, `Dvoretsky/Kavutskiy`) under a $\le 280$-character Zero-Leakage filter. | **Phase 1 (Core)** | `Comp 3` | `[APPROVED-DECISION]` |
+| **REQ-COACH-02** | **Leitão Hybrid Blind Evaluation Bar Mode (Method 3):** Optional sparring/training mode where engine move suggestions are hidden and only the numeric evaluation swing is shown as the user inputs candidate branches, prompting self-discovery of hidden resources. | **Phase 2 (Modes)** | `Comp 1`, `Comp 2`, `Comp 3` | `[APPROVED-DECISION]` |
+| **REQ-MODE-01** | **Volokitin 3 Zero-Prompt-Bias Drill Modes:** (1) *Make the Next Move* (1-ply commitment across interleaved quiet prophylaxis and forcing blows), (2) *Find the Win* (full-horizon forcing tree verification), and (3) *Answer a Question* (Binary `Yes/No` or Comparative `Move A vs. Move B` with a mandatory **2-Step Anti-Guessing Guardrail** requiring the justifying refutation/follow-up move). | **Phase 2 (Modes)** | `Comp 1`, `Comp 2`, `Comp 3` | `[APPROVED-DECISION]` |
+| **REQ-MODE-02** | **Dvoretsky Opponent Resource Hunt & Fischer Clarity Conversion Drills:** Specialized drill queues mined by `Comp 4` where the user must either refute a tempting attack by finding the opponent's hidden resource ($P_{\text{Maia3}} < 0.12$) or choose a zero-counterplay forcing conversion ($m_{\text{clean}}$) over a high-fragility complication ($m_{\text{messy}}$). | **Phase 2 (Modes)** | `Comp 2`, `Comp 3`, `Comp 4` | `[APPROVED-DECISION]` |
+| **REQ-MODE-03** | **Kraai 3-6-9 Classical Checkpoint Mode & Studer 6-Position Timed Block:** (a) 9-minute classical tank mode capturing provisional move & tree snapshots at $3\text{m}$, $6\text{m}$, and $9\text{m}$ to diagnose *3-Minute Superficiality* vs. *9-Minute Ghost-Chasing Self-Sabotage*; (b) 6-position non-thematic mixed block under a single 45-minute aggregate clock (Studer RCT / Shankland batch rule). | **Phase 2 (Modes)** | `Comp 1`, `Comp 5` | `[APPROVED-DECISION]` |
+| **REQ-VOICE-01** | **Grammar-Constrained Voice-to-Tree Dictation:** Push-to-talk (`Spacebar` on desktop / thumb orb on mobile) using native `Web Speech API` (and optional desktop-only `Whisper-Tiny WASM`) piped through the `ShadowMailbox64` Legal-Move Phonetic Beam Search. | **Phase 2 (Modes)** | `Comp 1` | `[APPROVED-DECISION]` |
+| **REQ-TELEM-01** | **Longitudinal Cognitive Telemetry, Peak-End Dossier & Variance Guard:** Tracks Effective Horizon Ply, Heisman Tactical Rating & $4^{-(\Delta\text{Elo}/400)}$ Unsafe-Move Decay, Yusupov 50%/70%/85% module graduation gates, Hendriks Pre-Engine Candidate Logging Gate & Binomial Variance Filter ($\pm 0.97\text{ pts / 9 games}$), and Kahneman Peak-End Session Replay Cards. | **Phase 1 (Core)** / **Phase 2 (Extended)** | `Comp 5` | `[APPROVED-DECISION]` |
+| **REQ-INGEST-01** | **Offline Book & YouTube `[%clk]` Corpus Ingestion CLI Tools:** Maintainer CLI pipeline (`tools/corpus-ingestor/`) implementing the 4-stage Book Grounding pipeline and the YouTube API `[%clk]` clock-timestamp phonetic beam search to expand the platform's rule and position bank. | **Phase 3 (Studio & Corpus)** | `Comp 4` | `[APPROVED-DECISION]` |
+| **REQ-B2B-01** | **Coach Homework & Review Studio (B2B2C):** Allows human coaches to assign custom FEN sets with target horizon depths and inspect student `VariationTreeDAG` submissions, Yusupov scores, and fault matrices across cohorts. | **Phase 3 (Studio & Corpus)** | `Comp 1`, `Comp 2`, `Comp 5` | `[APPROVED-DECISION]` |
+
+---
+
+## 03 / Explicit Non-Goals
+
+1. **Not a Live PvP Playing Server:** `chess2gm` does not host live Bullet/Blitz/Rapid matchmaking pools against other humans (users play live games on Chess.com/Lichess and import them via `Comp 4`).
+2. **Not an Opening Memorization / Spaced-Repetition Line Driller:** We do not compete with Chessable's opening move-memorization courses; opening positions enter `chess2gm` only at the middlegame tabiya transition (`Move 10–40`).
+3. **No Unconstrained Free-Chat AI Chatbot:** Users cannot type open-ended text chat to an LLM during calculation; all coaching interactions are state-machine-driven Socratic prompts grounded in `Comp 2` symbolic deltas.
+4. **No Gamified Consumer Bloat:** No cartoon mascots, neon streak flames, loot boxes, or social media feeds.
+
+```
+
+---
+
+## File 06: `ARCHITECTURE.md`
+
+```markdown
+# ARCHITECTURE.md — System Architecture, Boundaries, Data Flows & Operations
+
+---
+
+## 01 / Five-Component Ownership & Dependency Matrix
+
+| Component | Canonical FSD Slice | Owns | Depends On | Never Knows About |
+| :--- | :--- | :--- | :--- | :--- |
+| **`Comp 1`: Board & Tactile Variation Tree Capture** | `src/features/tactile-tree-input/` | Static root board rendering (`IBoardRendererPort`), Dual-Mode pointer hit-testing, `ShadowMailbox64` relaxed state, `VariationTreeDAG` Zustand/Immer store, `XState v5` UI state machine, Tisdall Stepping-Stone overlay, Kraai 3-6-9 timer, Web Audio/Haptics. | `src/entities/variation-tree`, `src/shared/lib/chessground-adapter`, `src/shared/lib/shadow-mailbox64`, `chess.js`. | Stockfish WASM, `maia3-js`, LLMs, Chess.com/Lichess APIs, PostgreSQL. |
+| **`Comp 2`: Hybrid WASM Stockfish + Maia-3 + Symbolic Auditor** | `src/features/hybrid-tree-auditor/` | Web Worker pool (`stockfish.worker.ts`, `maia3.worker.ts`), Pre-Engine Legality Gate, Propositional State Delta engine, 50+ Symbolic Fault Detectors, 13 Endgame Tabiya recognizers, Yusupov Multi-Point DAG Grader. | `src/entities/variation-tree`, `src/entities/audit-report`, `src/entities/pedagogical-rule`, `stockfish.wasm`, `maia3-js`, `onnxruntime-web`. | DOM/React UI, `Comp 3` LLM API, user authentication, database tables. |
+| **`Comp 3`: Constrained Socratic Sparring Engine** | `src/features/socratic-sparring/` | Ramesh 3-Attempt Socratic state machine, 4 Persona micro-templates, `/api/v1/socratic/format` client, deterministic Zero-Leakage AST/Regex sanitizer, Leitão Blind Eval Bar controller. | `src/entities/audit-report`, `src/entities/socratic-turn`. | Raw engine workers, game import APIs, telemetry reducers. |
+| **`Comp 4`: External Game Importer & Critical FEN Extractor** | `src/features/game-archive-miner/` | Chess.com & Lichess public PGN stream client (`/api/v1/import/*`), PGN normalizer, `[%clk]` think-time parser, batch `Comp 2` critical-FEN mining filters (Treacherous Traps, Resource Hunt, Clarity Conversion, Doubled-Pawn Defense). | `src/entities/critical-fen`, `src/entities/audit-report` (via `Comp 2` batch port). | Interactive board UI (`Comp 1`), Socratic sparring (`Comp 3`). |
+| **`Comp 5`: Diagnostic & Cognitive Telemetry Aggregator** | `src/features/telemetry-aggregator/` | Pure analytical reducers for Horizon Ply, Candidate Completeness, Heisman Tactical Rating & Unsafe-Move Decay, Yusupov graduation gates, Hendriks Binomial Variance filter, and Peak-End Replay Dossier. | `src/entities/variation-tree`, `src/entities/audit-report`, `src/entities/telemetry-profile`, `Dexie.js` / sync repository. | Engine worker internals, board pointer events. |
+
+---
+
+## 02 / Browser, Web Worker, and Server Boundaries
+
+### 02.1 Cross-Origin Isolation & Worker Pool Topology
+- Multi-threaded `Stockfish WASM` requires `SharedArrayBuffer`, which browsers only expose when the top-level document is cross-origin isolated.
+- Next.js middleware (`src/middleware.ts`) injects on all workbench routes:
+  ```http
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+```
+
+* **Runtime Capability Probe & Fallback (`src/shared/lib/worker-pool/capabilityProbe.ts`):**
+1. Checks `typeof SharedArrayBuffer !== "undefined" && window.crossOriginIsolated === true`.
+2. Checks device memory (`navigator.deviceMemory >= 4`) and platform (`!/iPhone|iPad|iPod/.test(navigator.userAgent)` for multi-thread memory cap).
+3. **Tier A (Desktop / Isolated High-RAM):** Spawns multi-threaded `stockfish-18-lite.js` (2–4 threads, `Hash: 64 MB`) + `maia3.worker.ts` (`variant: "5m"`, WebGPU/WASM SIMD).
+4. **Tier B (Mobile / iOS Safari / Non-Isolated):** Spawns single-threaded `stockfish-18-lite-single.js` (1 thread, `Hash: 16 MB`) + `maia3.worker.ts` (`variant: "5m"`, WASM single-thread, sequential execution queue) to guarantee total worker memory stays under `180 MB` (well below iOS Safari's `~384 MB` WebContent jetsam limit).
+
+
+
+### 02.2 End-to-End Data Flow: Stage 03/04 Tree Submission & Audit
+
+1. **User clicks `[Commit Tree ↵]` in `Comp 1`:**
+* `Comp 1` validates the normalized `VariationTreeDAG` via `VariationTreeDAGSchema.parse(dag)` and transitions `boardMachine` to `03_AUDITING_TREE`.
+
+
+2. **Pre-Engine Legality Partitioning in `Comp 2`:**
+* `Comp 2` partitions `dag.nodes` into:
+* $V_{\text{legal}}$: Nodes where `isStrictlyLegal === true && strictMentalFen !== null`.
+* $V_{\text{corrupted}}$: Nodes where `isStrictlyLegal === false` (entered via `ShadowMailbox64` after a pin breach, ghost origin square, or blocked ray).
+
+
+
+
+3. **Parallel Worker Execution (`Comp 2`):**
+* **Worker 1 (`Stockfish Worker`):** Evaluates unique FENs in $V_{\text{legal}}$ plus root `MultiPV = 5` at depth `18–22` (with `UCI_ShowWDL: true`).
+* **Worker 2 (`Maia-3 Worker`):** Calls `maia.predictBatch()` on unique FENs in $V_{\text{legal}}$ supplying up to 8 `priorFens` from the game/variation history, `selfElo: userTargetElo`, `oppoElo: userTargetElo`, `topK: 5`.
+* **Main/Auditor Thread (`Symbolic Delta Engine`):** Computes `PropositionalSquareDelta` and evaluates all 50+ deterministic fault detectors and 13 endgame tabiya predicates across both $V_{\text{legal}}$ and $V_{\text{corrupted}}$.
+
+
+4. **Report Assembly & Socratic Dispatch:**
+* `Comp 2` emits validated `AuditReport` (`AuditReportSchema.parse(report)`).
+* If `report.primaryFaultCategory !== "NONE_SOUND"`, `Comp 3` initiates **Ramesh Stage 1/2 Self-Check** first, and upon reaching Stage 3 requests a `<= 280`-character Socratic prompt from `/api/v1/socratic/format` (with deterministic local template fallback if offline or API timeout $> 1500\text{ms}$).
+* `Comp 3` runs `enforceZeroLeakageFilter(prompt, report)` before passing `SocraticSparringTurnOutput` to the UI.
+
+
+
+---
+
+## 03 / Security, Privacy, Content Rights & Operational Resilience
+
+### 03.1 Security & API Hardening
+
+* **No Raw User Text to LLM:** The `/api/v1/socratic/format` endpoint accepts *only* a Zod-validated symbolic enum/coordinate payload (`FaultCategory`, `SymbolicMotifTag[]`, algebraic squares, and `PersonaId`). User free-text is never accepted, eliminating prompt-injection vectors.
+* **Rate Limiting & Abuse Prevention:**
+* `/api/v1/import/chesscom` and `/api/v1/import/lichess`: Rate-limited per IP and user session (`10 imports / hour`) via token-bucket middleware; validates `username` against `^[a-zA-Z0-9_-]{2,30}$` to prevent SSRF or path traversal.
+* `/api/v1/socratic/format`: Rate-limited to `60 calls / hour / user`; if rate-limited or offline, seamlessly falls back to `Comp 3`'s local deterministic template compiler.
+
+
+* **Authentication & Session Transport:**
+* Anonymous users operate 100% locally in `IndexedDB` (`Dexie.js`).
+* Account creation uses **WebAuthn Passkeys** or **Magic Link** (`HTTP-only, Secure, SameSite=Lax` session cookies; CSRF token check on all mutating `POST/PUT/DELETE` endpoints).
+
+
+
+### 03.2 Privacy & GDPR-Equivalent Erasure
+
+* Public Chess.com/Lichess handles linked by a user are stored alongside extracted critical FENs.
+* `DELETE /api/v1/account` executes a durable cascading deletion across PostgreSQL (`users`, `training_sessions`, `variation_trees`, `imported_positions`, `telemetry_snapshots`) and instructs the client to call `Dexie.delete('chess2gm_local_db')`.
+* `GET /api/v1/account/export` exports all user trees, PGN annotations, and telemetry in a single JSON/PGN archive.
+
+### 03.3 Content & Intellectual Property Rights
+
+* **Engine & Board Licenses:** Documented in `TECH_STACK.md` §02 and `ADR-0007`.
+* **Book & Video Corpus:** Only abstract mathematical/symbolic predicates (`PedagogicalRuleSpec`) and public-domain tournament game scores (FEN/PGN) are stored in the application repository. No copyrighted text or proprietary puzzle collections from `books/` are bundled into the app.
+
+### 03.4 Monitoring, Logging & Recovery
+
+* **Structured Telemetry Logging:** Client worker errors (WASM OOM, Stockfish `CRITICAL ERROR` crashes, ONNX WebGPU fallback events) are logged with correlation IDs (`sessionId`, `positionId`, `workerTier`).
+* **Worker Crash Auto-Recovery (`WorkerSupervisor`):** If `stockfish.worker.ts` terminates unexpectedly or exceeds a `10,000ms` watchdog timer, `WorkerSupervisor` terminates the hung worker, respawns a fresh worker instance in single-threaded fallback mode (`stockfish-18-lite-single.js`), and replays the pending `AuditTreeRequest` once.
+* **Interrupted Session Recovery:** Every `VariationNode` addition in `Comp 1` is transactionally written to `IndexedDB` (`active_session_drafts` table) within `50ms`. Refreshing the browser, losing network connectivity, or accidentally closing the tab mid-session restores the exact `VariationTreeDAG`, elapsed clock timer, and active `XState` state upon reopening.
+
+```
+
+---
+
+## File 07: `TECH_STACK.md`
+
+```markdown
+# TECH_STACK.md — Pinned Dependencies, Compatibility, Licensing & Verification
+
+---
+
+## 01 / Production Stack of Record
+
+| Layer | Package / Technology | Pinned Version Target | Rationale & Upstream Verification Source |
+| :--- | :--- | :--- | :--- |
+| **App Framework** | `next` + `react` + `react-dom` | `^15.2.0` / `^19.0.0` | Hybrid static/SSR App Router with middleware for `COOP`/`COEP` headers and stateless Edge Route Handlers. |
+| **Language & Validation** | `typescript` + `zod` | `^5.7.0` / `^3.24.0` | `strict: true`, `noUncheckedIndexedAccess: true`; Zod validates all Comp 1–5 boundaries, Worker RPCs, and API payloads. |
+| **State Machines & Store** | `xstate` + `@xstate/react` + `zustand` + `immer` | `^5.19.0` / `^5.0.0` / `^10.1.0` | XState v5 governs the deterministic board/sparring statechart; Zustand + Immer manages $O(1)$ normalized `VariationTreeDAG` mutations. |
+| **Chess Rules & SAN/FEN** | `chess.js` | `^1.0.0-beta.8` | BSD-2-Clause license. Provides strict legal move generation, SAN/UCI parsing, and check/mate/stalemate detection for `strictMentalFen`. |
+| **Board Rendering Port** | `IBoardRendererPort` (`cm-chessboard` MIT **or** `@lichess-org/chessground` GPLv3) | `^8.7.0` (`cm-chessboard`) or `^9.1.1` (`chessground`) | Abstracted behind `src/shared/lib/board-renderer/`. See §02 Licensing Audit and `OQ-01` before locking adapter. |
+| **Objective Chess Engine** | `stockfish` (`nmrugg/stockfish.js`) | `^18.0.0` / `17.1+` | Provides multi-threaded (`full`/`lite`) and single-threaded (`lite-single`) NNUE WASM builds speaking standard UCI over `postMessage`. Verified at `github.com/nmrugg/stockfish.js`. |
+| **Human Policy AI Engine** | `maia3-js` + `onnxruntime-web` | `^0.1.4` / `^1.20.0` | Official JS inference for `Maia-3` (`Chessformer`, `CSSLab/maia3`). Supports `"5m"` variant in browser with up to 8 `priorFens`, `predict()`, `predictBatch()`, and `autoBatch: true`. Verified at `npmjs.com/package/maia3-js`. |
+| **Web Worker RPC** | `comlink` | `^4.4.2` | Type-safe structured-clone RPC wrapper over `postMessage` between main thread and `Comp 2` engine workers. |
+| **Styling & Primitives** | `tailwindcss` + `@radix-ui/*` + `lucide-react` | `^4.0.0` | Zero-runtime CSS custom properties (`--wb-*`) for Warm Obsidian & Archival Parchment themes; accessible dialog/popover primitives where native HTML elements are insufficient. |
+| **Local-First Storage** | `dexie` + `dexie-react-hooks` | `^4.0.10` | Transactional `IndexedDB` wrapper storing offline `VariationTreeDAG` drafts, cached ONNX model weights, onboarding dossiers, and unsynced sessions. |
+| **Cloud DB & ORM** | `@neondatabase/serverless` + `drizzle-orm` | `^0.10.4` / `^0.39.0` | PostgreSQL 16+ with strict snake_case schema migrations (`drizzle-kit`) for cross-device sync and Coach Homework Studio. |
+| **Socratic Formatter LLM** | `@anthropic-ai/sdk` / `openai` | `claude-haiku-4-5` / `gpt-4o-mini` | Invoked exclusively via `/api/v1/socratic/format` with Structured Outputs (`response_format: json_schema`) and local deterministic template fallback. |
+| **Testing & Architecture Lint** | `vitest` + `@playwright/test` + `eslint-plugin-boundaries` | `^3.0.0` / `^1.50.0` / `^5.0.0` | Enforces FSD layer isolation in CI, runs golden contract suites in $<2\text{s}$, and verifies mobile `390x844` zero-scroll viewports. |
+
+---
+
+## 02 / Upstream Licensing & Compatibility Audit
+
+| Package | License | Commercial SaaS Impact & Required Compliance Action |
+| :--- | :--- | :--- |
+| `chess.js` | **BSD-2-Clause** | Fully permissive for proprietary commercial use. |
+| `maia3-js` & `onnxruntime-web` | **MIT** | Fully permissive for proprietary commercial use. |
+| `nmrugg/stockfish.js` (`stockfish.wasm`) | **GPL-3.0** (engine binary) / **MIT** (wrapper scripts) | Stockfish is a separate program executed in an isolated Web Worker process communicating exclusively over standard ASCII UCI strings (`stdin`/`stdout` over `postMessage`). Must serve unmodified `.js`/`.wasm` binaries under `/public/engines/stockfish/` alongside `COPYING.txt` and a prominent link in `/about/licenses` to the exact upstream source repository (`github.com/nmrugg/stockfish.js`). |
+| `@lichess-org/chessground` | **GPL-3.0-or-later** | **CRITICAL CONFLICT (`OQ-01`):** Upstream README explicitly states: *"When you use Chessground for your website, your combined work may be distributed only under the GPL. You must release your source code to the users of your website."* Because `chessground` is statically bundled into the frontend JS app, a proprietary closed-source frontend cannot legally bundle `@lichess-org/chessground`. See `ADR-0007` and `OQ-01` for the two compliant paths: **(Path A - Recommended)** Use a clean-room custom 64-square CSS Grid + SVG vector layer (or MIT-licensed `cm-chessboard`) implementing `IBoardRendererPort`, OR **(Path B)** license the frontend client repo under GPL-3.0. |
+| Chess Piece SVG Vectors | Varies by set | Do **not** copy GPLv2+/AGPLv3 piece sets (`cburnett` is dual BSD-3-Clause / GPLv2+ / CC-BY-SA-3.0 by Colin M.L. Burnett; `Maurizio Monge` sets are MIT). Use **Colin M.L. Burnett's original Wikimedia SVG pieces under the BSD-3-Clause election** or **Maurizio Monge's MIT piece sets**, with explicit attribution in `LICENSE-THIRD-PARTY.md`. |
+
+```
+
+---
+
+## File 08: `docs/CONTRACTS_AND_SCHEMAS.md`
+
+```markdown
+# CONTRACTS_AND_SCHEMAS.md — Complete Component, Worker, API & State Machine Contracts
+
+> **Validation Invariant:** Every interface below has a 1:1 runtime `zod` schema in `src/entities/*/model/contracts.ts`. All centipawn (`Cp`) values are integers (e.g., `+145` means $+1.45$ pawns) reported **strictly from the perspective of `rootFen`'s `sideToMove`** unless a field explicitly specifies `sideToMoveRelative` or `whitePerspective`.
+
+---
+
+## 01 / Shared Primitives & Chess Board Representation (`src/shared/model/chess-primitives.ts`)
+
+```typescript
+import { z } from "zod";
+
+export const AlgebraicSquareSchema = z.string().regex(/^[a-h][1-8]$/, "Must be a valid algebraic square a1..h8");
+export type AlgebraicSquare = z.infer<typeof AlgebraicSquareSchema>;
+
+export const UciMoveSchema = z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?$/, "Must be a valid UCI move e.g. d4f5 or e7e8q");
+export type UciMove = z.infer<typeof UciMoveSchema>;
+
+export const PieceCodeSchema = z.enum(["wP", "wN", "wB", "wR", "wQ", "wK", "bP", "bN", "bB", "bR", "bQ", "bK"]);
+export type PieceCode = z.infer<typeof PieceCodeSchema>;
+
+/**
+ * 64-element array indexed 0..63 (a8=0, b8=1, ..., h1=63) representing the user's
+ * mental board state in ShadowMailbox64 (supports both strictly legal and relaxed OTB states).
+ */
+export const ShadowMailbox64ArraySchema = z.array(PieceCodeSchema.nullable()).length(64);
+export type ShadowMailbox64Array = z.infer<typeof ShadowMailbox64ArraySchema>;
+
+export const UserEvalSymbolSchema = z.enum(["+-", "+/-", "=", "-/+", "-+", "unclear"]);
+export type UserEvalSymbol = z.infer<typeof UserEvalSymbolSchema>;
+
+export const InputModalitySchema = z.enum([
+  "ghost_drag",
+  "target_tap_auto",
+  "target_tap_radial",
+  "voice_san",
+  "piece_pad_fallback"
+]);
+export type InputModality = z.infer<typeof InputModalitySchema>;
+
+export const AagaardDecisionTypeSchema = z.enum(["AUTOMATIC", "SIMPLE", "CRITICAL", "STRATEGIC"]);
+export type AagaardDecisionType = z.infer<typeof AagaardDecisionTypeSchema>;
+
+export const RameshEloLevelSchema = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]);
+export type RameshEloLevel = z.infer<typeof RameshEloLevelSchema>;
+
+```
+
+---
+
+## 02 / `Comp 1` Contracts: `VariationTreeDAG` & Legal vs. Relaxed Mental Board Mechanics
+
+### 02.1 Exact Specification of Legal vs. Relaxed Mental-Board State (`ShadowMailbox64`)
+
+1. **Initialization at Root (`nodeId: "root"`, `plyDepth: 0`):**
+* `strictMentalFen = rootFen`, `isStrictlyLegal = true`, `firstCorruptionPly = null`.
+* `shadowMailbox64State` is populated from `rootFen` (64 squares `a8..h1`).
+
+
+2. **Move Entry at Ply $k \ge 1$ (`fromSq -> toSq`, optional `promotion`):**
+* **Case 1: Parent Node is Strictly Legal (`parent.isStrictlyLegal === true`):**
+* `Comp 1` tests `(fromSq, toSq, promotion)` against `chess.js` initialized with `parent.strictMentalFen`.
+* **If `chess.js` accepts the move:**
+* `isStrictlyLegal = true`, `strictMentalFen = chess.fen()`, `spatialCorruptionType = null`, `firstCorruptionPly = null`.
+* **Special Moves Handled Natively:** Castling (`e1g1` automatically moves Rook `h1f1` in `shadowMailbox64State`), En Passant (removes captured pawn on `toFile + fromRank`), and Promotion / Underpromotion (`=Q`, `=R`, `=B`, `=N` via 4-slice promotion radial picker).
+
+
+* **If `chess.js` rejects the move:**
+* **In `Level 1` or `Level 2` Scaffolding Mode (1400–1950 Elo):** The UI rejects the input with a gentle visual shake and non-intrusive toast (`"Illegal move in current variation position"`), keeping the tree strictly legal.
+* **In `Level 3: Grandmaster Blind / Strict OTB Mode` (1950+ Elo):** The move is **accepted without any error toast or visual tell** so the user's spatial memory is tested authentically:
+* `isStrictlyLegal = false`, `strictMentalFen = null`, `firstCorruptionPly = k`.
+* `Comp 1` classifies `spatialCorruptionType` by inspecting `parent.shadowMailbox64State` and `rootFen`:
+1. `GHOST_ORIGIN_VACATED_EARLIER`: `parent.shadowMailbox64State[fromSq] === null`, but `rootFen` had a friendly piece on `fromSq` that moved at an earlier ply $p < k$ (`Retained Image Error`).
+2. `GHOST_ORIGIN_CAPTURED_EARLIER`: Friendly piece on `fromSq` was captured by the opponent at an earlier ply $p < k$.
+3. `ILLEGAL_PIN_BREACH`: Moving piece from `fromSq` to `toSq` is pseudo-legal geometrically, but exposes the friendly King to check along a pin ray.
+4. `UNRESOLVED_KING_IN_CHECK`: Friendly King was in check at `parent` and `fromSq -> toSq` fails to evade check.
+5. `BLOCKED_SLIDER_RAY_TRAVERSAL`: Sliding piece (`B`, `R`, `Q`) attempts to move through a square occupied at an earlier ply (`Ghost Occupied Square`).
+6. `ILLEGAL_PAWN_CAPTURE_OR_GEOMETRY`: Pawn attempts diagonal capture onto a square that is empty in `shadowMailbox64State` (or was vacated earlier).
+
+
+* `shadowMailbox64State` updates by moving the piece at `fromSq` (or, if `fromSq` was empty due to `GHOST_ORIGIN_VACATED_EARLIER`, cloning the piece that originally sat on `fromSq` at `rootFen`) to `toSq`.
+
+
+
+
+
+
+* **Case 2: Parent Node is Already Corrupted (`parent.isStrictlyLegal === false`):**
+* All descendant nodes in that branch inherit `isStrictlyLegal = false`, `strictMentalFen = null`, and `firstCorruptionPly = parent.firstCorruptionPly`.
+* Move updates apply directly to `shadowMailbox64State` so the user can finish entering their thought process up to their intended leaf evaluation.
+
+
+
+
+3. **Branch Editing, Pruning & Re-Rooting:**
+* **Prune Subtree (`PRUNE_NODE`):** Deletes node $u$ and all descendants in `nodes`; if $u$ was `committedMoveNodeId`, resets `committedMoveNodeId = null`.
+* **Promote to Primary Candidate (`SET_COMMITTED_MOVE`):** Marks the selected Ply-1 root candidate as `committedMoveNodeId` (and sets `isPrimaryCandidate = true`).
+* **Tag Dvoretsky "Plan B" Backup (`SET_PLAN_B_CANDIDATE`):** Marks a quiet/solid Ply-1 candidate as `isPlanBBackupCandidate = true`.
+
+
+
+### 02.2 `Comp 1` Zod & TypeScript Schema (`src/entities/variation-tree/model/contracts.ts`)
+
+```typescript
+export const SpatialCorruptionTypeSchema = z.enum([
+  "GHOST_ORIGIN_VACATED_EARLIER",
+  "GHOST_ORIGIN_CAPTURED_EARLIER",
+  "ILLEGAL_PIN_BREACH",
+  "UNRESOLVED_KING_IN_CHECK",
+  "BLOCKED_SLIDER_RAY_TRAVERSAL",
+  "ILLEGAL_PAWN_CAPTURE_OR_GEOMETRY"
+]);
+export type SpatialCorruptionType = z.infer<typeof SpatialCorruptionTypeSchema>;
+
+export const SteppingStoneDeltaCommitSchema = z.object({
+  plyDepth: z.number().int().min(2).max(12),
+  committedMovedPieces: z.array(
+    z.object({
+      from: AlgebraicSquareSchema,
+      to: AlgebraicSquareSchema,
+      piece: PieceCodeSchema
+    })
+  ),
+  committedRemovedSquares: z.array(AlgebraicSquareSchema),
+  committedPawnFilesChanged: z.array(z.string().regex(/^[a-h]$/)),
+  passedVerification: z.boolean(),
+  detectedFault: z.enum([
+    "RETAINED_IMAGE_FAULT",
+    "GHOST_VACATED_SQUARE_CONFLICT",
+    "GHOST_OCCUPIED_SQUARE_CONFLICT"
+  ]).nullable()
+});
+export type SteppingStoneDeltaCommit = z.infer<typeof SteppingStoneDeltaCommitSchema>;
+
+export const VariationNodeSchema = z.object({
+  nodeId: z.string().min(1),
+  parentId: z.string().nullable(),
+  plyDepth: z.number().int().min(0).max(40),
+  uciMove: UciMoveSchema.nullable(),               // Null only for root node (plyDepth == 0)
+  sanMove: z.string().nullable(),                  // Null for root; pseudo-SAN (e.g. "*Nf5-d6") if illegal
+  rootFen: z.string().min(15),
+  strictMentalFen: z.string().nullable(),          // Non-null iff isStrictlyLegal === true
+  shadowMailbox64State: ShadowMailbox64ArraySchema,
+  isStrictlyLegal: z.boolean(),
+  firstCorruptionPly: z.number().int().min(1).nullable(),
+  spatialCorruptionType: SpatialCorruptionTypeSchema.nullable(),
+  userDeclaredEval: UserEvalSymbolSchema.nullable(),
+  isPrimaryCandidate: z.boolean(),
+  isPlanBBackupCandidate: z.boolean(),
+  steppingStoneCommit: SteppingStoneDeltaCommitSchema.nullable(),
+  inputTelemetry: z.object({
+    modality: InputModalitySchema,
+    thinkTimeMs: z.number().int().min(0),
+    timestampOffsetMs: z.number().int().min(0),
+    disambiguationTriggered: z.boolean(),
+    scaffoldingLevelUsed: z.union([z.literal(1), z.literal(2), z.literal(3)])
+  }),
+  childrenIds: z.array(z.string())
+}).refine(
+  (node) => (node.isStrictlyLegal ? node.strictMentalFen !== null && node.firstCorruptionPly === null : node.strictMentalFen === null && node.firstCorruptionPly !== null),
+  { message: "isStrictlyLegal must match presence of strictMentalFen and absence of firstCorruptionPly" }
+);
+export type VariationNode = z.infer<typeof VariationNodeSchema>;
+
+export const HorizonSnapshot369Schema = z.object({
+  checkpointMinute: z.union([z.literal(3), z.literal(6), z.literal(9)]),
+  provisionalCommittedNodeId: z.string().nullable(),
+  nodeCountAtCheckpoint: z.number().int().min(1)
+});
+
+export const VariationTreeDAGSchema = z.object({
+  schemaVersion: z.literal("1.0.0"),
+  treeId: z.string().uuid(),
+  sessionId: z.string().uuid(),
+  positionId: z.string().min(1),
+  rootFen: z.string().min(15),
+  priorGameFens: z.array(z.string()).max(8),       // Up to 8 prior FENs for maia3-js history conditioning
+  sideToMove: z.enum(["w", "b"]),
+  drillMode: z.enum([
+    "STANDARD_WORKBENCH",
+    "VOLOKITIN_MAKE_NEXT_MOVE",
+    "VOLOKITIN_FIND_THE_WIN",
+    "VOLOKITIN_ANSWER_A_QUESTION",
+    "DVORETSKY_OPPONENT_RESOURCE_HUNT",
+    "FISCHER_CLARITY_CONVERSION",
+    "KRAAI_3_6_9_CLASSICAL",
+    "LEITAO_BLIND_EVAL_BAR"
+  ]),
+  userDeclaredDecisionType: AagaardDecisionTypeSchema.nullable(),
+  candidateRootIds: z.array(z.string()).min(1),
+  committedMoveNodeId: z.string().min(1),
+  branchSwitchCount: z.number().int().min(0),
+  snapshots369: z.array(HorizonSnapshot369Schema).max(3),
+  nodes: z.record(z.string(), VariationNodeSchema),
+  totalCalculationDurationMs: z.number().int().min(0)
+});
+export type VariationTreeDAG = z.infer<typeof VariationTreeDAGSchema>;
+
+```
+
+#### Valid vs. Invalid `VariationNode` Examples
+
+* **Valid Strictly Legal Node (`Ply 1`):**
+`{ "nodeId": "n1", "parentId": "root", "plyDepth": 1, "uciMove": "d4f5", "sanMove": "Nf5", "isStrictlyLegal": true, "strictMentalFen": "r1bq1rk1/ppp2ppp/2npb3/5N2/2B1P3/2N5/PPP2PPP/R1BQ1RK1 b - - 5 8", "firstCorruptionPly": null, "spatialCorruptionType": null, ... }`
+* **Valid Relaxed/Illegal Node in `Level 3` (`Ply 3` Retained Image):**
+`{ "nodeId": "n3", "parentId": "n2", "plyDepth": 3, "uciMove": "d4e6", "sanMove": "*Nd4xe6", "isStrictlyLegal": false, "strictMentalFen": null, "firstCorruptionPly": 3, "spatialCorruptionType": "GHOST_ORIGIN_VACATED_EARLIER", ... }`
+* **Invalid Node (Rejected by Zod `.refine()`):**
+`{ "isStrictlyLegal": false, "strictMentalFen": "r1bq1rk1/...", "firstCorruptionPly": null }` $\rightarrow$ Throws `ZodError: isStrictlyLegal must match presence of strictMentalFen and absence of firstCorruptionPly`.
+
+---
+
+## 03 / `Comp 2` Contracts: Worker RPC Protocol & `AuditReport`
+
+### 03.1 Web Worker RPC Message Contracts (`src/features/hybrid-tree-auditor/model/workerRpc.ts`)
+
+```typescript
+export interface StockfishWorkerEvaluateRequest {
+  readonly requestId: string;
+  readonly fen: string;
+  readonly depth: number;          // Default: 20 for root, 16 for interior nodes, 1 for shallow qsearch baseline
+  readonly multiPv: number;        // Default: 5 for root, 3 for interior nodes
+  readonly timeoutMs: number;      // Default: 3500ms per position
+}
+
+export interface StockfishPvLine {
+  readonly multipvIndex: number;   // 1..multiPv
+  readonly depth: number;
+  readonly seldepth: number;
+  readonly evalCp: number;         // Normalized to root sideToMove perspective (mate converted to +-9900 +- ply)
+  readonly mateInPlies: number | null;
+  readonly wdlPermille: readonly [number, number, number]; // [Win, Draw, Loss] summing to 1000
+  readonly pvUci: readonly UciMove[];
+  readonly pvSan: readonly string[];
+}
+
+export interface StockfishWorkerEvaluateResponse {
+  readonly requestId: string;
+  readonly status: "OK" | "TIMEOUT_PARTIAL" | "CRITICAL_ERROR_INVALID_FEN";
+  readonly fen: string;
+  readonly shallowDepth1EvalCp: number;
+  readonly lines: readonly StockfishPvLine[];
+  readonly elapsedMs: number;
+  readonly errorMessage?: string;
+}
+
+export interface Maia3WorkerPredictBatchRequest {
+  readonly requestId: string;
+  readonly variant: "3m" | "5m" | "23m" | "79m"; // Default: "5m" in browser
+  readonly items: ReadonlyArray<{
+    readonly nodeId: string;
+    readonly fen: string;
+    readonly priorFens: readonly string[];       // Up to 8 prior FENs (oldest first)
+    readonly selfElo: number;                    // 600..2600
+    readonly oppoElo: number;                    // 600..2600
+    readonly topK: number;                       // 5 for Comp 2 tree audit; 0 for Comp 4 bulk game scan
+  }>;
+}
+
+export interface Maia3WorkerPredictBatchResponse {
+  readonly requestId: string;
+  readonly results: ReadonlyArray<{
+    readonly nodeId: string;
+    readonly bestMoveUci: UciMove;
+    readonly winProbability: number;             // 0.0 to 1.0 in side-to-move frame
+    readonly candidates: ReadonlyArray<{
+      readonly uci: UciMove;
+      readonly probability: number;              // 0.0 to 1.0 policy head probability
+      readonly wdl?: readonly [number, number, number]; // Present when topK > 0
+    }>;
+  }>;
+}
+
+```
+
+### 03.2 `AuditReport` Schema (`src/entities/audit-report/model/contracts.ts`)
+
+```typescript
+export const PropositionalSquareDeltaSchema = z.object({
+  vacatedSquare: AlgebraicSquareSchema,
+  destinationSquare: AlgebraicSquareSchema,
+  vacatedRaysOpened: z.array(z.string()),
+  droppedDefenses: z.array(AlgebraicSquareSchema),
+  blockedRaysClosed: z.array(z.string()),
+  newAttacks: z.array(AlgebraicSquareSchema),
+  lpdoType1UserSquares: z.array(AlgebraicSquareSchema),
+  lpdoType1OppSquares: z.array(AlgebraicSquareSchema),
+  lpdoType2UserSquares: z.array(AlgebraicSquareSchema),
+  lpdoType2OppSquares: z.array(AlgebraicSquareSchema)
+});
+
+export const NodeAuditTelemetrySchema = z.object({
+  nodeId: z.string(),
+  plyDepth: z.number().int().min(0),
+  wasEvaluatedByEngines: z.boolean(),               // False if node was in a corrupted illegal subtree
+  stockfishEvalCp: z.number().int().nullable(),     // From rootFen sideToMove perspective; null if illegal
+  stockfishShallowDepth1EvalCp: z.number().int().nullable(),
+  stockfishWdlPermille: z.tuple([z.number(), z.number(), z.number()]).nullable(),
+  stockfishBestReplyUci: UciMoveSchema.nullable(),
+  stockfishBestReplySan: z.string().nullable(),
+  stockfishRefutationPvSan: z.array(z.string()),
+  maia3HumanProbabilityAtUserElo: z.number().min(0).max(1).nullable(),
+  maia3HumanProbabilityAtMasterElo: z.number().min(0).max(1).nullable(), // selfElo: 2200 reference
+  maia3WinProbLossDelta: z.number().min(-1).max(1).nullable(),           // <=0 Optimal, 0.05..0.10 Error, >=0.10 Blunder
+  evalDeltaCpVsParent: z.number().int().nullable(),
+  isTacticallyQuiescent: z.boolean(),
+  matchedEndgameTabiyaId: z.string().nullable(),    // e.g. "SPEC_05_BAHR_DVORETSKY" or "SPEC_12_VANCURA"
+  propositionalDelta: PropositionalSquareDeltaSchema.nullable(),
+  triggeredRuleIds: z.array(z.string()),            // Stable IDs from PEDAGOGICAL_RULES_CATALOG.md
+  faultCategory: FaultCategorySchema,
+  symbolicMotifTags: z.array(SymbolicMotifTagSchema)
+});
+
+export const YusupovDagGradeSchema = z.object({
+  starDifficulty: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+  maxBasePoints: z.number().min(1).max(4),
+  earnedBasePoints: z.number().min(0).max(4),       // Strictly >= 0 (Zero negative penalties)
+  earnedBonusPoints: z.number().min(0).max(2),
+  awardedConsolationPoint: z.boolean(),
+  rootMovePointWeight: z.number().min(0).max(4),    // 0 when deferred to Ply 3-7 punchline
+  requiredDefensiveBranchesCovered: z.number().int().min(0),
+  requiredDefensiveBranchesTotal: z.number().int().min(0),
+  percentageScore: z.number().min(0).max(150),
+  masteryTier: z.enum(["FAIL_RESET_REQUIRED", "PASSABLE", "GOOD", "EXCELLENT"])
+});
+
+export const AuditReportSchema = z.object({
+  schemaVersion: z.literal("1.0.0"),
+  auditId: z.string().uuid(),
+  treeId: z.string().uuid(),
+  rootFen: z.string(),
+  rootObjectiveBestMoves: z.array(
+    z.object({
+      uci: UciMoveSchema,
+      san: z.string(),
+      evalCp: z.number().int(),
+      maia3ProbAtUserElo: z.number().min(0).max(1),
+      maia3ProbAtMasterElo: z.number().min(0).max(1)
+    })
+  ),
+  horizonBreakdownPly: z.number().int().min(1).nullable(),
+  spatialCorruptionRootPly: z.number().int().min(1).nullable(),
+  candidateCompletenessScore: z.number().min(0).max(100),
+  processVsOutcomeClassification: z.enum([
+    "RIGHT_SOLUTION_SMART_PROCESS",
+    "WRONG_SOLUTION_SMART_PROCESS",
+    "RIGHT_SOLUTION_WRONG_PROCESS",
+    "WRONG_SOLUTION_WRONG_PROCESS"
+  ]),
+  yusupovGrade: YusupovDagGradeSchema,
+  primaryFaultCategory: FaultCategorySchema,
+  primaryTriggeredRuleId: z.string().nullable(),
+  primaryRefutationTargetNodeId: z.string().nullable(),
+  recommendedSocraticPersona: z.enum([
+    "NARODITSKY_SHANKLAND_SURGICAL",
+    "TOTH_RAMESH_DIRECT",
+    "SEIRAWAN_AAGAARD_STRATEGIC",
+    "DVORETSKY_KAVUTSKIY_DEFENSIVE"
+  ]),
+  nodeAudits: z.record(z.string(), NodeAuditTelemetrySchema),
+  auditDurationMs: z.number().int().min(0)
+});
+export type AuditReport = z.infer<typeof AuditReportSchema>;
+
+```
+
+---
+
+## 04 / `Comp 4` & `Comp 5` Contracts (`src/entities/critical-fen/` & `src/entities/telemetry-profile/`)
+
+```typescript
+export const ExtractedCriticalPositionSchema = z.object({
+  schemaVersion: z.literal("1.0.0"),
+  positionId: z.string(),
+  sourcePlatform: z.enum(["chess_com", "lichess", "curated_public_master"]),
+  sourceGameUrl: z.string().url(),
+  playedAtIso: z.string().datetime(),
+  playerColor: z.enum(["w", "b"]),
+  playerEloAtGame: z.number().int().min(400).max(3500),
+  opponentHandle: z.string(),
+  rootFen: z.string(),
+  priorGameFens: z.array(z.string()).max(8),
+  moveNumber: z.number().int().min(1),
+  clockRemainingSeconds: z.number().min(0).nullable(),
+  timeSpentOnMoveSeconds: z.number().min(0).nullable(),
+  userActualGameMoveUci: UciMoveSchema,
+  userActualGameMoveEvalDropCp: z.number().int(),
+  maia3LureMoveUci: UciMoveSchema,
+  maia3LureProbability: z.number().min(0).max(1),
+  assignedDrillMode: VariationTreeDAGSchema.shape.drillMode,
+  matchedMiningPredicateId: z.string(),
+  starDifficulty: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)])
+});
+export type ExtractedCriticalPosition = z.infer<typeof ExtractedCriticalPositionSchema>;
+
+export const CognitiveTelemetrySnapshotSchema = z.object({
+  schemaVersion: z.literal("1.0.0"),
+  snapshotId: z.string().uuid(),
+  userId: z.string(),
+  evaluatedPositionsCount: z.number().int().min(1),
+  rameshCalibrationLevel: RameshEloLevelSchema,
+  effectiveHorizonPly: z.number().min(1).max(20),
+  heismanTacticalRating: z.number().int().min(400).max(3000),
+  unsafeMoveRatePerGame: z.number().min(0).max(5),
+  candidateCompletenessRatio: z.number().min(0).max(1),
+  oddPlyPrematureStopRate: z.number().min(0).max(1),
+  pessimisticFearPruningRate: z.number().min(0).max(1),
+  optimisticStoppingShortRate: z.number().min(0).max(1),
+  ghostSquareSpatialDriftRate: z.number().min(0).max(1),
+  ghostChasing9mSelfSabotageRate: z.number().min(0).max(1),
+  maia3IntuitionDependencyScore: z.number().min(0).max(1),
+  statisticalVarianceGuardActive: z.boolean(),     // True if sample < 50 games or within +-0.97pt/9g noise
+  peakAccurateLineReplay: z.object({
+    positionId: z.string(),
+    rootFen: z.string(),
+    pvSan: z.array(z.string()),
+    depthPlies: z.number().int().min(1),
+    meanAbsErrorCp: z.number().min(0)
+  })
+});
+export type CognitiveTelemetrySnapshot = z.infer<typeof CognitiveTelemetrySnapshotSchema>;
+
+```
+
+---
+
+## 05 / Complete Deterministic State Machine (`XState v5` Table)
+
+The calculation workbench orchestrator (`src/features/tactile-tree-input/model/boardMachine.ts`) implements 6 macro-states (with 4 nested substates inside `02_STATIC_TREE_BUILDING`) and explicit cancellation/recovery transitions:
+
+| Current State | Event | Guard Condition | Next State | Side Effects (Visual, Audio, Storage) |
+| --- | --- | --- | --- | --- |
+| `01_TRIAGE_AND_CANDIDATES` | `SET_DECISION_TYPE` / `POINTER_COMMIT_MOVE` | Move is legal in `rootFen` | `02_STATIC_TREE_BUILDING.IDLE` | Snap piece back to origin (`160ms`); create `[Cand A]` tab; play `180 Hz` mental tap + `8ms` haptic; persist draft to `Dexie`. |
+| `02_STATIC_TREE_BUILDING.IDLE` | `POINTER_DOWN_ORIGIN(sq)` | `sq` occupied by friendly piece in `mentalFen` (or any square in `Level 3` OTB mode) | `02_STATIC_TREE_BUILDING.02A_GHOST_DRAGGING` | Lock `rootFen` sprites; spawn `Memory Silhouette` (`55%` opacity in `Level 1/2`; hidden in `Level 3`). |
+| `02_STATIC_TREE_BUILDING.02A_GHOST_DRAGGING` | `POINTER_UP_TARGET(sq)` | Legal in `mentalFen` OR (`scaffoldingLevel == 3` and `sq != origin`) | `02_STATIC_TREE_BUILDING.02C_STEPPING_STONE_LOCK` (if stepping-stone trigger fires) else `02_STATIC_TREE_BUILDING.IDLE` | Dissolve silhouette; append `VariationNode` to DAG; update `ShadowMailbox64`; fire `180 Hz` tap; persist draft to `Dexie`. |
+| `02_STATIC_TREE_BUILDING.IDLE` | `TAP_TARGET_SQUARE(sq)` | `scaffoldingLevel in {1,2}` AND `legalMoversTo(sq).length == 1` | `02_STATIC_TREE_BUILDING.IDLE` | **Zero-Menu Auto-Resolution (`~210ms`):** Commit move immediately; pulse `sq` border (`120ms`); append pill to horizontal scrubber. |
+| `02_STATIC_TREE_BUILDING.IDLE` | `TAP_TARGET_SQUARE(sq)` | `scaffoldingLevel in {1,2}` AND `legalMoversTo(sq).length >= 2` | `02_STATIC_TREE_BUILDING.02B_RADIAL_DISAMBIGUATING` | Bloom `Micro-Radial Halo` centered on `sq` showing legal piece icons + mental origin squares. |
+| `02_STATIC_TREE_BUILDING.02B_RADIAL_DISAMBIGUATING` | `SELECT_RADIAL_SLICE(move)` / `ESCAPE` | Slice selected (`IDLE` with commit) or cancelled (`IDLE` no-op) | `02_STATIC_TREE_BUILDING.IDLE` | Collapse halo (`120ms`); commit disambiguated move if selected; fire `180 Hz` tap. |
+| `02_STATIC_TREE_BUILDING.02C_STEPPING_STONE_LOCK` | `SUBMIT_DELTA_COMMIT(delta)` | All 3 delta fields (moved, removed, pawn files) submitted | `02_STATIC_TREE_BUILDING.IDLE` | Validate against true `ShadowMailbox64` at Ply $k$; record `SteppingStoneDeltaCommit`; unhide move ribbon and unlock Plies $k+1\dots 8$. |
+| `02_STATIC_TREE_BUILDING.*` | `COMMIT_TREE_FOR_AUDIT` | **Obvious-Move Quarantine Guard:** If `thinkTime < 10s` AND `candidateRootIds.length == 1` AND `drillMode == 'STANDARD_WORKBENCH'`, prompt `CCTP` check once; else pass | `03_AUDITING_TREE` | Lock board input; dispatch `VariationTreeDAG` to `Comp 2` Worker Supervisor. |
+| `03_AUDITING_TREE` | `AUDIT_REPORT_READY(report)` | `AuditReportSchema.safeParse(report).success == true` | `04_AUDIT_REVEAL` | Render Yusupov score & process classification; if fault exists, initialize Ramesh Stage 1/2 self-correction prompt (solution hidden). |
+| `03_AUDITING_TREE` | `WORKER_ERROR_OR_TIMEOUT` | Worker watchdog $>10\text{s}$ or WASM crash | `03_AUDITING_TREE` (retry once in `lite-single`) or `02_STATIC_TREE_BUILDING.IDLE` | Respawn worker in single-threaded fallback mode; preserve user's `VariationTreeDAG` intact. |
+| `04_AUDIT_REVEAL` | `SUBMIT_SELF_CORRECTION_ATTEMPT` | `attemptNumber < 3` and fault not yet resolved | `04_AUDIT_REVEAL` | Advance Ramesh intervention from Stage 1 to Stage 2 (unassisted refutation hunt). |
+| `04_AUDIT_REVEAL` | `START_SOCRATIC_SPARRING` | `attemptNumber >= 3` OR user clicks `[Pinpoint Divergence]` | `05_SOCRATIC_SPARRING` | **Unlock Visual Board:** Animate pieces from `rootFen` to `horizonBreakdownPly - 1`; play engine refutation with `125 Hz` rosewood thud + `15ms` haptic; show Stage 3 `<=280`-char Socratic prompt. |
+| `05_SOCRATIC_SPARRING` | `USER_PLAYS_BOARD_MOVE(uci)` | `expectedUserDiscoveryUci.includes(uci)` | `06_POSITION_COMPLETED` | Play mastery chime; reveal full engine/Maia telemetry; dispatch `(DAG, AuditReport)` to `Comp 5`. |
+
+```
+
+---
+
+## File 09: `docs/decisions/` — Architectural Decision Records (`ADR-0001` to `ADR-0007`)
+
+### `docs/decisions/0001-fsd-and-hexagonal-composable-modules.md`
+```markdown
+# ADR-0001: Feature-Sliced Design (FSD) & Five Hexagonal Composable Modules
+
+- **Status:** Accepted
+- **Context:** Solo/lean-team execution requires rapid feature assembly (Onboarding Diagnostic, Daily Workbench, Personal Blunder Scanner, Coach Studio) without cross-feature state entanglement.
+- **Decision:** Partition all domain logic into 5 contract-isolated slices (`Comp 1`–`Comp 5`) under `src/features/*` communicating strictly through versioned Zod schemas in `src/entities/*`, enforced in CI via `eslint-plugin-boundaries`.
+- **Consequences:** Features cannot import directly from sibling features; all pipeline orchestration occurs declaratively in `src/widgets/*`.
+
+```
+
+### `docs/decisions/0002-hybrid-client-wasm-stockfish17-and-maia3.md`
+
+```markdown
+# ADR-0002: Client-Side Edge Compute with Stockfish NNUE WASM & Maia-3 (`maia3-js`)
+
+- **Status:** Accepted
+- **Context:** Running cloud GPU/CPU inference for every node of a user's multi-branch calculation tree incurs $150\text{--}400\text{ms}$ network latency and unsustainable server compute costs.
+- **Decision:** Run 100% of engine evaluation and human-policy inference client-side inside dedicated Web Workers using `nmrugg/stockfish.js` (Stockfish 17.1+/18/19 NNUE WASM) and `maia3-js` (`Maia-3` Chessformer `"5m"` variant on `onnxruntime-web`), with automatic fallback to `stockfish-lite-single.js` when `SharedArrayBuffer` is unavailable or on iOS Safari memory-constrained tabs.
+- **Consequences:** Near-zero cloud compute cost (`~$0.26/user/mo` strictly for `Comp 3` micro-LLM Socratic formatting) and offline capability once WASM/ONNX assets are cached in `IndexedDB`.
+
+```
+
+### `docs/decisions/0003-shadow-mailbox64-strict-otb-legality.md`
+
+```markdown
+# ADR-0003: Dual-Layer Board State (`strictMentalFen` + `ShadowMailbox64`) for Strict OTB Realism
+
+- **Status:** Accepted
+- **Context:** Over the board, no referee stops a player from hallucinating an illegal move at Ply 5 inside their head. However, standard `chess.js` rejects illegal moves, and Stockfish 19+ crashes (`CRITICAL ERROR`) if fed an invalid FEN.
+- **Decision:** Maintain both `strictMentalFen` (via `chess.js`) and `ShadowMailbox64` (a 64-square relaxed array) on every `VariationNode`. In `Level 3: Grandmaster Blind` mode, allow pseudo-legal/relaxed moves in `ShadowMailbox64` without mid-calculation error feedback, while gating `Comp 2` engine worker calls strictly on `isStrictlyLegal === true`.
+- **Consequences:** Preserves 100% OTB cognitive realism while preventing engine worker crashes.
+
+```
+
+### `docs/decisions/0004-symbolic-grounded-socratic-zero-leakage.md`
+
+```markdown
+# ADR-0004: Symbolic-Grounded Socratic Coaching with Deterministic Zero-Leakage Filter
+
+- **Status:** Accepted
+- **Context:** Unconstrained LLMs hallucinate illegal chess moves and spoil solutions when asked to coach directly from a FEN string.
+- **Decision:** Forbid the LLM from calculating chess. `Comp 2` extracts deterministic symbolic deltas and fault codes; `Comp 3` passes only symbolic metadata into a schema-locked `<= 280`-character prompt template voiced by 4 titled Personas, followed by an AST/Regex post-filter that strips any SAN/UCI refutation move or numeric centipawn score, with a 100% deterministic local template fallback.
+- **Consequences:** Zero hallucinated chess moves and resilient offline/rate-limited operation.
+
+```
+
+### `docs/decisions/0005-local-first-dexie-to-postgres-sync.md`
+
+```markdown
+# ADR-0005: Local-First `Dexie.js` (IndexedDB) Persistence with Deferred Passkey Sync to PostgreSQL
+
+- **Status:** Accepted
+- **Context:** Requiring account creation before demonstrating value destroys conversion among analytical chess players.
+- **Decision:** Persist all onboarding diagnostics, imported critical FENs, active session trees, and telemetry locally in `Dexie.js` (`IndexedDB`) first. Upon Passkey or Magic-Link authentication, execute an idempotent client-to-server merge into PostgreSQL (`Drizzle ORM`).
+- **Consequences:** Instant zero-auth onboarding and uninterrupted mid-session crash/refresh recovery.
+
+```
+
+### `docs/decisions/0006-quiet-luxury-hermann-grid-ergonomics.md`
+
+```markdown
+# ADR-0006: Quiet Luxury Palette & `3.4:1` Square Contrast for 45-Minute Visual Ergonomics
+
+- **Status:** Accepted
+- **Context:** High-contrast `#FFFFFF`/`#000000` UIs cause astigmatic halation, and high-contrast chessboards trigger the Hermann Grid Illusion (phantom gray smudges at square intersections), disrupting mental trajectory visualization.
+- **Decision:** Enforce Warm Obsidian (`#141413`) and Archival Parchment (`#F5F4ED`) palettes, constrain chessboard light/dark square luminance contrast to `3.4:1` (`#DFDBD0` / `#787062`), and partition mobile portrait viewports (`390x844px`) into a strict 6-band zero-scroll layout.
+- **Consequences:** Eliminates retinal lateral inhibition smudges and vertical scroll friction on mobile.
+
+```
+
+### `docs/decisions/0007-gplv3-licensing-isolation-and-board-renderer-port.md`
+
+```markdown
+# ADR-0007: GPLv3 Isolation for Stockfish WASM & `IBoardRendererPort` Abstraction
+
+- **Status:** Accepted (Pending Owner Election on `OQ-01` for Board Adapter)
+- **Context:** Both `nmrugg/stockfish.js` and `@lichess-org/chessground` are licensed under GPL-3.0. Statically bundling `@lichess-org/chessground` into a proprietary frontend requires disclosing the frontend source code under GPL-3.0.
+- **Decision:**
+  1. Isolate `stockfish.wasm` as an unmodified separate program in a Web Worker communicating solely via standard UCI strings, accompanied by `COPYING.txt` and source attribution.
+  2. Abstract the 2D board UI behind `IBoardRendererPort` (`src/shared/lib/board-renderer/`), defaulting to a clean-room custom 64-square CSS Grid + SVG vector layer (or MIT-licensed `cm-chessboard`) + BSD-3-Clause/MIT piece SVGs for proprietary SaaS compliance, while retaining an optional `ChessgroundAdapter` if the owner elects to open-source the client shell under GPL-3.0 (`OQ-01`).
+- **Consequences:** Protects Torkiv Labs' proprietary IP while keeping board rendering swappable in one file.
+
+```
+
+---
+
+## 06 / Completion Checklist & Exact Continuation Point (Batch 1 of 2)
+
+### Files Completed in Batch 1 (Above):
+
+* [x] **00.1 & 00.2:** Source Inventory Audit (including truncated/unrendered PDF page disclosures) & 5-Tier Epistemic Classification Ledger
+* [x] **File 01:** `README.md`
+* [x] **File 02:** `AGENTS.md` (and `CLAUDE.md` / `GEMINI.md` mapping)
+* [x] **File 03:** `docs/README.md`
+* [x] **File 04:** `docs/VALIDATION_ERRATA.md` (with upstream verification of `maia3-js`, Stockfish 19+ `CRITICAL ERROR` FEN crash, UCI `qsearch` correction, and GPLv3 licensing)
+* [x] **File 05:** `docs/PRODUCT_REQUIREMENTS.md`
+* [x] **File 06:** `ARCHITECTURE.md`
+* [x] **File 07:** `TECH_STACK.md`
+* [x] **File 08:** `docs/CONTRACTS_AND_SCHEMAS.md` (complete Zod/TS schemas, legal vs. relaxed `ShadowMailbox64` mechanics, Worker RPCs, and 9-state hierarchical `XState v5` table)
+* [x] **File 09:** `docs/decisions/0001..0007-*.md` (All 7 ADRs)
+
+### Remaining Files Queued for Batch 2 (Exact Continuation Point):
+
+To complete the package without truncating any specification, **reply `"Continue Batch 2"**` (or also answer `OQ-01` regarding MIT/Custom Board Renderer vs. GPLv3 Chessground if you wish to lock it now) and I will immediately generate the remaining files in full:
+
+* [ ] **File 10:** `docs/PEDAGOGICAL_RULES_CATALOG.md` (All 50+ deterministic rules with stable IDs, source citations, pseudocode, thresholds, scoring effects, limitations, and rules not yet reliably detectable, plus the 13 Dvoretsky/De la Villa/Van Perlo endgame tabiya anchors & mathematical counting formulas)
+* [ ] **File 11:** `docs/DESIGN_SYSTEM_AND_UX.md` (Complete CSS tokens, acoustic/haptic synthesizer specs, all user journeys, loading/empty/error/cancellation/recovery states, 6-band mobile layout, accessibility, and browser fallbacks)
+* [ ] **File 12:** `docs/DATA_MODEL_AND_PERSISTENCE.md` (Complete `Dexie.js` and `Drizzle ORM` PostgreSQL schemas, anonymous-to-Passkey sync protocol, conflict resolution, and external API failure handling)
+* [ ] **File 13:** `docs/INGESTION_PIPELINES.md` (4-Stage Book Grounding pipeline & YouTube API `[%clk]` clock-synchronized phonetic beam search)
+* [ ] **File 14:** `docs/TESTING_AND_ACCEPTANCE.md` (Golden fixture catalog, zero-leakage AST test gates, and device/browser performance benchmark protocol)
+* [ ] **File 15:** `docs/REQUIREMENTS_TRACEABILITY.md` (End-to-end traceability matrix)
+* [ ] **File 16:** `docs/OPEN_QUESTIONS.md`
+* [ ] **File 17:** `PLAN.md`, `docs/execution/PROGRESS.md`, and the 12 self-contained implementation task briefs (`docs/execution/tasks/T-001.md` through `T-012.md`) plus the final Audit Summary.

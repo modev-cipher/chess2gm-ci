@@ -1,0 +1,334 @@
+/* Canonical additive UI primitives — pure CSS custom properties (zero raw color literals). */
+
+/* ---------- Surfaces & Cards ---------- */
+.ui-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 24px;
+  box-shadow: var(--surface-highlight), var(--card-shadow);
+  min-width: 0;
+}
+
+.ui-card-hero {
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  box-shadow: var(--surface-highlight), var(--card-shadow);
+  min-width: 0;
+}
+
+.ui-card-quiet {
+  background: color-mix(in srgb, var(--surface) 58%, var(--ground));
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 20px;
+  min-width: 0;
+}
+
+a.ui-card,
+button.ui-card {
+  transition:
+    border-color 140ms var(--ease),
+    background-color 140ms var(--ease);
+}
+
+a.ui-card:hover,
+button.ui-card:hover:not(:disabled) {
+  border-color: var(--control-border);
+  background: var(--raised);
+}
+
+/* ---------- Page Headers ---------- */
+.ui-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px 24px;
+  padding: 8px 0 24px;
+}
+
+.ui-h1 {
+  font-family: var(--sans);
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: var(--heading-weight-strong, 650);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.ui-sub {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* ---------- Tactile Buttons ---------- */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--control-border);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 140ms var(--ease),
+    border-color 140ms var(--ease),
+    transform 75ms var(--ease),
+    box-shadow 120ms var(--ease);
+}
+
+.ui-btn:hover:not(:disabled) {
+  background: var(--raised);
+  border-color: var(--control-border-hover);
+}
+
+.ui-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ui-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Tactile Clock-Plunger Primary CTA */
+.ui-btn.ui-btn-pri {
+  background: var(--you);
+  color: var(--on-you);
+  border: 1px solid color-mix(in srgb, var(--you) 84%, var(--on-you));
+  border-bottom-width: 2px;
+  border-bottom-color: var(--plunger-edge);
+  font-weight: 650;
+  box-shadow: var(--pri-shadow);
+}
+
+.ui-btn.ui-btn-pri:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--you) 90%, var(--glare));
+  border-color: color-mix(in srgb, var(--you) 80%, var(--on-you));
+  border-bottom-color: var(--plunger-edge);
+}
+
+.ui-btn.ui-btn-pri:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-color: color-mix(in srgb, var(--plunger-edge) 55%, transparent);
+  box-shadow: var(--pri-shadow-pressed);
+}
+
+.ui-btn.ui-btn-sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.ui-btn.ui-btn-lg {
+  min-height: 54px;
+  padding: 0 26px;
+  font-size: 16.5px;
+  border-radius: 12px;
+}
+
+.ui-btn.ui-btn-quiet {
+  border-color: transparent;
+  color: var(--ink-2);
+}
+
+.ui-btn.ui-btn-quiet:hover:not(:disabled) {
+  border-color: transparent;
+  color: var(--ink);
+  background: var(--raised);
+}
+
+.ui-btn.ui-btn-coach {
+  border-color: color-mix(in srgb, var(--coach) 58%, transparent);
+  color: var(--coach-ink);
+}
+
+.ui-btn.ui-btn-coach:hover:not(:disabled) {
+  border-color: var(--coach);
+  background: var(--coach-wash);
+}
+
+/* ---------- Inline Keycap Hint ---------- */
+.ui-kbd {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    margin-left: 2px;
+    border-radius: var(--r-xs);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    background: var(--kbd-bg);
+    border: 1px solid var(--kbd-border);
+    color: var(--kbd-ink);
+    box-shadow: inset 0 -1px 0
+      color-mix(in srgb, var(--plunger-edge) 45%, transparent);
+  }
+
+  .b.pri .ui-kbd,
+  .ui-btn.ui-btn-pri .ui-kbd {
+    background: color-mix(in srgb, var(--on-you) 12%, transparent);
+    border-color: color-mix(in srgb, var(--on-you) 28%, transparent);
+    color: var(--on-you);
+    box-shadow: none;
+  }
+}
+
+/* ---------- Calm Segmented Control ---------- */
+.ui-seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--seg-track);
+  border: 1px solid var(--control-border);
+  border-radius: 11px;
+}
+
+.ui-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 120ms var(--ease),
+    background-color 140ms var(--ease),
+    box-shadow 140ms var(--ease);
+}
+
+.ui-seg button:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.ui-seg button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ui-seg button[aria-pressed="true"],
+.ui-seg button[aria-selected="true"] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow:
+    var(--surface-highlight),
+    inset 0 0 0 1px var(--control-border-hover);
+}
+
+/* ---------- Sticky Horizontal Tab Bar ---------- */
+.ui-tabs {
+  position: sticky;
+  top: var(--bar-h);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 8px 0;
+  background: color-mix(in srgb, var(--ground) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ui-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ui-tabs a,
+.ui-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 120ms var(--ease),
+    background-color 140ms var(--ease),
+    border-color 140ms var(--ease);
+}
+
+.ui-tabs a:hover,
+.ui-tabs button:hover:not(:disabled) {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--raised) 65%, transparent);
+}
+
+.ui-tabs a[aria-current="page"],
+.ui-tabs button[aria-selected="true"],
+.ui-tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--raised);
+  border-color: var(--hairline-strong);
+  box-shadow: var(--surface-highlight);
+}
+
+.ui-tab-n {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.ui-tabs button[aria-selected="true"] .ui-tab-n,
+.ui-tabs button[aria-pressed="true"] .ui-tab-n {
+  color: var(--ink-2);
+}
+
+@container scr (max-width: 720px) {
+  .ui-head {
+    grid-template-columns: 1fr;
+    padding: 4px 0 20px;
+  }
+
+  .ui-h1 {
+    font-size: 28px;
+  }
+
+  .ui-card {
+    padding: 18px;
+  }
+
+  .ui-card-hero {
+    padding: 20px;
+  }
+}

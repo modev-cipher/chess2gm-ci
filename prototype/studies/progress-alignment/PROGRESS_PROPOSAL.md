@@ -1,0 +1,47 @@
+# Progress UX proposal
+
+## What the learner sees
+
+**Real games** answers “what changed in my rated games since I started?” A fixed baseline sits beside the recent period. Show platform, time control, sample sizes, the baseline period and the measure’s range next to its value. The rating is the focal figure. Two labelled interval marks share one scale and display the exact ranges. The source handle, fetch date, scale, engine context and area-level measures are one disclosure away.
+
+**Benchmark tests** answers “what changed on new positions under like conditions?” Show one form alongside another by skill. A score and its range retain their scale and sample. Explain “unseen on Chess2GM,” comparability, and what to do without a baseline, with no matched form, or after an interruption. A form with insufficient assessed members in a skill has no eligible result, even when every item was submitted.
+
+**Training** answers “what happened in practice?” Show first decisions accepted and first justifications that held, using their own denominators. Label the mode, first-exposure cohort and observation window. Beside these totals, say which unfinished and awaiting-assessment work is excluded and that assessed first attempts from abandoned runs are included. The evidence below explains self-check, recovery, confidence, submitted tree shape, skill exposure, practice time, and change in practice mix.
+
+**Next step** ties a recurring observation to a practice action with the sample and mode visible. The preview opens an explanation and Today entry. The action points to a mixed practice session and leaves individual positions unlabelled. The review action shows the number ready and the handoff. In a thin history the next action is to try calibration or continue practice. Future application routing uses available verified recommendations and the learner’s override.
+
+**Review and evidence** separates same-position retention, related unseen transfer and long-term maintenance. Counts describe the attempted cohort. Time, target and streak appear in the activity area. Goal tracking names its source. The dashboard keeps training observations, rating changes and unseen-form performance in their respective units.
+
+Desktop puts the rated-game comparison and next action in the first row. Benchmarks and Training fill the second. The study uses local copies of the established Hanken Grotesk and DM Mono fonts. Mobile stacks in reading order and provides section jump links. Day/night colors, the navigation, spacing vocabulary, chalk-blue coaching and restrained typography carry forward from Still Board. Numerical values and status text carry meaning at high zoom, with a keyboard, and when chart colors are unavailable. Graph marks show sample ranges and streak targets. Empty states stay useful through the same layout. [Measurement](../../../docs/MEASUREMENT_AND_PROGRESS.md) · [Design specification](../../../docs/DESIGN_SYSTEM_AND_UX.md)
+
+## Evidence needed before a claim appears
+
+| Display | Valid source and scope | Presentation when the evidence is limited |
+| --- | --- | --- |
+| Rated-game change | Fixed pre-start window and comparable recent rated games for one platform/time control, enough games, comparable rating uncertainty. Engine-derived measures additionally require the same engine configuration version. | Withhold a delta when the verdict is inconclusive. If the platform has no meaningful uncertainty or the baseline is incomplete, describe the comparison limit. After an engine change, request a baseline recheck before showing engine-derived change. |
+| Conversion or other game rate | Eligible independent game/position unit defined for the measure, actual counts, baseline and later sample, matching game/data criteria, and a versioned reliable-change verdict on the difference. | Eligible sufficiently sampled values and ranges may still be shown beside “No reliable change yet.” Use counts for a thin cohort. A supported difference is in percentage points. |
+| Benchmark change | Held-out, previously unshown, matched item forms, comparable mode/time/device, stable measure/version, sufficient eligible first-exposure assessment within every required skill and final publication. | No baseline, partial assessment, differing conditions and exhausted forms have distinct reasons. Describe results on unseen positions. Playing-strength interpretation depends on rating validity evidence. |
+| Practice decisions and justifications | Published assessed first submissions only, one mode and named intent/depth or an expressly described practice cohort. Use separate outcomes and denominators. | Keep counts. Keep pending and unassessed out of both numerators and denominators. Include abandoned first attempts only when assessed after closure. A change in practice mix can move the observed counts. |
+| Blind and later repair | Original assessment joined to separate phase, help authorization and subsequent outcome. Count blind revisions separately from repairs after a flaw notice. Preserve sound-to-flawed changes. | Unfinished, given-up and assisted outcomes stay visible where applicable. No replay/transport retry counts as another attempt. |
+| Retention, transfer, maintenance | Cohort by mode and review kind. Retention carries same-position interval, transfer records the relation/version and unseen status, maintenance records authored or kept provenance. | Counts are descriptions of each cohort. A transfer exposure can appear in first-exposure evidence. Never sum cohorts into a learning metric. The study uses a pooled interval label for retention. Production needs the interval breakdown. |
+| Recurring weakness | Applicable, assessed, original-version fault records from multiple independent positions. Show the observation, sample, scope and concrete practice relation. | A single case or unvalidated game situation stays out of recommendations. Report errors and chess facts without attributing a reason to the player’s thinking. |
+| Where the learner stands | Versioned decision and justification estimates per mode, their own assessed sample and interval. Per-skill estimates require enough data, reliability and added information. | Show coverage counts and sufficiently supported cautious bands. The study withholds estimates. The production UI should add eligible estimates with intervals and versions after the gates pass. |
+| Confidence, activity and goal | Optional confidence responses joined to the corresponding assessed first evidence. Activity from finished run/day and recorded practice time. Goals name online source and fetch date or self-report. | No confidence percentage on thin bands. No estimate from streak, an attendance target, a title goal or a practice-volume count. |
+
+Use **Improved**, **Declined**, **No reliable change yet**, and **Not enough data** as the contract verdict words. **Conditions differ** is presentation copy for an explicit comparability reason when no verdict can be made. The study does no significance math. It uses authored verdict fixtures to test presentation. Do not use overlap of individual intervals as a comparison rule. Keep the headline set small and fixed to avoid selecting chance extremes. Lead with a percentage-point difference only when reported as eligible and show both rates and sample counts. Rating changes are points. Benchmark scores carry their denominators. No percent of a rating or universal mastery score. [T-034 reliable-change brief](../../../docs/execution/slices/T-034.md) · [Published evidence and estimates](../../../docs/execution/slices/T-016.md) · [Validation limits](../../../docs/VALIDATION_PLAN.md)
+
+## Sample histories
+
+| History | Reviewable interaction |
+| --- | --- |
+| Established learner | Rapid rises by 64 sample points, the calculation benchmark has no reliable change, and Standard practice is described by two first-attempt counts. Blitz changes only the rated-game view. Guided has one form. Strict has sparse practice. |
+| New learner | Three honest empty sections. Games offers import, and the benchmark explains the calibration prerequisite. |
+| Limited history | Six baseline games, four later games, a skipped benchmark and counts-only practice. |
+| Mixed results and variation | Adequately sampled rating and benchmark with no reliable change, and counts that fluctuate across difficulty mixes. |
+| Decline on a comparable measure | Rate decline in percentage points and rating decline in rating points. The calculation form declines in score units. No causal explanation. |
+| Incomparable conditions | Desktop versus phone, engine-version change, or no unseen matched re-test for Guided. |
+| Interrupted import and practice | Keep dated game evidence and retry the example import. An unfinished assessment or a form with too few assessed endgames has no eligible score. Unfinished, awaiting-assessment and abandoned practice counts stay visible. |
+
+## Design choices to review
+
+The focal comparison, paired secondary cards, native disclosure controls and placement of next practice are presentation choices to test. The fallback captions for missing samples and the action preview are also design proposals. Real users should test whether “No reliable change yet” is understood as inconclusive and whether “Justification” refers to the required reasoning. The study uses authored sample histories and previews the handoffs to later product journeys. [Study validation](VALIDATION.md)

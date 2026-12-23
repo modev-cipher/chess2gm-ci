@@ -1,0 +1,137 @@
+{
+  "rubrics": {
+    "dual": {
+      "rubricId": "dual",
+      "version": "1",
+      "positionId": "start",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "maxBasePoints": 5,
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "items": [
+        {"itemId": "idea", "points": 5, "required": true, "alternatives": [{"moves": ["e2e4", "c7c5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}, {"moves": ["e2e4", "e7e5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}], "requiredDefenses": [{"defenseId": "sicilian", "points": 2, "alternatives": [{"moves": ["e2e4", "c7c5", "g1f3"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}]}, {"defenseId": "open", "points": 2, "alternatives": [{"moves": ["e2e4", "e7e5", "g1f3"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}]}], "applicability": "ASSESSED", "transpositionPolicy": "EXACT_HISTORY"}
+      ],
+      "bonusItems": [],
+      "source": {"sourceId": "synthetic", "rights": "SYNTHETIC", "locator": "scoring fixture"}
+    },
+    "alternatives": {
+      "rubricId": "alternatives",
+      "version": "1",
+      "positionId": "start",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "maxBasePoints": 3,
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "items": [
+        {"itemId": "main", "points": 3, "required": true, "alternatives": [{"moves": ["e2e4", "c7c5", "g1f3"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}, {"moves": ["e2e4", "e7e5", "g1f3"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "creditPoints": 2}, {"moves": ["d2d4", "d7d5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "creditPoints": 1}, {"moves": ["e2e4", "e7e5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "creditPoints": 0.5}, {"moves": ["e2e4"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}], "requiredDefenses": [], "applicability": "ASSESSED", "transpositionPolicy": "EXACT_HISTORY"}
+      ],
+      "bonusItems": [],
+      "source": {"sourceId": "synthetic", "rights": "SYNTHETIC", "locator": "scoring fixture"}
+    },
+    "deferred": {
+      "rubricId": "deferred",
+      "version": "1",
+      "positionId": "start",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "maxBasePoints": 4,
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "items": [
+        {"itemId": "recognition", "points": 4, "required": true, "alternatives": [{"moves": ["e2e4"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}], "requiredDefenses": [{"defenseId": "continuation", "points": 4, "alternatives": [{"moves": ["e2e4", "c7c5", "g1f3"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}]}], "applicability": "ASSESSED", "transpositionPolicy": "EXACT_HISTORY"}
+      ],
+      "bonusItems": [],
+      "source": {"sourceId": "synthetic", "rights": "SYNTHETIC", "locator": "scoring fixture"}
+    },
+    "bonuses": {
+      "rubricId": "bonuses",
+      "version": "1",
+      "positionId": "start",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "maxBasePoints": 3,
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "items": [
+        {"itemId": "main", "points": 2, "required": true, "alternatives": [{"moves": ["e2e4", "e7e5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}], "requiredDefenses": [], "applicability": "ASSESSED", "transpositionPolicy": "EXACT_HISTORY"},
+        {"itemId": "optional", "points": 1, "required": false, "alternatives": [{"moves": ["d2d4", "d7d5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}], "requiredDefenses": [], "applicability": "ASSESSED", "transpositionPolicy": "EXACT_HISTORY"}
+      ],
+      "bonusItems": [
+        {"itemId": "development", "points": 1.5, "alternatives": [{"moves": ["g1f3", "g8f6"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}]},
+        {"itemId": "english", "points": 0.25, "alternatives": [{"moves": ["c2c4", "e7e5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}]}
+      ],
+      "source": {"sourceId": "synthetic", "rights": "SYNTHETIC", "locator": "scoring fixture"}
+    },
+    "unassessed": {
+      "rubricId": "unassessed",
+      "version": "1",
+      "positionId": "start",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "maxBasePoints": 3,
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "items": [
+        {"itemId": "main", "points": 2, "required": true, "alternatives": [{"moves": ["e2e4", "e7e5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}], "requiredDefenses": [], "applicability": "ASSESSED", "transpositionPolicy": "EXACT_HISTORY"},
+        {"itemId": "optional", "points": 1, "required": false, "alternatives": [{"moves": ["d2d4", "d7d5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}], "requiredDefenses": [], "applicability": "NOT_ASSESSED", "transpositionPolicy": "EXACT_HISTORY"}
+      ],
+      "bonusItems": [],
+      "source": {"sourceId": "synthetic", "rights": "SYNTHETIC", "locator": "scoring fixture"}
+    },
+    "pending-rights": {
+      "rubricId": "pending-rights",
+      "version": "1",
+      "positionId": "start",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "maxBasePoints": 2,
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "items": [
+        {"itemId": "main", "points": 2, "required": true, "alternatives": [{"moves": ["e2e4", "e7e5"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}], "requiredDefenses": [], "applicability": "ASSESSED", "transpositionPolicy": "EXACT_HISTORY"}
+      ],
+      "bonusItems": [],
+      "source": {"sourceId": "synthetic", "rights": "PENDING", "locator": "scoring fixture"}
+    },
+    "history": {
+      "rubricId": "history",
+      "version": "1",
+      "positionId": "start",
+      "trainingSide": "w",
+      "goal": "MIXED",
+      "maxBasePoints": 2,
+      "drawClaimPolicy": "OPTIMAL_CLAIM",
+      "items": [
+        {"itemId": "sequence", "points": 2, "required": true, "alternatives": [{"moves": ["g1f3", "g8f6", "b1c3", "b8c6"], "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}], "requiredDefenses": [], "applicability": "ASSESSED", "transpositionPolicy": "RULES_EQUIVALENT"}
+      ],
+      "bonusItems": [],
+      "source": {"sourceId": "synthetic", "rights": "SYNTHETIC", "locator": "scoring fixture"}
+    }
+  },
+  "cases": [
+    {"id": "all-defenses", "rubric": "dual", "paths": [["e2e4", "c7c5", "g1f3"], ["e2e4", "e7e5", "g1f3"]], "grade": {"basePoints": 5, "bonusPoints": 0, "coveredBranches": 3, "totalBranches": 3}, "slots": ["FULL", "FULL", "FULL"]},
+    {"id": "one-defense", "rubric": "dual", "paths": [["e2e4", "c7c5", "g1f3"]], "grade": {"basePoints": 3, "bonusPoints": 0, "coveredBranches": 2, "totalBranches": 3}, "slots": ["FULL", "FULL", "UNMET"]},
+    {"id": "recognition-without-defense-proof", "rubric": "dual", "paths": [["e2e4", "c7c5"], ["e2e4", "e7e5"]], "grade": {"basePoints": 1, "bonusPoints": 0, "coveredBranches": 1, "totalBranches": 3}, "slots": ["FULL", "UNMET", "UNMET"]},
+    {"id": "right-root-without-justification", "rubric": "dual", "paths": [["e2e4"]], "grade": {"basePoints": 0, "bonusPoints": 0, "coveredBranches": 0, "totalBranches": 3}, "slots": ["UNMET", "UNMET", "UNMET"]},
+    {"id": "different-root", "rubric": "dual", "paths": [["d2d4", "d7d5"]], "grade": {"basePoints": 0, "bonusPoints": 0, "coveredBranches": 0, "totalBranches": 3}, "slots": ["UNMET", "UNMET", "UNMET"]},
+    {"id": "continuations-cannot-be-stitched-across-branches", "rubric": "dual", "paths": [["e2e4", "c7c5", "g1h3"], ["e2e4", "e7e5", "g1f3"]], "grade": {"basePoints": 3, "bonusPoints": 0, "coveredBranches": 2, "totalBranches": 3}, "slots": ["FULL", "UNMET", "FULL"]},
+    {"id": "matched-defense-with-unknown-work", "rubric": "dual", "paths": [["e2e4", "c7c5", "g1f3"], ["e2e4", "e7e5", "g1f3"]], "grade": null, "slots": ["FULL", "NOT_ASSESSED", "FULL"], "unknown": ["line-0-3"]},
+    {"id": "several-verified-alternatives-use-maximum", "rubric": "alternatives", "paths": [["e2e4", "c7c5", "g1f3"], ["e2e4", "e7e5", "g1f3"], ["d2d4", "d7d5"]], "grade": {"basePoints": 3, "bonusPoints": 0, "coveredBranches": 1, "totalBranches": 1}, "slots": ["FULL"]},
+    {"id": "partial-alternatives-use-maximum", "rubric": "alternatives", "paths": [["e2e4", "e7e5", "g1f3"], ["d2d4", "d7d5"]], "grade": {"basePoints": 2, "bonusPoints": 0, "coveredBranches": 0, "totalBranches": 1}, "slots": ["PARTIAL"]},
+    {"id": "explicit-shorter-partial-alternative", "rubric": "alternatives", "paths": [["e2e4", "e7e5"]], "grade": {"basePoints": 0.5, "bonusPoints": 0, "coveredBranches": 0, "totalBranches": 1}, "slots": ["PARTIAL"]},
+    {"id": "no-implicit-prefix-credit", "rubric": "alternatives", "paths": [["e2e4", "c7c5"]], "grade": {"basePoints": 0, "bonusPoints": 0, "coveredBranches": 0, "totalBranches": 1}, "slots": ["PARTIAL"]},
+    {"id": "one-ply-recognition-earns-no-justification-points", "rubric": "alternatives", "paths": [["e2e4"]], "grade": {"basePoints": 0, "bonusPoints": 0, "coveredBranches": 0, "totalBranches": 1}, "slots": ["PARTIAL"]},
+    {"id": "strict-illegal-child-earns-no-proof-credit", "rubric": "alternatives", "paths": [["e2e4", "e7e5", "a3a4"]], "grade": {"basePoints": 0.5, "bonusPoints": 0, "coveredBranches": 0, "totalBranches": 1}, "slots": ["PARTIAL"], "mode": "STRICT_OTB"},
+    {"id": "unknown-higher-alternative-keeps-slot-unassessed", "rubric": "alternatives", "paths": [["e2e4", "c7c5", "g1f3"], ["e2e4", "e7e5", "g1f3"]], "grade": null, "slots": ["NOT_ASSESSED"], "unknown": ["line-0-3"]},
+    {"id": "verified-full-alternative-settles-or-slot", "rubric": "alternatives", "paths": [["e2e4", "c7c5", "g1f3"], ["e2e4", "e7e5", "g1f3"]], "grade": {"basePoints": 3, "bonusPoints": 0, "coveredBranches": 1, "totalBranches": 1}, "slots": ["FULL"], "unknown": ["line-1-3"]},
+    {"id": "deferred-recognition-has-zero-allocation", "rubric": "deferred", "paths": [["e2e4"]], "grade": {"basePoints": 0, "bonusPoints": 0, "coveredBranches": 1, "totalBranches": 2}, "slots": ["FULL", "UNMET"]},
+    {"id": "deferred-continuation-gets-all-points", "rubric": "deferred", "paths": [["e2e4", "c7c5", "g1f3"]], "grade": {"basePoints": 4, "bonusPoints": 0, "coveredBranches": 2, "totalBranches": 2}, "slots": ["FULL", "FULL"]},
+    {"id": "deferred-zero-allocation-still-needs-evidence", "rubric": "deferred", "paths": [["e2e4"]], "grade": null, "slots": ["NOT_ASSESSED", "UNMET"], "unknown": ["line-0-1"]},
+    {"id": "bonuses-separate-from-base-and-denominator", "rubric": "bonuses", "paths": [["e2e4", "e7e5"], ["g1f3", "g8f6"]], "grade": {"basePoints": 2, "bonusPoints": 1.5, "coveredBranches": 1, "totalBranches": 1}, "slots": ["FULL", "UNMET", "FULL", "UNMET"]},
+    {"id": "each-bonus-remains-within-its-allocation", "rubric": "bonuses", "paths": [["e2e4", "e7e5"], ["d2d4", "d7d5"], ["g1f3", "g8f6"], ["c2c4", "e7e5"]], "grade": {"basePoints": 3, "bonusPoints": 1.75, "coveredBranches": 1, "totalBranches": 1}, "slots": ["FULL", "FULL", "FULL", "FULL"]},
+    {"id": "optional-base-work-keeps-grade-unassessed", "rubric": "bonuses", "paths": [["e2e4", "e7e5"], ["d2d4", "d7d5"]], "grade": null, "slots": ["FULL", "NOT_ASSESSED", "UNMET", "UNMET"], "unknown": ["line-1-2"]},
+    {"id": "optional-bonus-work-keeps-grade-unassessed", "rubric": "bonuses", "paths": [["e2e4", "e7e5"], ["g1f3", "g8f6"]], "grade": null, "slots": ["FULL", "UNMET", "NOT_ASSESSED", "UNMET"], "unknown": ["line-1-2"]},
+    {"id": "authored-applicability-keeps-grade-unassessed", "rubric": "unassessed", "paths": [["e2e4", "e7e5"]], "grade": null, "slots": ["FULL", "NOT_ASSESSED"], "unknown": []},
+    {"id": "pending-rights-reject-grading", "rubric": "pending-rights", "paths": [["e2e4", "e7e5"]], "grade": null, "error": "RUBRIC_RIGHTS_PENDING"},
+    {"id": "same-position-different-order-is-not-equal-history", "rubric": "history", "paths": [["b1c3", "b8c6", "g1f3", "g8f6"]], "grade": {"basePoints": 0, "bonusPoints": 0, "coveredBranches": 0, "totalBranches": 1}, "slots": ["UNMET"]},
+    {"id": "exact-ordered-line-matches", "rubric": "history", "paths": [["g1f3", "g8f6", "b1c3", "b8c6"]], "grade": {"basePoints": 2, "bonusPoints": 0, "coveredBranches": 1, "totalBranches": 1}, "slots": ["FULL"]},
+    {"id": "duplicate-tree-nodes-share-exact-verified-history", "rubric": "history", "paths": [["g1f3", "g8f6", "b1c3", "b8c6"], ["g1f3", "g8f6", "b1c3", "b8c6"]], "grade": {"basePoints": 2, "bonusPoints": 0, "coveredBranches": 1, "totalBranches": 1}, "slots": ["FULL"], "unknown": ["line-0-1", "line-0-3", "line-1-2", "line-1-4"]},
+    {"id": "verified-leaf-with-unassessed-prefix", "rubric": "history", "paths": [["g1f3", "g8f6", "b1c3", "b8c6"]], "grade": null, "slots": ["NOT_ASSESSED"], "unknown": ["line-0-2"]}
+  ]
+}

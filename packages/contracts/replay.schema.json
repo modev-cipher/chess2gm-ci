@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReplayResult",
+  "type": "object",
+  "properties": {
+    "drawState": {
+      "$ref": "#/$defs/DrawState"
+    },
+    "firstIllegalPly": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint",
+      "minimum": 0
+    },
+    "lastLegalFen": {
+      "type": "string"
+    },
+    "legalFens": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pieces": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "terminal": {
+      "$ref": "#/$defs/Terminal"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "legalFens",
+    "lastLegalFen",
+    "terminal",
+    "drawState",
+    "pieces"
+  ],
+  "$defs": {
+    "DrawState": {
+      "type": "object",
+      "properties": {
+        "deadPositionAssessment": {
+          "description": "Only supported sufficient-material predicates prove a dead position.",
+          "type": "string"
+        },
+        "fiftyMoveClaimAvailable": {
+          "type": "boolean"
+        },
+        "historyComplete": {
+          "description": "False means counts are a lower bound; absence of repetition is not proved.",
+          "type": "boolean"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "repetitionCount": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "threefoldClaimAvailable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "repetitionCount",
+        "threefoldClaimAvailable",
+        "fiftyMoveClaimAvailable",
+        "historyComplete",
+        "deadPositionAssessment"
+      ]
+    },
+    "Terminal": {
+      "type": "string",
+      "enum": [
+        "CHECKMATE",
+        "STALEMATE",
+        "DRAW",
+        "NONE"
+      ]
+    }
+  }
+}

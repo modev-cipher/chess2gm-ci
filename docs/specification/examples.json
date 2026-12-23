@@ -1,0 +1,236 @@
+[
+  {
+    "id": "EX-01",
+    "schema": "VariationTreeSchema",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "1.0.0",
+      "treeId": "tree-example",
+      "runId": "run-example",
+      "positionId": "position-example",
+      "mode": "STANDARD",
+      "lifecycle": "DRAFT",
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "drill": "MIXED",
+      "priorFens": [],
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        }
+      },
+      "candidateIds": [],
+      "committedNodeId": null,
+      "question": null,
+      "elapsedMs": 0
+    }
+  },
+  {
+    "id": "EX-02",
+    "schema": "SubmittedVariationTreeDAGSchema",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "1.0.0",
+      "treeId": "tree-example",
+      "runId": "run-example",
+      "positionId": "position-example",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "drill": "MIXED",
+      "priorFens": [],
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "e2e4",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        }
+      },
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "elapsedMs": 0
+    }
+  },
+  {
+    "id": "EX-03",
+    "schema": "SubmittedVariationTreeDAGSchema",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "1.0.0",
+      "treeId": "tree-example",
+      "runId": "run-example",
+      "positionId": "position-example",
+      "mode": "STANDARD",
+      "lifecycle": "DRAFT",
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "drill": "MIXED",
+      "priorFens": [],
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        }
+      },
+      "candidateIds": [],
+      "committedNodeId": null,
+      "question": null,
+      "elapsedMs": 0
+    }
+  },
+  {
+    "id": "EX-04",
+    "schema": "SelfCheckViewSchema",
+    "valid": true,
+    "payload": {
+      "stage": "SELF_CHECK",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "attemptIndex": 1,
+      "prompt": "RECHECK_YOUR_ANALYSIS",
+      "actions": [
+        "EDIT",
+        "RETRY",
+        "REQUEST_HELP",
+        "LEAVE",
+        "GIVE_UP"
+      ]
+    }
+  },
+  {
+    "id": "EX-05",
+    "schema": "SelfCheckViewSchema",
+    "valid": false,
+    "payload": {
+      "stage": "SELF_CHECK",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "attemptIndex": 1,
+      "prompt": "RECHECK_YOUR_ANALYSIS",
+      "actions": [
+        "EDIT",
+        "RETRY",
+        "REQUEST_HELP",
+        "LEAVE",
+        "GIVE_UP"
+      ],
+      "breakdownNodeId": "n1"
+    }
+  },
+  {
+    "id": "EX-06",
+    "schema": "GradeSchema",
+    "valid": true,
+    "payload": {
+      "rubricId": "r",
+      "rubricVersion": "1",
+      "maxBasePoints": 3,
+      "basePoints": 1,
+      "bonusPoints": 0,
+      "coveredBranches": 1,
+      "totalBranches": 2
+    }
+  },
+  {
+    "id": "EX-07",
+    "schema": "GradeSchema",
+    "valid": false,
+    "payload": {
+      "rubricId": "r",
+      "rubricVersion": "1",
+      "maxBasePoints": 3,
+      "basePoints": 4,
+      "bonusPoints": 0,
+      "coveredBranches": 1,
+      "totalBranches": 2
+    }
+  },
+  {
+    "id": "EX-08",
+    "schema": "GameImportStreamChunkSchema",
+    "valid": true,
+    "payload": {
+      "type": "ERROR",
+      "importId": "import-1",
+      "code": "RATE_LIMIT",
+      "retryAfterSeconds": 60
+    }
+  },
+  {
+    "id": "EX-09",
+    "schema": "GameImportStreamChunkSchema",
+    "valid": false,
+    "payload": {
+      "type": "GAME",
+      "importId": "import-1",
+      "game": null
+    }
+  },
+  {
+    "id": "EX-10",
+    "schema": "ResolutionSchema",
+    "valid": false,
+    "payload": {
+      "runId": "r",
+      "mode": "STRICT_OTB",
+      "initialSubmissionId": "s1",
+      "finalSubmissionId": "s2",
+      "outcome": "UNASSISTED_CORRECTION",
+      "resolvedAtMs": 3000,
+      "assistanceEventIds": [
+        "h1"
+      ]
+    }
+  }
+]

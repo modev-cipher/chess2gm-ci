@@ -1,0 +1,854 @@
+{
+  "measuredAt": "2026-11-19T17:16:45.493Z",
+  "sourceRevision": "19ad725bd5781ec3d4c5fc02a6d36098edcf2646",
+  "toolchain": {
+    "node": "v24.22.0",
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  },
+  "host": {
+    "platform": "linux",
+    "kernel": "7.2.13-100.fc43.x86_64",
+    "architecture": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "logicalCpus": 20,
+    "memoryGiB": 15
+  },
+  "postgresImage": "postgres@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+  "clockTicksPerSecond": 100,
+  "apiBuild": "debug",
+  "cells": [
+    {
+      "cold": {
+        "cpuTicks": 825,
+        "endToEndMs": {
+          "p50": 4465.3913760000005,
+          "p95": 8207.333839
+        },
+        "engineReportedMs": {
+          "p50": 1572,
+          "p95": 1784
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 11.797708,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 2768.8399179999997,
+              "engineReportedMs": 1529,
+              "partialUnits": 0,
+              "queueMs": 200.318,
+              "workWallMs": 2546.059
+            }
+          },
+          {
+            "acceptanceMs": 20.633806,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 4465.3913760000005,
+              "engineReportedMs": 1572,
+              "partialUnits": 0,
+              "queueMs": 2751.763,
+              "workWallMs": 1670.427
+            }
+          },
+          {
+            "acceptanceMs": 28.604751,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 6353.040656,
+              "engineReportedMs": 1784,
+              "partialUnits": 0,
+              "queueMs": 4439.741,
+              "workWallMs": 1883.387
+            }
+          },
+          {
+            "acceptanceMs": 35.533456,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 8207.333839,
+              "engineReportedMs": 1738,
+              "partialUnits": 0,
+              "queueMs": 6320.162,
+              "workWallMs": 1835.805
+            }
+          }
+        ],
+        "peakApiRssKiB": 16860,
+        "peakCombinedRssKiB": 387864,
+        "peakEngineRssKiB": 371728,
+        "queueMs": {
+          "p50": 2751.763,
+          "p95": 6320.162
+        },
+        "wallMs": 8209.682212
+      },
+      "engineProcesses": 1,
+      "nodes": 10,
+      "warm": {
+        "cpuTicks": 752,
+        "endToEndMs": {
+          "p50": 3890.145184,
+          "p95": 7568.905261
+        },
+        "engineReportedMs": {
+          "p50": 1700,
+          "p95": 1778
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 8.475628,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 2158.429214,
+              "engineReportedMs": 1775,
+              "partialUnits": 0,
+              "queueMs": 231.901,
+              "workWallMs": 1877.149
+            }
+          },
+          {
+            "acceptanceMs": 11.357394999999999,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 3890.145184,
+              "engineReportedMs": 1633,
+              "partialUnits": 0,
+              "queueMs": 2147.582,
+              "workWallMs": 1726.99
+            }
+          },
+          {
+            "acceptanceMs": 13.734682,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 5781.06622,
+              "engineReportedMs": 1778,
+              "partialUnits": 0,
+              "queueMs": 3877.087,
+              "workWallMs": 1873.136
+            }
+          },
+          {
+            "acceptanceMs": 15.817336000000001,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 7568.905261,
+              "engineReportedMs": 1700,
+              "partialUnits": 0,
+              "queueMs": 5765.433,
+              "workWallMs": 1791.678
+            }
+          }
+        ],
+        "peakApiRssKiB": 17532,
+        "peakCombinedRssKiB": 277824,
+        "peakEngineRssKiB": 260292,
+        "queueMs": {
+          "p50": 2147.582,
+          "p95": 5765.433
+        },
+        "wallMs": 7570.325118
+      }
+    },
+    {
+      "cold": {
+        "cpuTicks": 1024,
+        "endToEndMs": {
+          "p50": 2623.307739,
+          "p95": 3387.213808
+        },
+        "engineReportedMs": {
+          "p50": 1442,
+          "p95": 2192
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 14.526228,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 2623.307739,
+              "engineReportedMs": 1363,
+              "partialUnits": 0,
+              "queueMs": 227.504,
+              "workWallMs": 2323.652
+            }
+          },
+          {
+            "acceptanceMs": 11.449900000000001,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 2623.15323,
+              "engineReportedMs": 1442,
+              "partialUnits": 0,
+              "queueMs": 225.565,
+              "workWallMs": 2285.175
+            }
+          },
+          {
+            "acceptanceMs": 8.486779,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 2686.5793350000004,
+              "engineReportedMs": 1460,
+              "partialUnits": 0,
+              "queueMs": 229.263,
+              "workWallMs": 2379.741
+            }
+          },
+          {
+            "acceptanceMs": 20.652853999999998,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 3387.213808,
+              "engineReportedMs": 2192,
+              "partialUnits": 0,
+              "queueMs": 229.237,
+              "workWallMs": 3077.162
+            }
+          }
+        ],
+        "peakApiRssKiB": 18536,
+        "peakCombinedRssKiB": 1505560,
+        "peakEngineRssKiB": 1487164,
+        "queueMs": {
+          "p50": 227.504,
+          "p95": 229.263
+        },
+        "wallMs": 3389.355438
+      },
+      "engineProcesses": 4,
+      "nodes": 10,
+      "warm": {
+        "cpuTicks": 658,
+        "endToEndMs": {
+          "p50": 1691.481462,
+          "p95": 2176.5662460000003
+        },
+        "engineReportedMs": {
+          "p50": 1360,
+          "p95": 2010
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 19.13507,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 1643.655278,
+              "engineReportedMs": 1317,
+              "partialUnits": 0,
+              "queueMs": 191.743,
+              "workWallMs": 1408.36
+            }
+          },
+          {
+            "acceptanceMs": 28.39546,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 1691.481462,
+              "engineReportedMs": 1360,
+              "partialUnits": 0,
+              "queueMs": 228.47,
+              "workWallMs": 1456.645
+            }
+          },
+          {
+            "acceptanceMs": 11.921334,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 1700.1952660000002,
+              "engineReportedMs": 1387,
+              "partialUnits": 0,
+              "queueMs": 193.398,
+              "workWallMs": 1481.348
+            }
+          },
+          {
+            "acceptanceMs": 8.471071,
+            "audit": {
+              "completedUnits": 10,
+              "endToEndMs": 2176.5662460000003,
+              "engineReportedMs": 2010,
+              "partialUnits": 0,
+              "queueMs": 32.588,
+              "workWallMs": 2119.489
+            }
+          }
+        ],
+        "peakApiRssKiB": 18888,
+        "peakCombinedRssKiB": 937536,
+        "peakEngineRssKiB": 918648,
+        "queueMs": {
+          "p50": 191.743,
+          "p95": 228.47
+        },
+        "wallMs": 2178.2754130000003
+      }
+    },
+    {
+      "cold": {
+        "cpuTicks": 3078,
+        "endToEndMs": {
+          "p50": 15874.847485,
+          "p95": 30266.149438
+        },
+        "engineReportedMs": {
+          "p50": 6746,
+          "p95": 7213
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 10.510411000000001,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 8750.087781999999,
+              "engineReportedMs": 7213,
+              "partialUnits": 0,
+              "queueMs": 199.081,
+              "workWallMs": 8507.579
+            }
+          },
+          {
+            "acceptanceMs": 14.874265,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 15874.847485,
+              "engineReportedMs": 6746,
+              "partialUnits": 0,
+              "queueMs": 8736.23,
+              "workWallMs": 7101.208
+            }
+          },
+          {
+            "acceptanceMs": 18.928109,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 22716.920799,
+              "engineReportedMs": 6470,
+              "partialUnits": 0,
+              "queueMs": 15857.058,
+              "workWallMs": 6818.149
+            }
+          },
+          {
+            "acceptanceMs": 22.520794,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 30266.149438,
+              "engineReportedMs": 7152,
+              "partialUnits": 0,
+              "queueMs": 22694.773,
+              "workWallMs": 7525.451
+            }
+          }
+        ],
+        "peakApiRssKiB": 20752,
+        "peakCombinedRssKiB": 392852,
+        "peakEngineRssKiB": 372568,
+        "queueMs": {
+          "p50": 8736.23,
+          "p95": 22694.773
+        },
+        "wallMs": 30267.634672
+      },
+      "engineProcesses": 1,
+      "nodes": 40,
+      "warm": {
+        "cpuTicks": 2865,
+        "endToEndMs": {
+          "p50": 14186.334104,
+          "p95": 28158.559987
+        },
+        "engineReportedMs": {
+          "p50": 6228,
+          "p95": 7476
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 12.760245999999999,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 6818.6389819999995,
+              "engineReportedMs": 6228,
+              "partialUnits": 0,
+              "queueMs": 194.28,
+              "workWallMs": 6578.856
+            }
+          },
+          {
+            "acceptanceMs": 17.724932,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 14186.334104,
+              "engineReportedMs": 6998,
+              "partialUnits": 0,
+              "queueMs": 6802.161,
+              "workWallMs": 7354.506
+            }
+          },
+          {
+            "acceptanceMs": 22.788514,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 22069.571108,
+              "engineReportedMs": 7476,
+              "partialUnits": 0,
+              "queueMs": 14164.96,
+              "workWallMs": 7852.856
+            }
+          },
+          {
+            "acceptanceMs": 29.316988,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 28158.559987,
+              "engineReportedMs": 5776,
+              "partialUnits": 0,
+              "queueMs": 22041.972,
+              "workWallMs": 6101.306
+            }
+          }
+        ],
+        "peakApiRssKiB": 21160,
+        "peakCombinedRssKiB": 282372,
+        "peakEngineRssKiB": 261212,
+        "queueMs": {
+          "p50": 6802.161,
+          "p95": 22041.972
+        },
+        "wallMs": 28160.522109999998
+      }
+    },
+    {
+      "cold": {
+        "cpuTicks": 3426,
+        "endToEndMs": {
+          "p50": 8494.579884,
+          "p95": 9514.031788
+        },
+        "engineReportedMs": {
+          "p50": 6217,
+          "p95": 7220
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 11.754601,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 8334.782151000001,
+              "engineReportedMs": 6021,
+              "partialUnits": 0,
+              "queueMs": 227.475,
+              "workWallMs": 8093.489
+            }
+          },
+          {
+            "acceptanceMs": 22.965358000000002,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 8494.579884,
+              "engineReportedMs": 6217,
+              "partialUnits": 0,
+              "queueMs": 192.446,
+              "workWallMs": 8223.028
+            }
+          },
+          {
+            "acceptanceMs": 16.669964999999998,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 8811.660700999999,
+              "engineReportedMs": 6562,
+              "partialUnits": 0,
+              "queueMs": 226.398,
+              "workWallMs": 8571.548
+            }
+          },
+          {
+            "acceptanceMs": 28.564137,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 9514.031788,
+              "engineReportedMs": 7220,
+              "partialUnits": 0,
+              "queueMs": 190.791,
+              "workWallMs": 9269.425
+            }
+          }
+        ],
+        "peakApiRssKiB": 22380,
+        "peakCombinedRssKiB": 1508680,
+        "peakEngineRssKiB": 1486424,
+        "queueMs": {
+          "p50": 192.446,
+          "p95": 227.475
+        },
+        "wallMs": 9515.628864
+      },
+      "engineProcesses": 4,
+      "nodes": 40,
+      "warm": {
+        "cpuTicks": 2888,
+        "endToEndMs": {
+          "p50": 7215.586365,
+          "p95": 7564.829701
+        },
+        "engineReportedMs": {
+          "p50": 6544,
+          "p95": 7110
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 19.211588000000003,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 7120.285872,
+              "engineReportedMs": 6483,
+              "partialUnits": 0,
+              "queueMs": 192.192,
+              "workWallMs": 6889.392
+            }
+          },
+          {
+            "acceptanceMs": 25.630716,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 7215.586365,
+              "engineReportedMs": 6544,
+              "partialUnits": 0,
+              "queueMs": 224.555,
+              "workWallMs": 6949.259
+            }
+          },
+          {
+            "acceptanceMs": 12.358643,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 7438.311919,
+              "engineReportedMs": 6839,
+              "partialUnits": 0,
+              "queueMs": 158.38,
+              "workWallMs": 7244.937
+            }
+          },
+          {
+            "acceptanceMs": 8.628172999999999,
+            "audit": {
+              "completedUnits": 40,
+              "endToEndMs": 7564.829701,
+              "engineReportedMs": 7110,
+              "partialUnits": 0,
+              "queueMs": 31.796,
+              "workWallMs": 7518.844
+            }
+          }
+        ],
+        "peakApiRssKiB": 22884,
+        "peakCombinedRssKiB": 962396,
+        "peakEngineRssKiB": 939512,
+        "queueMs": {
+          "p50": 158.38,
+          "p95": 224.555
+        },
+        "wallMs": 7566.653953
+      }
+    },
+    {
+      "cold": {
+        "cpuTicks": 10215,
+        "endToEndMs": {
+          "p50": 49969.607778,
+          "p95": 99553.16814600001
+        },
+        "engineReportedMs": {
+          "p50": 23246,
+          "p95": 23471
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 30.545475999999997,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 25626.404663999998,
+              "engineReportedMs": 23246,
+              "partialUnits": 0,
+              "queueMs": 35.306,
+              "workWallMs": 25459.671
+            }
+          },
+          {
+            "acceptanceMs": 42.783761,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 49969.607778,
+              "engineReportedMs": 22993,
+              "partialUnits": 0,
+              "queueMs": 25585.419,
+              "workWallMs": 24295.426
+            }
+          },
+          {
+            "acceptanceMs": 57.635746000000005,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 74674.632577,
+              "engineReportedMs": 23326,
+              "partialUnits": 0,
+              "queueMs": 49914.341,
+              "workWallMs": 24643.498
+            }
+          },
+          {
+            "acceptanceMs": 68.88246000000001,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 99553.16814600001,
+              "engineReportedMs": 23471,
+              "partialUnits": 0,
+              "queueMs": 74607.696,
+              "workWallMs": 24801.878
+            }
+          }
+        ],
+        "peakApiRssKiB": 28464,
+        "peakCombinedRssKiB": 400136,
+        "peakEngineRssKiB": 371672,
+        "queueMs": {
+          "p50": 25585.419,
+          "p95": 74607.696
+        },
+        "wallMs": 99555.907912
+      },
+      "engineProcesses": 1,
+      "nodes": 150,
+      "warm": {
+        "cpuTicks": 10210,
+        "endToEndMs": {
+          "p50": 50145.884336,
+          "p95": 99817.463633
+        },
+        "engineReportedMs": {
+          "p50": 23217,
+          "p95": 25139
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 26.999278,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 24628.834076,
+              "engineReportedMs": 23217,
+              "partialUnits": 0,
+              "queueMs": 98.261,
+              "workWallMs": 24468.706
+            }
+          },
+          {
+            "acceptanceMs": 39.045665,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 50145.884336,
+              "engineReportedMs": 24113,
+              "partialUnits": 0,
+              "queueMs": 24592.253,
+              "workWallMs": 25429.263
+            }
+          },
+          {
+            "acceptanceMs": 50.747586999999996,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 76675.876414,
+              "engineReportedMs": 25139,
+              "partialUnits": 0,
+              "queueMs": 50097.202,
+              "workWallMs": 26464.786
+            }
+          },
+          {
+            "acceptanceMs": 58.720861,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 99817.463633,
+              "engineReportedMs": 21807,
+              "partialUnits": 0,
+              "queueMs": 76618.338,
+              "workWallMs": 23073.862
+            }
+          }
+        ],
+        "peakApiRssKiB": 24688,
+        "peakCombinedRssKiB": 284968,
+        "peakEngineRssKiB": 260280,
+        "queueMs": {
+          "p50": 24592.253,
+          "p95": 76618.338
+        },
+        "wallMs": 99819.90839899999
+      }
+    },
+    {
+      "cold": {
+        "cpuTicks": 11182,
+        "endToEndMs": {
+          "p50": 27777.891806,
+          "p95": 28991.906246
+        },
+        "engineReportedMs": {
+          "p50": 24574,
+          "p95": 25757
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 62.280761,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 26858.924408,
+              "engineReportedMs": 23735,
+              "partialUnits": 0,
+              "queueMs": 98.613,
+              "workWallMs": 26637.284
+            }
+          },
+          {
+            "acceptanceMs": 53.12793,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 27777.891806,
+              "engineReportedMs": 24574,
+              "partialUnits": 0,
+              "queueMs": 99.854,
+              "workWallMs": 27559.1
+            }
+          },
+          {
+            "acceptanceMs": 35.337387,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 28321.344844,
+              "engineReportedMs": 25192,
+              "partialUnits": 0,
+              "queueMs": 102.758,
+              "workWallMs": 28118.544
+            }
+          },
+          {
+            "acceptanceMs": 46.375651,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 28991.906246,
+              "engineReportedMs": 25757,
+              "partialUnits": 0,
+              "queueMs": 100.893,
+              "workWallMs": 28748.44
+            }
+          }
+        ],
+        "peakApiRssKiB": 29220,
+        "peakCombinedRssKiB": 1515396,
+        "peakEngineRssKiB": 1486480,
+        "queueMs": {
+          "p50": 99.854,
+          "p95": 102.758
+        },
+        "wallMs": 28998.020419
+      },
+      "engineProcesses": 4,
+      "nodes": 150,
+      "warm": {
+        "cpuTicks": 10398,
+        "endToEndMs": {
+          "p50": 25287.378705,
+          "p95": 27358.770599
+        },
+        "engineReportedMs": {
+          "p50": 23513,
+          "p95": 25547
+        },
+        "jobs": [
+          {
+            "acceptanceMs": 30.376908,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 24967.373002999997,
+              "engineReportedMs": 23310,
+              "partialUnits": 0,
+              "queueMs": 129.768,
+              "workWallMs": 24741.759
+            }
+          },
+          {
+            "acceptanceMs": 37.193132,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 25287.378705,
+              "engineReportedMs": 23513,
+              "partialUnits": 0,
+              "queueMs": 130.992,
+              "workWallMs": 25002.595
+            }
+          },
+          {
+            "acceptanceMs": 22.490534999999998,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 26367.149084,
+              "engineReportedMs": 24732,
+              "partialUnits": 0,
+              "queueMs": 66.912,
+              "workWallMs": 26238.991
+            }
+          },
+          {
+            "acceptanceMs": 43.277156999999995,
+            "audit": {
+              "completedUnits": 150,
+              "endToEndMs": 27358.770599,
+              "engineReportedMs": 25547,
+              "partialUnits": 0,
+              "queueMs": 168.418,
+              "workWallMs": 27073.676
+            }
+          }
+        ],
+        "peakApiRssKiB": 30536,
+        "peakCombinedRssKiB": 985960,
+        "peakEngineRssKiB": 955424,
+        "queueMs": {
+          "p50": 129.768,
+          "p95": 168.418
+        },
+        "wallMs": 27360.729086
+      }
+    }
+  ],
+  "engineManifestSha256": "b363dd9c92d345da9be85f7b1df27bf984d28692a14ac93a4e084bcdcf87d108",
+  "engineSettings": {
+    "binary": {
+      "bytes": 103153472,
+      "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+    },
+    "budget": {
+      "hashMiB": 16,
+      "multiPv": 1,
+      "nodes": 100000,
+      "threads": 1,
+      "timeMs": 500
+    },
+    "engine": "Stockfish",
+    "network": {
+      "bytes": 98511183,
+      "name": "nn-1a298aa575a0.nnue",
+      "sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2"
+    },
+    "target": "linux-x86-64-universal",
+    "uci": {
+      "UCI_Chess960": false,
+      "UCI_ShowWDL": false
+    },
+    "version": "19"
+  },
+  "postgresMemoryLimitMiB": 768,
+  "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "simultaneousSubmissions": 4
+}
