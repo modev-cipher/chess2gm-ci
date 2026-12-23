@@ -1,0 +1,49 @@
+{
+  "provisional": true,
+  "justificationFullAt": 1.0,
+  "justificationPartialAt": 0.5,
+  "importMaxGames": 2000,
+  "reliableChange": null,
+  "minimumGames": null,
+  "minimumItems": null,
+  "baselineRule": null,
+  "benchmarkLength": null,
+  "benchmarkCadence": null,
+  "subscoreCriteria": null,
+  "gameAnalysis": null,
+  "runAbandonAfterDays": 14,
+  "challengeMoveLimit": 32,
+  "activityMaxMs": 3600000,
+  "responseTimeSlackMs": 5000,
+  "immediateRatePerMinute": 60,
+  "limits": {
+    "guestCreatePerMinute": 30,
+    "signInPerMinute": 20,
+    "authenticatedWritesPerMinute": 300,
+    "exportPerDay": 5,
+    "webhookPerMinute": 1200
+  },
+  "auth": {
+    "sessionTtlDays": 30,
+    "challengeTtlMinutes": 15,
+    "magicLinkTtlMinutes": 15,
+    "parkedCookieDays": 7,
+    "selfRekeyMinDays": 7,
+    "throttleWindowSeconds": 900,
+    "throttleMaxFailures": 5
+  },
+  "entitlements": {
+    "freeDailyAudits": 50,
+    "freeDailyImmediate": 200,
+    "freeDailyImports": 10,
+    "freeImportMaxGames": 50,
+    "freeGameAnalysisPerMonth": 5,
+    "proDailyAudits": 2000,
+    "proDailyImmediate": 5000,
+    "proDailyImports": 100
+  },
+  "billing": {
+    "pastDueGraceDays": 5,
+    "checkoutSessionTtlMinutes": 60
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-board="walnut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progress · chess2gm</title>
+<meta name="description" content="v3 Still Board study: learning progress and consistency, reported apart. Synthetic fixture data.">
+<script>try { const p = JSON.parse(localStorage.getItem('c2gm-proto-settings') || '{}'); const t = !p.theme || p.theme === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : p.theme; const r = document.documentElement; r.dataset.theme = t; if (p.board) r.dataset.board = p.board; if (p.boardType) r.dataset.boardType = p.boardType; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="js/pages/progress.js"></script>
+</body>
+</html>

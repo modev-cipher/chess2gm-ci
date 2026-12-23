@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study A · Clock &amp; Scoresheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board-base.css">
+<style>
+:root {
+  --canvas: #e9ebe6;
+  --sheet: #f9faf7;
+  --rule: #dfe2dc;
+  --rule-strong: #c9cdc5;
+  --ink: #16191d;
+  --ink-2: #4a4f56;
+  --ink-3: #7b8088;
+  --pen: #2747c7;
+  --pen-wash: #e3e8fb;
+  --graphite: #6b6880;
+  --signal: #d9472b;
+  --sq-l: #e6e2d5;
+  --sq-d: #7f8e9b;
+  --arrow: rgba(39, 71, 199, 0.55);
+  --ui: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Spline Sans Mono', ui-monospace, monospace;
+  --coord-font: var(--ui);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #111419; --sheet: #191d23; --rule: #262b33; --rule-strong: #343a44;
+    --ink: #e7e9e4; --ink-2: #b5bab4; --ink-3: #868b93; --pen: #8ea2ff; --pen-wash: #1e2540;
+    --graphite: #a49fba; --sq-l: #b9bdb6; --sq-d: #5b6873; --arrow: rgba(142, 162, 255, 0.6);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font: 15px/1.45 var(--ui);
+  -webkit-font-smoothing: antialiased;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+}
+button { font: inherit; color: inherit; }
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 52px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.mark { font-weight: 800; letter-spacing: -0.03em; font-size: 18px; }
+.mark i { font-style: normal; color: var(--pen); }
+.session { display: flex; gap: 18px; align-items: baseline; font-size: 13px; color: var(--ink-2); }
+.session b { font: 600 13px var(--mono); color: var(--ink); }
+.right { justify-self: end; display: flex; gap: 10px; align-items: center; }
+.pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border: 1px solid var(--rule-strong); border-radius: 99px; color: var(--ink-2); }
+.clock { font: 600 15px var(--mono); font-variant-numeric: tabular-nums; padding: 4px 10px; border-radius: 6px; background: var(--ink); color: var(--sheet); }
+.icon-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid transparent; background: none; display: grid; place-items: center; cursor: pointer; }
+.icon-btn:hover { border-color: var(--rule-strong); }
+
+main {
+  --sheet-w: clamp(340px, 30vw, 440px);
+  --board-size: min(calc(100dvh - 52px - 2 * 44px - 56px), calc(100vw - var(--sheet-w) - 96px));
+  display: grid;
+  grid-template-columns: auto var(--sheet-w);
+  justify-content: center;
+  gap: 40px;
+  padding: 28px 32px;
+  align-items: start;
+}
+.board-col { display: grid; gap: 8px; }
+.player { display: flex; align-items: center; gap: 10px; height: 36px; font-size: 14px; }
+.player .chip { width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--rule-strong); }
+.player.black .chip { background: #23262b; }
+.player.white .chip { background: #fff; }
+.player .who { font-weight: 600; }
+.player .meta { color: var(--ink-3); font-size: 13px; }
+.player .tomove { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--pen); display: flex; align-items: center; gap: 6px; }
+.player .tomove::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--pen); }
+.bd { box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06), 0 12px 32px -12px rgba(22,25,29,.25); border-radius: 3px; }
+.bd-sq.sel { box-shadow: inset 0 0 0 3px var(--pen); }
+.bd-sq.trace::after { content: ''; position: absolute; inset: 0; background: rgba(39, 71, 199, .14); }
+
+/* Scoresheet */
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.03), 0 20px 40px -28px rgba(22,25,29,.35);
+  display: flex; flex-direction: column;
+  max-height: calc(var(--board-size) + 2 * 44px + 16px);
+  overflow: hidden;
+}
+.sheet-h { padding: 18px 20px 12px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.sheet-h h1 { margin: 4px 0 0; font-size: 20px; letter-spacing: -0.02em; font-weight: 700; }
+.sheet-h p { margin: 2px 0 0; color: var(--ink-2); font-size: 13px; }
+.cands { list-style: none; margin: 0; padding: 0; overflow: auto; }
+.cand { display: grid; grid-template-columns: 34px 1fr 44px; border-bottom: 1px solid var(--rule); min-height: 52px; }
+.cand .letter { display: grid; place-items: center; font: 700 13px var(--mono); color: var(--ink-3); border-right: 1px solid var(--rule); }
+.cand.on .letter { color: var(--pen); background: var(--pen-wash); }
+.cand .line { padding: 13px 14px; font: 14px/1.7 var(--mono); color: var(--pen); }
+.cand .line .n { color: var(--ink-3); margin-right: 2px; }
+.cand .line .mv { padding: 1px 3px; border-radius: 4px; cursor: pointer; }
+.cand .line .mv:hover { background: var(--pen-wash); }
+.cand .line .mv.cur { background: var(--pen); color: var(--sheet); }
+.cand .line .first { font-weight: 600; }
+.cand .note { display: block; font: 12px/1.4 var(--ui); color: var(--ink-3); margin-top: 2px; }
+.cand .ev { display: grid; place-items: center; font: 600 15px var(--mono); color: var(--pen); border-left: 1px solid var(--rule); }
+.cand .ev.empty { color: var(--rule-strong); }
+.cand.add .line { color: var(--ink-3); font: 13px var(--ui); display: flex; align-items: center; }
+.cursor { padding: 14px 20px; border-bottom: 1px solid var(--rule); display: grid; gap: 10px; background: linear-gradient(var(--sheet), var(--sheet)); }
+.cursor .at { display: flex; justify-content: space-between; align-items: baseline; }
+.cursor .at strong { font-size: 14px; }
+.cursor .at span { font: 12px var(--mono); color: var(--ink-3); }
+.evals { display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--rule-strong); border-radius: 8px; overflow: hidden; }
+.evals button { border: 0; background: none; height: 36px; font: 600 14px var(--mono); cursor: pointer; border-right: 1px solid var(--rule); color: var(--ink-2); }
+.evals button:last-child { border-right: 0; }
+.evals button:hover { background: var(--pen-wash); color: var(--pen); }
+.tools { display: flex; gap: 6px; }
+.tool { flex: 1; height: 34px; border-radius: 8px; border: 1px solid var(--rule-strong); background: none; font-size: 13px; font-weight: 500; cursor: pointer; }
+.tool:hover { border-color: var(--ink-3); }
+.commit { margin-top: auto; padding: 16px 20px 18px; display: grid; gap: 10px; }
+.commit-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+.commit-sel { font-size: 13px; color: var(--ink-2); }
+.commit-sel b { color: var(--pen); font-family: var(--mono); }
+.plunger {
+  height: 46px; padding: 0 22px; border-radius: 10px; border: 0; cursor: pointer;
+  background: var(--ink); color: var(--sheet); font-weight: 700; font-size: 15px; letter-spacing: -.01em;
+  box-shadow: 0 3px 0 #000, 0 6px 14px -6px rgba(0,0,0,.5);
+  transform: translateY(-1px);
+}
+.plunger:active { transform: translateY(2px); box-shadow: 0 0 0 #000; }
+.keys { font: 11px var(--mono); color: var(--ink-3); display: flex; gap: 14px; flex-wrap: wrap; }
+.keys kbd { font: inherit; border: 1px solid var(--rule-strong); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .top { grid-template-columns: auto 1fr auto; padding: 0 12px; height: 48px; }
+  .session { justify-content: center; gap: 10px; }
+  .session .lbl { display: none; }
+  .pill { display: none; }
+  main { grid-template-columns: 1fr; padding: 8px 0 96px; gap: 12px; --board-size: min(100vw, 62dvh); justify-items: center; }
+  .board-col { gap: 4px; }
+  .player { padding: 0 12px; height: 30px; }
+  .bd { border-radius: 0; box-shadow: none; }
+  .sheet { width: calc(100% - 24px); max-height: none; border-radius: 12px; }
+  .commit { position: fixed; left: 0; right: 0; bottom: 0; background: var(--sheet); border-top: 1px solid var(--rule); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .keys { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark">chess<i>2</i>gm</div>
+  <div class="session"><span class="lbl">Today’s session</span><span>Position <b>2</b> of 4</span></div>
+  <div class="right"><span class="pill">Standard</span><span class="clock" aria-label="Elapsed time">07:42</span><button class="icon-btn" aria-label="Pause session"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+</header>
+<main>
+  <section class="board-col">
+    <div class="player black"><span class="chip"></span><span class="who">Black</span><span class="meta">castled rights: kingside</span></div>
+    <div id="board"></div>
+    <div class="player white"><span class="chip"></span><span class="who">White</span><span class="meta">you</span><span class="tomove">to move</span></div>
+  </section>
+  <aside class="sheet" aria-label="Analysis scoresheet">
+    <div class="sheet-h">
+      <div class="eyebrow">Attempt 1 · draft</div>
+      <h1>Your analysis</h1>
+      <p>Moves are recorded, not played. The board stays at the start position.</p>
+    </div>
+    <ol class="cands" id="cands"></ol>
+    <div class="cursor">
+      <div class="at"><strong>After 15…<span id="curmv"></span></strong><span>White to move · ply 6</span></div>
+      <div class="evals" role="group" aria-label="Declare evaluation">
+        <button title="White winning">+−</button><button title="White better">±</button><button title="Equal">=</button><button title="Black better">∓</button><button title="Black winning">−+</button><button title="Unclear">∞</button>
+      </div>
+      <div class="tools"><button class="tool">Branch here</button><button class="tool">Checkpoint</button><button class="tool">Delete</button></div>
+    </div>
+    <div class="commit">
+      <div class="commit-row"><span class="commit-sel">Committing to <b>A · 13.Rxd7</b></span><button class="plunger">Commit</button></div>
+      <div class="keys"><span><kbd>←</kbd><kbd>→</kbd> step</span><span><kbd>↑</kbd><kbd>↓</kbd> line</span><span><kbd>1</kbd>–<kbd>6</kbd> evaluate</span><span><kbd>⏎</kbd> commit</span></div>
+    </div>
+  </aside>
+</main>
+<script type="module">
+import { renderBoard, STUDY, lineTokens, figurine, EVAL_GLYPH } from './shared.js';
+renderBoard(document.getElementById('board'), STUDY.fen, { marks: { b5: 'trace', d7: 'trace' }, arrows: [{ from: 'b5', to: 'd7' }] });
+const ol = document.getElementById('cands');
+ol.innerHTML = STUDY.candidates.map(c => {
+  const toks = lineTokens(c).map((t, i) => {
+    const num = t.color === 'w' ? `<span class="n">${t.num}.</span>` : (i === 0 ? `<span class="n">${t.num}…</span>` : '');
+    const cur = c.current && i === c.moves.length - 1 ? ' cur' : '';
+    return `${num}<span class="mv${i === 0 ? ' first' : ''}${cur}">${figurine(t.san, t.color)}</span> `;
+  }).join('');
+  return `<li class="cand${c.current ? ' on' : ''}"><span class="letter">${c.id}</span><div class="line">${toks}${c.note ? `<span class="note">${c.note}</span>` : ''}</div><span class="ev${c.eval ? '' : ' empty'}">${c.eval ? EVAL_GLYPH[c.eval] : '·'}</span></li>`;
+}).join('') + `<li class="cand add"><span class="letter">+</span><div class="line">Drag or tap a move from the start position to add a candidate</div><span class="ev empty"></span></li>`;
+document.getElementById('curmv').innerHTML = figurine('Nxd7', 'b');
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+
+> chess2gm-documentation-verification@0.1.0 verify
+> tsc -p verification/tsconfig.json && node verification/verify.cjs && node --test verification/backend-core.test.cjs verification/consistency.test.cjs
+
+PASS: 71 documents, 818 relative links, 67 preserved reference hashes, 25 fixtures, 10 complete schema examples.
+This command checks documentation/specifications only; application, engine/model and device evidence is tracked separately.
+✔ v2 preserves the valid capture baseline and closes question/numeric/width gaps (7.802322ms)
+✔ sound first attempts with evaluation-bar assistance have an explicit assisted outcome (1.357919ms)
+✔ later re-audits cannot replace the original audit or duplicate identities (1.316541ms)
+✔ verified sparring resolves faults without rewriting the submitted tree (2.330916ms)
+✔ give-up does not require inventing a completed audit (0.491212ms)
+✔ assistance provenance cannot be added after resolution or to an incompatible drill (0.827252ms)
+✔ wire parsing rejects invalid Unicode and prototype-sensitive keys (0.837366ms)
+✔ a run cannot change its frozen position, drill, history or evaluator between attempts (1.501788ms)
+✔ grade and import numeric boundaries reject non-finite or unsafe values (0.424975ms)
+✔ challenge evidence requires a complete source audit and cannot resolve an older snapshot (0.454197ms)
+✔ give-up before committing records no invented cognitive attempt (0.247769ms)
+✔ worker completion is fenced, correlated and semantically closed (0.565481ms)
+✔ assessment work can complete without fabricating an objective score (0.328797ms)
+✔ V2 receipt projections support precommit give-up and keep self-check non-spoiling (0.691435ms)
+✔ policy distributions and normalized import metadata preserve real semantics (0.494642ms)
+✔ the same snapshot corpus is accepted/rejected and hashed across runtimes (12.691428ms)
+✔ authored rubric slots bound defense, alternative and bonus credit independently (1.297524ms)
+✔ newer cognitive work and analytic reprocessing cannot be bypassed at resolution (1.916587ms)
+✔ standalone resolution rejects invented no-attempt success and mismatched verification (0.253349ms)
+✔ clues and challenges require a completed canonical source at authorization time (0.828103ms)
+✔ sparring receipt includes the current canonical assessment being repaired (0.644732ms)
+✔ geometric assistance cannot bypass its pinpoint stage (0.722105ms)
+✔ challenge input requires current-snapshot pinpoint authorization before entry (2.365042ms)
+✔ standalone resolution preserves assistance classification and repair kind (0.243097ms)
+✔ receipt outcomes and challenge evidence cannot contradict their embedded baseline (0.900377ms)
+✔ self-check projections identify their immutable source and bound attempt numbers (0.321564ms)
+✔ worker requests retain root-to-target history and a distinct unit digest (1.803968ms)
+✔ assisted projections bind source evidence without accepting unearned geometric clues (0.435513ms)
+✔ human requests keep rules paths separate from bounded model context (0.818953ms)
+✔ NEXT_MOVE capture permits a one-ply decision in each assistance mode (0.509324ms)
+✔ QUESTION capture records a NO line without certifying the answer or requiring a replacement (8.005209ms)
+✔ task index, brief statuses and acceptance dependency graph agree (3.661244ms)
+✔ selected decisions, operational proposals and unverified gates stay distinct (0.57115ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.660035

@@ -1,0 +1,64 @@
+{
+  "itemId": "sample-strategy-band-01",
+  "pool": "TRAINING",
+  "skill": "STRATEGY",
+  "theme": "material-imbalance",
+  "depth": "DECISION",
+  "truthSourceType": "KEYED_ANSWER",
+  "defaultReviewPolicy": "IMMEDIATE",
+  "interaction": "SINGLE",
+  "answerKind": "CLOSED_ANSWER",
+  "difficultyBand": 1,
+  "reviewForm": "EXACT_POSITION",
+  "mustKnow": false,
+  "drill": "QUESTION",
+  "position": {
+    "positionId": "sample-strategy-band-01-pos",
+    "rootFen": "4k3/8/8/8/8/8/3Q4/4K3 w - - 0 1",
+    "history": {
+      "startFen": "4k3/8/8/8/8/8/3Q4/4K3 w - - 0 1",
+      "moves": [],
+      "completeness": "PARTIAL"
+    }
+  },
+  "prompt": {
+    "question": "Assess the static balance of this endgame.",
+    "closedAnswer": {
+      "type": "BAND",
+      "options": []
+    },
+    "reasons": [],
+    "freeTextReason": false
+  },
+  "truth": {
+    "kind": "KEYED_ANSWER",
+    "answer": {
+      "type": "BAND",
+      "band": "WHITE_BETTER"
+    },
+    "verification": {
+      "verificationId": "kv-sample-band-01",
+      "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "depth": 12,
+      "marginCp": 100,
+      "readings": []
+    },
+    "explanation": "White holds an extra queen against a bare king."
+  },
+  "explanation": "A decisive material advantage puts White clearly better.",
+  "source": {
+    "sourceId": "c2gm-synthetic-strategy",
+    "rightsTag": "CLEARED",
+    "locator": "Cleared strategy seed",
+    "reference": "OWNER-CLEARED-2026-01"
+  },
+  "readings": {
+    "authorKey": { "band": "WHITE_BETTER" },
+    "independent": {
+      "route": "SELF_REKEY",
+      "initialDate": "2026-11-01",
+      "rekeyDate": "2026-11-15",
+      "key": { "band": "WHITE_BETTER" }
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "measuredAt": "2026-11-19T11:04:13.546Z",
+  "sourceRevision": "84bd7fc38ed2941f3947ae4ba851ab86c2bf873b",
+  "toolchain": {
+    "node": "v24.22.0",
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  },
+  "host": {
+    "platform": "linux",
+    "kernel": "7.2.13-100.fc43.x86_64",
+    "architecture": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "logicalCpus": 20,
+    "memoryGiB": 15
+  },
+  "postgresImage": "postgres@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+  "apiBuild": "debug",
+  "burstsPerCell": 5,
+  "cells": [
+    {
+      "acceptanceMs": {
+        "max": 25.084291,
+        "p50": 20.328954,
+        "p95": 25.084291,
+        "p99": 25.084291
+      },
+      "admissionCountStatement": {
+        "calls": 5,
+        "maxMs": 0.040685,
+        "totalMs": 0.128212
+      },
+      "admissionLockStatement": {
+        "calls": 5,
+        "maxMs": 0.0076359999999999996,
+        "totalMs": 0.028183
+      },
+      "clients": 1,
+      "commitSamples": 5,
+      "fixtureAuditMs": 66.611752,
+      "fixturePlanSealMs": 23.182057999999998,
+      "planUnits": 10,
+      "workBoundCountStatement": {
+        "calls": 9,
+        "maxMs": 0.015854,
+        "totalMs": 0.091911
+      }
+    },
+    {
+      "acceptanceMs": {
+        "max": 93.498653,
+        "p50": 36.838165,
+        "p95": 72.135457,
+        "p99": 93.498653
+      },
+      "admissionCountStatement": {
+        "calls": 40,
+        "maxMs": 0.127173,
+        "totalMs": 2.3880139999999996
+      },
+      "admissionLockStatement": {
+        "calls": 40,
+        "maxMs": 59.223638,
+        "totalMs": 846.8484300000001
+      },
+      "clients": 8,
+      "commitSamples": 40,
+      "fixtureAuditMs": 65.95438,
+      "fixturePlanSealMs": 45.037857,
+      "planUnits": 10,
+      "workBoundCountStatement": {
+        "calls": 9,
+        "maxMs": 0.024417,
+        "totalMs": 0.14648399999999998
+      }
+    },
+    {
+      "acceptanceMs": {
+        "max": 201.792977,
+        "p50": 84.104337,
+        "p95": 161.081226,
+        "p99": 192.58092499999998
+      },
+      "admissionCountStatement": {
+        "calls": 160,
+        "maxMs": 0.38126000000000004,
+        "totalMs": 19.73026400000001
+      },
+      "admissionLockStatement": {
+        "calls": 160,
+        "maxMs": 173.762324,
+        "totalMs": 11252.616665
+      },
+      "clients": 32,
+      "commitSamples": 160,
+      "fixtureAuditMs": 70.303375,
+      "fixturePlanSealMs": 24.724026,
+      "planUnits": 10,
+      "workBoundCountStatement": {
+        "calls": 9,
+        "maxMs": 0.024083999999999998,
+        "totalMs": 0.120193
+      }
+    },
+    {
+      "acceptanceMs": {
+        "max": 36.58078,
+        "p50": 30.497100999999997,
+        "p95": 36.58078,
+        "p99": 36.58078
+      },
+      "admissionCountStatement": {
+        "calls": 5,
+        "maxMs": 0.099747,
+        "totalMs": 0.39261700000000005
+      },
+      "admissionLockStatement": {
+        "calls": 5,
+        "maxMs": 0.00593,
+        "totalMs": 0.022899
+      },
+      "clients": 1,
+      "commitSamples": 5,
+      "fixtureAuditMs": 2074.0787530000002,
+      "fixturePlanSealMs": 457.760667,
+      "planUnits": 1000,
+      "workBoundCountStatement": {
+        "calls": 999,
+        "maxMs": 0.149215,
+        "totalMs": 68.12244299999999
+      }
+    },
+    {
+      "acceptanceMs": {
+        "max": 94.237304,
+        "p50": 35.331010000000006,
+        "p95": 72.374802,
+        "p99": 94.237304
+      },
+      "admissionCountStatement": {
+        "calls": 40,
+        "maxMs": 0.230668,
+        "totalMs": 3.5360540000000005
+      },
+      "admissionLockStatement": {
+        "calls": 40,
+        "maxMs": 58.218478999999995,
+        "totalMs": 697.783677
+      },
+      "clients": 8,
+      "commitSamples": 40,
+      "fixtureAuditMs": 1727.679139,
+      "fixturePlanSealMs": 416.29209299999997,
+      "planUnits": 1000,
+      "workBoundCountStatement": {
+        "calls": 999,
+        "maxMs": 0.14819200000000002,
+        "totalMs": 69.798914
+      }
+    },
+    {
+      "acceptanceMs": {
+        "max": 206.024562,
+        "p50": 91.957604,
+        "p95": 172.654694,
+        "p99": 198.134437
+      },
+      "admissionCountStatement": {
+        "calls": 160,
+        "maxMs": 0.409134,
+        "totalMs": 19.369268000000005
+      },
+      "admissionLockStatement": {
+        "calls": 160,
+        "maxMs": 171.537195,
+        "totalMs": 11009.781799
+      },
+      "clients": 32,
+      "commitSamples": 160,
+      "fixtureAuditMs": 1610.564388,
+      "fixturePlanSealMs": 444.919016,
+      "planUnits": 1000,
+      "workBoundCountStatement": {
+        "calls": 999,
+        "maxMs": 0.16419,
+        "totalMs": 68.95996799999996
+      }
+    },
+    {
+      "acceptanceMs": {
+        "max": 152.315943,
+        "p50": 97.969975,
+        "p95": 152.315943,
+        "p99": 152.315943
+      },
+      "admissionCountStatement": {
+        "calls": 5,
+        "maxMs": 0.081777,
+        "totalMs": 0.34201
+      },
+      "admissionLockStatement": {
+        "calls": 5,
+        "maxMs": 0.003052,
+        "totalMs": 0.012683
+      },
+      "clients": 1,
+      "commitSamples": 5,
+      "fixtureAuditMs": 46431.458941000004,
+      "fixturePlanSealMs": 25699.017937,
+      "planUnits": 16000,
+      "workBoundCountStatement": {
+        "calls": 15999,
+        "maxMs": 3.4609660000000004,
+        "totalMs": 20379.893456000038
+      }
+    },
+    {
+      "acceptanceMs": {
+        "max": 364.97224,
+        "p50": 202.472715,
+        "p95": 327.107814,
+        "p99": 364.97224
+      },
+      "admissionCountStatement": {
+        "calls": 40,
+        "maxMs": 0.073544,
+        "totalMs": 1.716497
+      },
+      "admissionLockStatement": {
+        "calls": 40,
+        "maxMs": 185.21157599999998,
+        "totalMs": 2973.6820959999995
+      },
+      "clients": 8,
+      "commitSamples": 40,
+      "fixtureAuditMs": 47690.4773,
+      "fixturePlanSealMs": 28023.413052,
+      "planUnits": 16000,
+      "workBoundCountStatement": {
+        "calls": 15999,
+        "maxMs": 3.870525,
+        "totalMs": 22263.890085999938
+      }
+    },
+    {
+      "acceptanceMs": {
+        "max": 1428.0826470000002,
+        "p50": 750.950277,
+        "p95": 1226.74928,
+        "p99": 1387.185432
+      },
+      "admissionCountStatement": {
+        "calls": 160,
+        "maxMs": 0.225794,
+        "totalMs": 20.955241999999988
+      },
+      "admissionLockStatement": {
+        "calls": 160,
+        "maxMs": 1079.821451,
+        "totalMs": 75380.072481
+      },
+      "clients": 32,
+      "commitSamples": 160,
+      "fixtureAuditMs": 51089.574284,
+      "fixturePlanSealMs": 29617.728410000003,
+      "planUnits": 16000,
+      "workBoundCountStatement": {
+        "calls": 15999,
+        "maxMs": 3.7540210000000003,
+        "totalMs": 22158.404025999953
+      }
+    }
+  ],
+  "fixtureWorkerCount": 1,
+  "maxPendingGlobal": 64,
+  "postgresMemoryLimitMiB": 768,
+  "postgresVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "validationParallelism": 32,
+  "warmupBurstsPerCell": 1
+}

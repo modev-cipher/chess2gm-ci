@@ -1,0 +1,145 @@
+{
+  "checkedOn": "2026-10-20",
+  "scope": "RESEARCH_ONLY_NOT_APPLICATION_IMPLEMENTATION",
+  "host": {
+    "os": "Linux",
+    "rustc": "1.98.0",
+    "cargo": "1.98.0",
+    "installedTargets": [
+      "aarch64-linux-android",
+      "armv7-linux-androideabi",
+      "i686-linux-android",
+      "x86_64-linux-android",
+      "x86_64-unknown-linux-gnu"
+    ],
+    "wasmTargetInstalled": false,
+    "iOSToolchainAvailable": false
+  },
+  "nativeProbe": {
+    "command": "cargo run --locked --manifest-path /tmp/chess2gm-stack-review-20261020/probe/Cargo.toml -j 2",
+    "exitCode": 0,
+    "fixturesPerLibrary": 11,
+    "libraries": [
+      "cozy-chess 0.3.4",
+      "shakmaty 0.30.2"
+    ],
+    "initialCompileCorrection": "ts-rs 12.0.1 TS::decl requires a Config argument; repaired after inspecting resolved source"
+  },
+  "androidCheck": {
+    "command": "cargo check --locked --manifest-path /tmp/chess2gm-stack-review-20261020/probe/Cargo.toml --target aarch64-linux-android -j 2",
+    "exitCode": 0,
+    "scope": "Rust target type-check only; not mobile app linking, packaging or device execution"
+  },
+  "crateObservations": {
+    "shakmaty": {
+      "observedStable": "0.30.2",
+      "release": {
+        "num": "0.30.2",
+        "license": "GPL-3.0-or-later",
+        "rust_version": "1.97",
+        "checksum": "d465a6a07031a8c60d92dc9b656cc8f59f8c1640493576d5d88f898883b4bd67"
+      }
+    },
+    "pgn-reader": {
+      "observedStable": "0.29.1",
+      "release": {
+        "num": "0.29.1",
+        "license": "GPL-3.0-or-later",
+        "rust_version": "1.97",
+        "checksum": "50e9c8c7d9654b31768477ec2712b9e40682ad1dd323db2867dfeefa94651c6a"
+      }
+    },
+    "cozy": {
+      "observedStable": "0.3.4",
+      "release": {
+        "num": "0.3.4",
+        "license": "MIT",
+        "rust_version": null,
+        "checksum": "27029a361056fc4f85ee27c02c8b3d219be061cb5ee95392541d4d5fc8aaff68"
+      }
+    }
+  },
+  "maiaWeights": {
+    "url": "https://huggingface.co/api/models/UofTCSSLab/Maia3-5M",
+    "revision": "b6559de2398d7140b985f28fd2c19fb5e47ddabe",
+    "cardData": {
+      "language": [
+        "en"
+      ],
+      "tags": [
+        "chess",
+        "maia",
+        "maia3",
+        "chessformer",
+        "move-prediction",
+        "human-ai",
+        "interpretability"
+      ]
+    },
+    "modelCardLicenseFieldPresent": false
+  },
+  "localSources": {
+    "/home/medo/torkiv-labs/txtCaster-backend/Cargo.toml": {
+      "sha256": "75d9c030ba80764f7acb9ca19ed00d103d92fde48d004f388de1b8d96224ab21",
+      "bytes": 892
+    },
+    "/home/medo/torkiv-labs/txtCaster-backend/Cargo.lock": {
+      "sha256": "b139f47bf2275503875216394ff21e77db2ef5f415ee501a82137af9d70f3d23",
+      "bytes": 64305
+    },
+    "/home/medo/torkiv-labs/txtCaster-backend/crates/gateway/src/main.rs": {
+      "sha256": "e11d7dde7c91c6cc66eed23f70e693c2ddec77dc3c36283b199b1b301f27e982",
+      "bytes": 90
+    },
+    "/home/medo/torkiv-labs/txtCaster-backend/crates/queue/src/lib.rs": {
+      "sha256": "86961b0185ab32f36e8d5d29c32cde385766c839a70a8fe82740eaca7dd1a100",
+      "bytes": 48
+    },
+    "/home/medo/torkiv-labs/txtCaster-mobile/README.md": {
+      "sha256": "ec2cc2f306cb57dc40661905a0e1849e2b9dc5c8fd44f77819b13d951f567922",
+      "bytes": 4037
+    },
+    "/home/medo/torkiv-labs/txtCaster-mobile/src-tauri/Cargo.toml": {
+      "sha256": "f74af792d9761f662fa27d480c2510722d46c9a92c47e91db84052499cff7d69",
+      "bytes": 1397
+    },
+    "/home/medo/torkiv-labs/txtCaster-mobile/src-tauri/Cargo.lock": {
+      "sha256": "902092fef3b3e217e4836368fb6dc88769ee4475d824b1941683da4c211db4c0",
+      "bytes": 116118
+    },
+    "/home/medo/torkiv-labs/txtCaster-mobile/src-tauri/tauri.conf.json": {
+      "sha256": "efcf9b68d32e07aa9177fae8270d8ad31f7c3b0747f1a8423244915277b3b9a8",
+      "bytes": 946
+    },
+    "/home/medo/torkiv-labs/txtCaster-mobile/src-tauri/src/lib.rs": {
+      "sha256": "e13631cdef012a013880c6a95215ee0dcde6d016172f599b758d763b0b8d09c2",
+      "bytes": 44392
+    },
+    "/home/medo/torkiv-labs/txtCaster-mobile/docs/design/native-holds/device-evidence-20260831-findings.md": {
+      "sha256": "6f2d4e64d1f0522612146111b78f68db18f5bc2b5ea93af3839e5b6ff681bb5a",
+      "bytes": 3896
+    }
+  },
+  "unrun": [
+    "browser/WASM compilation and execution",
+    "iOS build/link/device",
+    "Tauri Android app build/device",
+    "Stockfish integration",
+    "Maia integration or parity",
+    "PGN parser execution",
+    "pedagogical detector accuracy",
+    "backend load/recovery test",
+    "database transactions/queue tests"
+  ],
+  "jsonNumberProbe": {
+    "command": "node docs/references/stack-review-2026-10-20/probe/check-json-number.cjs",
+    "exitCode": 0
+  },
+  "researchArtifacts": {
+    "probe/Cargo.toml": "b2ea5399248b9f6128afd39d1f89c456336a20636a4b909bcf033aeb154a3e58",
+    "probe/Cargo.lock": "0ab8668c4b73ec5117ab08b4392881a26b0c90a2cef630335a19f44f154f0774",
+    "probe/fixtures.json": "7f2f93cf3b042c620ec0fa6d9e0876e63ff35bca4b613bd4bc46b2f1dd97318c",
+    "probe/check-json-number.cjs": "4fe8736278f9ee66793e6b3f75afa767af4063d3ed7d079745ba220be10a8311",
+    "probe/src/main.rs": "dc924424d1a43b183028d48f878497725ca8b3e89f9eee570aa399929b215e7e"
+  }
+}

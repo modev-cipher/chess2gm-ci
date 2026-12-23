@@ -1,0 +1,158 @@
+{
+  "reviewedHead": "1e7f7e8711c588238260ba4e8e9e9c2e2fe1e5d1",
+  "reviewedBase": "668fb7566fe9c0448dede541c0752828d2bd70fc",
+  "scope": "SOURCE_TRACE_AND_ISOLATED_LOGICAL_COUNTEREXAMPLES",
+  "node": "v24.15.0",
+  "taskCount": 207,
+  "changedReviewedFiles": [],
+  "missingEdges": [
+    {
+      "consumer": "T-011-02",
+      "producer": "T-010-01",
+      "artifact": "shared Facts type",
+      "producerIsDeclaredAncestor": false
+    },
+    {
+      "consumer": "T-028-07",
+      "producer": "T-028-06",
+      "artifact": "engine play-out opponent",
+      "producerIsDeclaredAncestor": false
+    },
+    {
+      "consumer": "T-037-07",
+      "producer": "T-037-06",
+      "artifact": "export registry",
+      "producerIsDeclaredAncestor": false
+    }
+  ],
+  "proposedEdgesAreAcyclic": true,
+  "exposureCounterexample": {
+    "historyA": [
+      {
+        "exposure": "FIRST",
+        "difficulty": 3,
+        "decision": "FULL"
+      },
+      {
+        "exposure": "REPEAT",
+        "difficulty": 3,
+        "decision": "NOT_YET"
+      }
+    ],
+    "historyB": [
+      {
+        "exposure": "FIRST",
+        "difficulty": 3,
+        "decision": "NOT_YET"
+      },
+      {
+        "exposure": "REPEAT",
+        "difficulty": 3,
+        "decision": "FULL"
+      }
+    ],
+    "sameFlatProjection": true,
+    "flatProjection": {
+      "decision_counts": {
+        "FULL": 1,
+        "NOT_YET": 1
+      },
+      "first_exposure_n": 1,
+      "repeat_n": 1,
+      "not_assessed_n": 0
+    },
+    "firstExposureSuccessesA": 1,
+    "firstExposureSuccessesB": 0
+  },
+  "difficultyCounterexample": {
+    "easyHistory": [
+      {
+        "exposure": "FIRST",
+        "difficulty": 1,
+        "decision": "FULL"
+      },
+      {
+        "exposure": "FIRST",
+        "difficulty": 1,
+        "decision": "NOT_YET"
+      }
+    ],
+    "hardHistory": [
+      {
+        "exposure": "FIRST",
+        "difficulty": 5,
+        "decision": "FULL"
+      },
+      {
+        "exposure": "FIRST",
+        "difficulty": 5,
+        "decision": "NOT_YET"
+      }
+    ],
+    "sameFlatProjection": true,
+    "flatProjection": {
+      "decision_counts": {
+        "FULL": 1,
+        "NOT_YET": 1
+      },
+      "first_exposure_n": 2,
+      "repeat_n": 0,
+      "not_assessed_n": 0
+    }
+  },
+  "lessonStepperCounterexample": {
+    "exampleRoot": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "contrastingRoot": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+    "registeredRootKeys": [
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
+      "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -"
+    ],
+    "displayedPositions": [
+      {
+        "move": "e4",
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "positionKey": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -",
+        "registeredByRootOnlyModel": false
+      },
+      {
+        "move": "e5",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "positionKey": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -",
+        "registeredByRootOnlyModel": false
+      },
+      {
+        "move": "Nf3",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+        "positionKey": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -",
+        "registeredByRootOnlyModel": false
+      }
+    ],
+    "interpretation": "Root-only registration misses legal intermediate boards; this does not execute a future SQL trigger."
+  },
+  "applicationChecksRun": false,
+  "postgresChecksRun": false,
+  "engineChecksRun": false,
+  "deviceChecksRun": false,
+  "sourceHashes": {
+    "docs/PRODUCT_DECISIONS.md": "6d249400defef7fc283d8c81fb6e1147a85373ef66cf265a7b3578c93e01dc5b",
+    "docs/EXERCISE_MODEL.md": "430d7fb44677b5ac36608bf53a6268b215822477dac6f0c5136ad6efe8a53214",
+    "docs/GRADING_AND_TELEMETRY.md": "7824f6f43fe22ad979be2d814d61276227ad774b5997e536b3ba397b44fd787b",
+    "docs/MEASUREMENT_AND_PROGRESS.md": "1676560e04a13e20fe9b294b2b25ed3e680286fc56c99b966b6cbec25675628b",
+    "docs/execution/slices/README.md": "3dc44d23305145d237afaa40ab942b4ebb8ae4b4e46d853b9cfaad0447451f3a",
+    "docs/execution/slices/T-002.md": "dc6dcbabe979844640cb97512ddf2b44feb44914ab2d097075158b7dec8095d0",
+    "docs/execution/slices/T-010.md": "206499f74f0c108980269e5d962a9778f311fbfe8e1958c9f4f2f2e10a699db5",
+    "docs/execution/slices/T-011.md": "503590054e0c8dbcaa5ece4bdaccf5ed2c635315e1094d9857c04ae6a2e724ff",
+    "docs/execution/slices/T-015.md": "9bcaac1598a29e8bd7930ee64e04ac79232c16d12fbd9b07d36f7daa0a0fe369",
+    "docs/execution/slices/T-016.md": "188a171fd1d113ecf0de421ddec8960dd12db031c0efb8e0b5669d3186095cb1",
+    "docs/execution/slices/T-025.md": "2d40e6e1005ae660198343b45fed3a148da0226149a644003a4899824437b695",
+    "docs/execution/slices/T-026.md": "7f83717ae2c6273567e458541cd78b47fe7a66ce2434feaeb592daa328d0ea3c",
+    "docs/execution/slices/T-028.md": "54bb017d1814e1dfa43508ccde460a67026639b3097f6cc819c9861eb047eaa3",
+    "docs/execution/slices/T-029.md": "69bf6e1e3cb5ead69eb3dfac1ff679ee4148cd42b35caae46ddd192e41748329",
+    "docs/execution/slices/T-030.md": "b2dd3d52270aad43b5700375cb3fd8e3e1e0e32fe9087ad7dfaf34db68c88d7d",
+    "docs/execution/slices/T-031.md": "1c2413e3d4daaac3ca70898edb45643504f4f9f29368cf7528fb28a8684e2f65",
+    "docs/execution/slices/T-032.md": "b2c6461b056bed467ea2627b8c13c2d20c74f7152063a344a84207c7528270e4",
+    "docs/execution/slices/T-037.md": "57e51dd79f2759bea85c5c7ed4ee98d32165b2208b14474b4087241c2a238012",
+    "apps/api/migrations/0001_backend_core.sql": "c5c5f4d23693a13085d202307a07dd8a5f36c8ef8958ea8ef6dbf916c0ae3c33",
+    "docs/verification/consistency.test.cjs": "50d823c1e725b2a199bac0c402fc729a5af55730c3612ff52bb0114cfeba3f80"
+  }
+}

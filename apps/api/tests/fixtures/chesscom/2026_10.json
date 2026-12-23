@@ -1,0 +1,18 @@
+{
+  "games": [
+    {
+      "url": "https://www.chess.com/game/live/900000004",
+      "end_time": 1791216000,
+      "time_class": "blitz",
+      "rules": "chess",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.10.05\"]\n[White \"StubPlayer\"]\n[Black \"OpponentCC4\"]\n[Result \"1-0\"]\n[UTCDate \"2026.10.05\"]\n[UTCTime \"16:00:00\"]\n[WhiteElo \"1600\"]\n[BlackElo \"1580\"]\n[TimeControl \"300\"]\n[Link \"https://www.chess.com/game/live/900000004\"]\n\n1. e4 {[%clk 0:04:58]} 1... e5 {[%clk 0:04:57]} 2. Nf3 {[%clk 0:04:55]} 2... Nc6 {[%clk 0:04:54]} 1-0\n"
+    },
+    {
+      "url": "https://www.chess.com/game/live/900000003",
+      "end_time": 1791626400,
+      "time_class": "blitz",
+      "rules": "chess960",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.10.10\"]\n[White \"StubPlayer\"]\n[Black \"OpponentCC3\"]\n[Result \"1-0\"]\n[Variant \"Chess960\"]\n[SetUp \"1\"]\n[FEN \"bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w HFhf - 0 1\"]\n[UTCDate \"2026.10.10\"]\n[UTCTime \"10:00:00\"]\n[TimeControl \"180\"]\n[Link \"https://www.chess.com/game/live/900000003\"]\n\n1. d4 d5 1-0\n"
+    }
+  ]
+}

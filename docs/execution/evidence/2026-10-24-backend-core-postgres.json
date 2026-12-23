@@ -1,0 +1,9 @@
+{
+  "reviewDate": "2026-10-24",
+  "command": "DATABASE_URL=<temporary local PostgreSQL> cargo test --locked -p chess2gm-api --test health -- --ignored",
+  "serverVersion": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "exitCode": 0,
+  "scope": "SELECT 1 readiness only; no application migrations/transactions/jobs exist",
+  "initialHarnessAttempt": "An earlier socket-only readiness probe saw the image initialization server before its restart; the fixture was removed, then readiness was corrected to TCP and repeated. This was not an API failure.",
+  "temporaryContainerRemoved": true
+}
