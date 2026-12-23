@@ -1,0 +1,61 @@
+FROM rust:1.99.1-slim-bookworm@sha256:392f221964669402bf4ae133d2a46c3ae270f64734133f4b2703d40019235c1a AS builder
+
+WORKDIR /build
+
+COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
+COPY apps/api/Cargo.toml apps/api/build.rs apps/api/engine.lock.json ./apps/api/
+COPY apps/api/migrations ./apps/api/migrations
+COPY apps/api/src ./apps/api/src
+COPY packages/chess-domain/Cargo.toml ./packages/chess-domain/
+COPY packages/chess-domain/src ./packages/chess-domain/src
+COPY packages/contracts/Cargo.toml ./packages/contracts/
+COPY packages/contracts/rust ./packages/contracts/rust
+# Workspace Cargo.toml lists chess2gm-mobile as a member; copy its minimal manifest/source to satisfy --locked resolution.
+COPY apps/mobile/src-tauri/Cargo.toml apps/mobile/src-tauri/build.rs ./apps/mobile/src-tauri/
+COPY apps/mobile/src-tauri/src ./apps/mobile/src-tauri/src
+
+RUN cargo build --locked --release -p chess2gm-api \
+    --features chess2gm-domain/pgn \
+    --bin chess2gm-api \
+    --bin migrate \
+    --bin maintenance \
+    --bin items \
+    --bin sweep \
+    --bin progression \
+    --bin settings
+
+FROM debian:bookworm-slim@sha256:89752e4ca018819124905ecbc6990f385c0e2aab3b7cf7ccb104d7ad3fc5ab5b
+
+# libstdc++6 is required by the Linux x86-64 Stockfish 19 binary mounted read-only at runtime.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libstdc++6 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system --gid 10001 chess2gm \
+    && useradd --system --uid 10001 --gid chess2gm --home-dir /nonexistent --shell /usr/sbin/nologin chess2gm \
+    && mkdir -p /usr/local/lib/chess2gm \
+    && chown root:root /usr/local/lib/chess2gm
+
+COPY --from=builder /build/target/release/chess2gm-api /usr/local/bin/chess2gm-api
+COPY --from=builder /build/target/release/migrate /usr/local/bin/migrate
+COPY --from=builder /build/target/release/maintenance /usr/local/bin/maintenance
+COPY --from=builder /build/target/release/items /usr/local/bin/items
+COPY --from=builder /build/target/release/sweep /usr/local/bin/sweep
+COPY --from=builder /build/target/release/progression /usr/local/bin/progression
+COPY --from=builder /build/target/release/settings /usr/local/bin/settings
+
+RUN chmod 0755 \
+    /usr/local/bin/chess2gm-api \
+    /usr/local/bin/migrate \
+    /usr/local/bin/maintenance \
+    /usr/local/bin/items \
+    /usr/local/bin/sweep \
+    /usr/local/bin/progression \
+    /usr/local/bin/settings
+
+# Mount Stockfish 19 and its pinned sibling NNUE file read-only at /usr/local/lib/chess2gm/.
+# Never bake engine weights or secrets into this image.
+USER 10001:10001
+
+EXPOSE 3001
+
+CMD ["/usr/local/bin/chess2gm-api"]

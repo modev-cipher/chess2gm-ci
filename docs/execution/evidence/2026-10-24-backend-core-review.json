@@ -1,0 +1,66 @@
+{
+  "reviewDate": "2026-10-24",
+  "scope": "Backend implementation readiness; self-review, not release acceptance",
+  "runtimeChanges": false,
+  "normativeContractChanges": false,
+  "taskStatus": "T-001 foundation checks passed; T-002 and later training implementation not started",
+  "applicationVerification": {
+    "command": "npm run verify",
+    "node": "24.22.0",
+    "npm": "11.19.1",
+    "rustc": "1.99.1",
+    "exitCode": 0,
+    "boundaryTests": 3,
+    "rustTestsPassed": 7,
+    "databaseTestIgnoredInOrdinaryRun": true,
+    "chromiumTests": 4,
+    "scope": "Current foundation only; formatting, boundaries, drift, types, clippy, tests, production frontend build and browser/WASM"
+  },
+  "separatePostgresEvidence": "2026-10-24-backend-core-postgres.json",
+  "contractEvidence": "2026-10-24-backend-core-contract-probes.json",
+  "chessEvidence": "2026-10-24-backend-core-chess-probes.json",
+  "sourceHashes": {
+    "Cargo.toml": "9c880bfa061bf9c95cd7809f32936bc11979c164427dd14d48837521402b5465",
+    "Cargo.lock": "9fad6f8353e328ea4e4288e519ee0f008742a085c5169099bb1e78e6bb4f93c9",
+    "package.json": "7ae0f4bbed830e3dff61a9d61884ff973a7e41c3f98f8f37fabac205f19b5bea",
+    "package-lock.json": "a10ed8bda643d0dd2d6337ebd279db80dd4a677b35f7f519ad0fad62abd39475",
+    "apps/api/src/lib.rs": "314bb2c8fce82369c2fb222f7996924b4692af934c0126cc7db75296457e2db8",
+    "apps/api/src/main.rs": "9ee3f34d5a79457ebbdb4784ed96505faa2b90f003c16e14a3f8ee8bc26c1e42",
+    "apps/api/tests/health.rs": "5d58592d8802ffb7ac2a7d7fd28d2b2278a181557b19d3eaba0b875d6e072ffd",
+    "packages/chess-domain/src/lib.rs": "b0834349dd8e0686164a869b4efd38054983af080ccf2ae33c4365f3bec7fd85",
+    "packages/chess-domain/src/pgn.rs": "1690fa31dae2e7a854ab120b2b7112dfc8d8335f38bbed2dbbafc7df5258b3c7",
+    "packages/contracts/rust/lib.rs": "2ab1df368f8b4339fadfd4c588542bf3a5535228599d30ef5fd08a79792a3d29",
+    "docs/PRODUCT_DECISIONS.md": "f29b75e829d7a8b5b9da36660df3c56023954e6d9c8a08413a9d4b0029241b1d",
+    "docs/specification/contracts.ts": "c091cd5cfcff73ffbd3647c8a321e9a2bdb1f2b2bb11bf71cca67cc7d87fd9e2",
+    "docs/STATE_MACHINES.md": "75191ae322e27a21eed5378f0770d60bdae8bfebe4116d7c4ba7537e7931a124",
+    "docs/ENGINE_AND_AUDIT_SPEC.md": "b6525164a78973750ca762a3d8bc48caf8afc4d0eee961480076cb6724213b85",
+    "docs/DATA_MODEL_AND_PERSISTENCE.md": "354876be2f4ce591f02d4e3c5e3b0ede0633335b86ebbd259dea65df7e09258d",
+    "docs/GRADING_AND_TELEMETRY.md": "9edecce3832bb06e9e3ba93a6299fc9be7bc3efba1789ad2b024af994d580efc",
+    "docs/BACKEND_CORE_READINESS_REVIEW.md": "cabf478a785eea00439102c49239baead443ba91f558eaf6c68c24822933a5a2"
+  },
+  "unrun": [
+    "Application submission/migration/transaction/authorization integration: not implemented",
+    "Durable job/reclaim/cancel/reconnect integration: not implemented",
+    "Pinned Stockfish/Maia adapters and inference",
+    "Detector accuracy, calibrated rubrics and real curriculum acceptance",
+    "Native mobile storage, linking, devices and lifecycle",
+    "Production load, restore/rollback, rights clearance and teaching effectiveness"
+  ],
+  "documentationVerification": {
+    "checkedOn": "2026-10-24",
+    "toolchain": {
+      "node": "v24.22.0",
+      "typescript": "5.7.3",
+      "zod": "3.24.4",
+      "chess": "1.4.0"
+    },
+    "scope": "DOCUMENTATION_CONTRACT_AND_SYNTHETIC_FIXTURES_ONLY",
+    "documents": 65,
+    "relativeLinks": 646,
+    "referenceHashes": 67,
+    "examples": 10,
+    "requirements": 28,
+    "fixtures": 25,
+    "exitCode": 0
+  }
+}

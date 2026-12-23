@@ -1,0 +1,85 @@
+{
+  "stockfish": {
+    "requested": "18.0.0",
+    "exists": true,
+    "metadata": {
+      "version": "18.0.0",
+      "license": "GPL",
+      "repository": {
+        "url": "git://github.com/nmrugg/stockfish.js.git",
+        "type": "git"
+      }
+    }
+  },
+  "maia3-js": {
+    "requested": "0.1.4",
+    "exists": false,
+    "metadata": null,
+    "available_versions": [
+      "0.1.0",
+      "0.2.0"
+    ],
+    "latest_metadata": {
+      "version": "0.2.0",
+      "license": "MIT",
+      "repository": null,
+      "dependencies": {
+        "chess.js": "^1.0.0-beta.8"
+      }
+    }
+  },
+  "chess.js": {
+    "requested": "1.4.0",
+    "exists": true,
+    "metadata": {
+      "version": "1.4.0",
+      "license": "BSD-2-Clause",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jhlywa/chess.js.git"
+      }
+    }
+  },
+  "zod": {
+    "requested": "3.24.4",
+    "exists": true,
+    "metadata": {
+      "version": "3.24.4",
+      "license": "MIT",
+      "repository": {
+        "url": "git+https://github.com/colinhacks/zod.git",
+        "type": "git"
+      }
+    }
+  },
+  "typescript": {
+    "requested": "5.7.3",
+    "exists": true,
+    "metadata": {
+      "version": "5.7.3",
+      "license": "Apache-2.0",
+      "repository": {
+        "url": "git+https://github.com/microsoft/TypeScript.git",
+        "type": "git"
+      }
+    }
+  },
+  "maia3-weight-card": {
+    "id": "UofTCSSLab/Maia3-5M",
+    "sha": "b6559de2398d7140b985f28fd2c19fb5e47ddabe",
+    "cardData": {
+      "language": [
+        "en"
+      ],
+      "tags": [
+        "chess",
+        "maia",
+        "maia3",
+        "chessformer",
+        "move-prediction",
+        "human-ai",
+        "interpretability"
+      ]
+    }
+  }
+}

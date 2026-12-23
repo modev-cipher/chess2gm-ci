@@ -1,0 +1,52 @@
+✔ v2 preserves the valid capture baseline and closes question/numeric/width gaps (8.404405ms)
+✔ sound first attempts with evaluation-bar assistance have an explicit assisted outcome (1.407645ms)
+✔ later re-audits cannot replace the original audit or duplicate identities (1.414829ms)
+✔ verified sparring resolves faults without rewriting the submitted tree (1.758851ms)
+✔ give-up does not require inventing a completed audit (1.427647ms)
+✔ assistance provenance cannot be added after resolution or to an incompatible drill (0.920146ms)
+✔ wire parsing rejects invalid Unicode and prototype-sensitive keys (0.925108ms)
+✔ a run cannot change its frozen position, drill, history or evaluator between attempts (1.581238ms)
+✔ grade and import numeric boundaries reject non-finite or unsafe values (0.392177ms)
+✔ challenge evidence requires a complete source audit and cannot resolve an older snapshot (0.476599ms)
+✔ give-up before committing records no invented cognitive attempt (0.254984ms)
+✔ worker completion is fenced, correlated and semantically closed (0.528101ms)
+✔ assessment work can complete without fabricating an objective score (0.288036ms)
+✔ V2 receipt projections support precommit give-up and keep self-check non-spoiling (0.595433ms)
+✔ policy distributions and normalized import metadata preserve real semantics (0.480103ms)
+✔ the same snapshot corpus is accepted/rejected and hashed across runtimes (14.653712ms)
+✔ authored rubric slots bound defense, alternative and bonus credit independently (1.249903ms)
+✔ newer cognitive work and analytic reprocessing cannot be bypassed at resolution (1.929879ms)
+✔ standalone resolution rejects invented no-attempt success and mismatched verification (0.257874ms)
+✔ clues and challenges require a completed canonical source at authorization time (0.859911ms)
+✖ sparring receipt includes the current canonical assessment being repaired (4.430338ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.325706
+
+✖ failing tests:
+
+test at docs/verification/backend-core.test.cjs:588:1
+✖ sparring receipt includes the current canonical assessment being repaired (4.430338ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(S.ReceiptViewV2Schema.safeParse(receipt).success)
+  
+      at TestContext.<anonymous> (/home/medo/torkiv-labs/chess2gm/docs/verification/backend-core.test.cjs:596:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

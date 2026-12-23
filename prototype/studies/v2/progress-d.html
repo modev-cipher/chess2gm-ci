@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progress · specimen D</title>
+<script>try { const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studies/v2/lit.css">
+<style>
+/* Specimen D: visually rich, cognitively simple.
+   Rules: every visual carries its own labels and its conclusion; familiar forms only (line, bar, before/after, real boards);
+   one message per block; detail sits one click away, never on the main surface. */
+.pd { --gap: 20px; max-width: 1240px; margin: 0 auto; padding: 32px var(--gap) 72px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 12px; }
+.span12 { grid-column: 1 / -1; } .span7 { grid-column: span 7; } .span5 { grid-column: span 5; }
+.pagehead { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 16px; margin-bottom: 12px; }
+.pagehead p { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.pagehead h1 { font-size: 40px; font-weight: 800; }
+.pagehead .seg { margin-left: auto; }
+.pagehead .seg .mg { width: 22px; height: 22px; }
+.sec-t { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; margin: 30px 0 4px; }
+.sec-t h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.sec-t span { font-size: 13px; color: var(--ink-3); }
+.card { display: grid; gap: 18px; align-content: start; }
+.ch { display: flex; align-items: center; gap: 10px; }
+.ch h3 { font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.ch .more { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--ink-3); background: none; border: 0; cursor: pointer; padding: 4px 0; }
+.ch .more:hover { color: var(--ink); }
+.ch .more svg { width: 14px; height: 14px; transition: transform 160ms var(--ease); }
+.card.open .ch .more svg { transform: rotate(90deg); }
+.extra { display: none; padding-top: 16px; border-top: 1px solid var(--line); }
+.card.open .extra { display: grid; gap: 12px; }
+.big { font: 500 44px/1 var(--mono); letter-spacing: -0.03em; color: var(--ink); }
+.big small { font-size: 18px; color: var(--ink-3); margin-left: 4px; letter-spacing: 0; }
+.say { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.say b { color: var(--ink); }
+.up.bad { color: var(--error); background: var(--error-wash); }
+.up.flat { color: var(--ink-3); background: var(--raised-2); }
+
+/* Hero: the period in one sentence, beside the goal as a chart that needs no legend. */
+.hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; padding: 32px; align-items: stretch; }
+.hero-l { display: grid; gap: 22px; align-content: space-between; }
+.hero h2 { font-size: 28px; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; }
+.hero h2 em { font-style: normal; color: var(--you-ink); }
+.verd { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.verd li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.verd li b { display: block; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+.verd .ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; }
+.verd .ic svg { width: 16px; height: 16px; }
+.verd .ok .ic { background: var(--ok-wash); color: var(--ok); } .verd .ok b { color: var(--ok); }
+.verd .bad .ic { background: var(--error-wash); color: var(--error); } .verd .bad b { color: var(--error); }
+.next { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 18px; border-radius: var(--r-3); background: var(--raised-2); border: 1px solid var(--line); }
+.next div { flex: 1; display: grid; gap: 2px; }
+.next b { font-size: 14px; } .next span { font-size: 12px; color: var(--ink-3); }
+.next .go { height: 42px; padding: 0 18px; font-size: 14px; }
+.goal-v { display: grid; gap: 10px; align-content: start; padding-left: 36px; border-left: 1px solid var(--line); }
+.goal-v .k { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.goal-v .k svg { width: 16px; height: 16px; color: var(--you); }
+.goal-v .nums { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.goal-v .nums .to { font: 500 22px var(--mono); color: var(--ink-3); }
+.goal-v .nums em { font: 500 44px/1 var(--mono); font-style: normal; letter-spacing: -0.03em; color: var(--you-ink); }
+svg.ch1 { width: 100%; height: auto; overflow: visible; margin-top: 6px; }
+.ch1 .grid { stroke: var(--line); }
+.ch1 .goal { stroke: var(--you); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.ch1 .ln { fill: none; stroke: var(--you); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.ch1 .area { fill: url(#gfill); }
+.ch1 .pt { fill: var(--raised); stroke: var(--you); stroke-width: 2; }
+.ch1 .now { fill: var(--you); }
+.ch1 .t { font: 500 11px var(--mono); fill: var(--ink-3); }
+.ch1 .tl { font: 600 12px var(--ui); fill: var(--ink-2); }
+.ch1 .ty { font: 600 12px var(--ui); fill: var(--you-ink); }
+.ch1 .gap { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 2 4; }
+
+/* How you calculate: your typical tree then and now, plus three figures that each carry a small trend line. */
+.calc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; padding: 28px; }
+.then-now { display: flex; align-items: flex-end; justify-content: center; gap: 28px; padding: 8px 0 0; }
+.then-now figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.then-now .tree { height: 168px; width: auto; }
+.then-now .past .tree .br.m, .then-now .past .tree .n.m { stroke: var(--ink-3); }
+.then-now .past .tree .lf.m { fill: var(--ink-3); }
+.then-now figcaption { display: grid; justify-items: center; gap: 2px; font-size: 12px; color: var(--ink-3); }
+.then-now figcaption b { font: 600 13px var(--ui); color: var(--ink-2); }
+.then-now .now figcaption b { color: var(--you-ink); }
+.then-now .arrow { align-self: center; color: var(--ink-3); margin-bottom: 40px; }
+.then-now .arrow svg { width: 22px; height: 22px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-content: start; }
+.kpi { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-content: start; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.kpi:nth-child(odd) { padding-right: 20px; border-right: 1px solid var(--line); }
+.kpi:nth-child(even) { padding-left: 20px; }
+.kpi:nth-last-child(-n+2) { border-bottom: 0; }
+.kpi .l { grid-column: 1 / -1; font-size: 13px; color: var(--ink-3); }
+.kpi .v { font: 500 30px/1 var(--mono); letter-spacing: -0.03em; }
+.kpi .v small { font-size: 14px; color: var(--ink-3); margin-left: 3px; letter-spacing: 0; }
+.kpi .sp { width: 96px; height: 30px; overflow: visible; align-self: end; }
+.sp .ln { fill: none; stroke: var(--you); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sp .ln.flat { stroke: var(--ink-3); }
+.sp .end { fill: var(--you); } .sp .end.flat { fill: var(--ink-3); }
+.kpi .kn { grid-column: 1 / -1; font-size: 12px; color: var(--ink-3); }
+
+/* What to work on: each pattern shown on one of your own positions, with a plain before/after count. */
+.work { gap: 0; padding: 8px 24px; }
+.work .ch { padding: 16px 0 6px; }
+.mist { display: grid; grid-template-columns: 96px minmax(0, 1fr) 150px auto; gap: 20px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+.mist .board { width: 96px; padding: 5%; border-radius: var(--r-2); }
+.mist .t b { display: block; font-size: 16px; margin-bottom: 4px; }
+.mist .t span { font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+.ba { display: grid; gap: 6px; }
+.ba div { display: grid; grid-template-columns: 52px 1fr 20px; align-items: center; gap: 8px; font-size: 11px; color: var(--ink-3); }
+.ba i { height: 8px; border-radius: 4px; background: var(--line-2); }
+.ba .r i { background: var(--you); }
+.ba .r.bad i { background: var(--error); }
+.ba b { font: 500 13px var(--mono); color: var(--ink); text-align: right; }
+.mist .btn { white-space: nowrap; }
+
+/* Level: one line, its range shaded, the conclusion written on it. */
+.lvl .big { font-size: 40px; }
+svg.ch2 { width: 100%; height: auto; overflow: visible; }
+.ch2 .band { fill: var(--you-wash); }
+.ch2 .ln { fill: none; stroke: var(--you); stroke-width: 2.5; stroke-linejoin: round; }
+.ch2 .grid { stroke: var(--line); }
+.ch2 .t { font: 500 11px var(--mono); fill: var(--ink-3); }
+.ch2 .now { fill: var(--you); }
+
+/* What sticks: one square per position, like a row of board squares. Filled means it held. */
+.squares { display: grid; gap: 14px; }
+.sq-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; }
+.sq-row .l { font-size: 14px; color: var(--ink-2); }
+.sq-row .l b { display: block; font-size: 15px; color: var(--ink); }
+.sq-row .n { font: 500 22px var(--mono); color: var(--ink); text-align: right; }
+.sq-row .n small { font-size: 13px; color: var(--ink-3); }
+.cells { grid-column: 1 / -1; display: flex; gap: 4px; }
+.cells i { width: 26px; height: 26px; border-radius: 4px; background: var(--sq-d); opacity: 0.28; }
+.cells i:nth-child(even) { background: var(--sq-l); }
+.cells i.on { opacity: 1; background: var(--you); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+
+/* Knowing when you're right: three bars, labelled where they are. */
+.conf { display: grid; gap: 12px; }
+.conf div { display: grid; grid-template-columns: 82px 1fr 64px; gap: 12px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.conf .bar { height: 12px; border-radius: 6px; background: var(--raised-2); overflow: hidden; }
+.conf .bar i { display: block; height: 100%; border-radius: 6px; background: var(--you); }
+.conf .bar.dim i { background: var(--line-2); }
+.conf b { font: 500 13px var(--mono); color: var(--ink); text-align: right; }
+
+/* Consistency: a quiet strip, apart from the learning sections. */
+.cons { grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 20px 24px; }
+.cons .fl { display: flex; align-items: center; gap: 12px; }
+.cons .fl span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--you-wash); color: var(--you-ink); }
+.cons .fl svg { width: 20px; height: 20px; }
+.cons .fl b { display: block; font-size: 18px; font-weight: 800; }
+.cons .fl small { font-size: 12px; color: var(--ink-3); }
+.wbars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; }
+.wbars div { display: grid; gap: 6px; justify-items: center; }
+.wbars i { width: 100%; height: 10px; border-radius: 5px; background: var(--line); }
+.wbars .met i { background: var(--you); }
+.wbars .now i { background: linear-gradient(90deg, var(--you) var(--p), var(--line) var(--p)); }
+.wbars span { font: 500 11px var(--mono); color: var(--ink-3); }
+.wbars .now span { color: var(--you-ink); font-weight: 600; }
+.cons .side { font-size: 13px; color: var(--ink-3); text-align: right; }
+.cons .side b { display: block; color: var(--ink); font-size: 14px; }
+
+.tb { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tb th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 0 0 6px; }
+.tb td { padding: 7px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.tb td + td, .tb th + th { text-align: right; font-family: var(--mono); }
+.foot { grid-column: 1 / -1; margin-top: 24px; font-size: 12px; color: var(--ink-3); }
+
+@media (max-width: 1023px) {
+  .span7, .span5 { grid-column: 1 / -1; }
+  .hero, .calc { grid-template-columns: 1fr; }
+  .goal-v { padding-left: 0; border-left: 0; padding-top: 24px; border-top: 1px solid var(--line); }
+}
+@media (max-width: 700px) {
+  .pd { padding: 18px 12px 64px; }
+  .pagehead { flex-wrap: wrap; } .pagehead h1 { font-size: 32px; }
+  .sec-t { flex-direction: column; gap: 2px; margin-top: 22px; }
+  .wbars { gap: 5px; } .wbars div:not(.now):not(:first-child) span { visibility: hidden; } .wbars span { white-space: nowrap; }
+  .pagehead .seg { margin-left: 0; width: 100%; } .pagehead .seg a { flex: 1; justify-content: center; padding: 0 6px; }
+  .hero { padding: 22px; } .hero h2 { font-size: 22px; }
+  .next { flex-wrap: wrap; } .next .go { width: 100%; }
+  .calc { padding: 22px; }
+  .kpis { grid-template-columns: 1fr; }
+  .kpi:nth-child(odd) { padding-right: 0; border-right: 0; } .kpi:nth-child(even) { padding-left: 0; }
+  .kpi:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .work { padding: 4px 16px; }
+  .mist { grid-template-columns: 72px 1fr; gap: 12px 14px; }
+  .mist .board { width: 72px; }
+  .mist .ba, .mist .btn { grid-column: 1 / -1; }
+  .cons { grid-template-columns: 1fr; gap: 16px; }
+  .cons .side { text-align: left; }
+  .cells i { width: 22px; height: 22px; }
+  .appbar { grid-template-columns: auto 1fr auto; padding: 0 12px; } .appbar .nav { justify-content: center; } .nav a { padding: 8px; font-size: 13px; } .wordmark span { display: none; }
+}
+</style>
+</head>
+<body class="lamp">
+<div id="root"></div>
+<script type="module">
+import { I, appbar, board, modeGlyph, MODE, tree, mock, params } from './studies/v2/kit.js';
+
+const q = params();
+const theme = q.get('theme') ?? 'dark';
+const open = q.get('open');
+const CH = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>';
+const more = (label = 'Details') => `<button class="more" type="button">${label}${CH}</button>`;
+
+// Goal: rating readings, a dashed goal line, labels sitting on the chart itself.
+function goalChart() {
+  const pts = [1664, 1671, 1668, 1685, 1693, 1701, 1712], lbl = ['Sep 7', '', 'Sep 21', '', 'Oct 5', '', 'Now'];
+  const W = 620, H = 210, L = 8, R = 560, lo = 1640, hi = 1900;
+  const x = (i) => L + (i * (R - L)) / (pts.length - 1), y = (v) => H - 28 - ((v - lo) / (hi - lo)) * (H - 52);
+  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join(' ');
+  return `<svg class="ch1" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rapid rating rose from 1664 in early September to 1712 now. The goal is 1900.">
+    <defs><linearGradient id="gfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--you)" stop-opacity=".22"/><stop offset="1" stop-color="var(--you)" stop-opacity="0"/></linearGradient></defs>
+    ${[1700, 1800].map((v) => `<line class="grid" x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}"/><text class="t" x="${W}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+    <line class="goal" x1="${L}" x2="${R}" y1="${y(hi)}" y2="${y(hi)}"/><text class="ty" x="${W}" y="${y(hi) + 4}" text-anchor="end">Goal 1900</text>
+    <path class="area" d="${d} L${R} ${H - 28} L${L} ${H - 28} Z"/><path class="ln" d="${d}"/>
+    ${pts.slice(0, -1).map((v, i) => `<circle class="pt" cx="${x(i)}" cy="${y(v)}" r="3.5"/>`).join('')}
+    <line class="gap" x1="${R}" x2="${R}" y1="${y(1712) - 12}" y2="${y(hi) + 6}"/><text class="tl" x="${R - 10}" y="${(y(1712) + y(hi)) / 2 + 4}" text-anchor="end">188 to go</text>
+    <circle class="now" cx="${R}" cy="${y(1712)}" r="7"/><text class="ty" x="${R - 12}" y="${y(1712) + 22}" text-anchor="end">1712 now</text>
+    ${lbl.map((l, i) => (l ? `<text class="t" x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === lbl.length - 1 ? 'end' : 'middle'}">${l}</text>` : '')).join('')}</svg>`;
+}
+const spark = (vals, flat = false) => {
+  const W = 96, H = 30, lo = Math.min(...vals), hi = Math.max(...vals);
+  const x = (i) => (i * W) / (vals.length - 1), y = (v) => H - 3 - ((v - lo) / Math.max(1e-9, hi - lo)) * (H - 6);
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="ln ${flat ? 'flat' : ''}" d="${vals.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${flat ? H / 2 : y(v)}`).join(' ')}"/><circle class="end ${flat ? 'flat' : ''}" cx="${W}" cy="${flat ? H / 2 : y(vals.at(-1))}" r="3"/></svg>`;
+};
+function levelChart() {
+  const r = [1307, 1330, 1352, 1368, 1391, 1404], b = [180, 168, 150, 140, 130, 122], W = 420, H = 150, lo = 1100, hi = 1600;
+  const x = (i) => (i * (W - 50)) / (r.length - 1), y = (v) => H - 22 - ((v - lo) / (hi - lo)) * (H - 34);
+  const d = r.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join(' ');
+  const band = `${r.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v + b[i])}`).join(' ')} ${r.map((v, i) => [i, v]).reverse().map(([i, v]) => `L${x(i)} ${y(v - b[i])}`).join(' ')} Z`;
+  return `<svg class="ch2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated level rose from about 1307 to 1404; the likely range narrowed from plus or minus 180 to 122.">
+    ${[1200, 1400].map((v) => `<line class="grid" x1="0" x2="${W - 50}" y1="${y(v)}" y2="${y(v)}"/><text class="t" x="${W}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+    <path class="band" d="${band}"/><path class="ln" d="${d}"/><circle class="now" cx="${x(r.length - 1)}" cy="${y(r.at(-1))}" r="5"/>
+    <text class="t" x="0" y="${H - 4}">Sep 14</text><text class="t" x="${W - 50}" y="${H - 4}" text-anchor="end">Now</text></svg>`;
+}
+const ba = (a, b) => { const m = Math.max(a, b, 1); return `<div class="ba" aria-label="${a} before, ${b} recently">
+  <div><span>before</span><i style="width:${(a / m) * 100}%"></i><b>${a}</b></div>
+  <div class="r ${b > a ? 'bad' : ''}"><span>recent</span><i style="width:${(b / m) * 100}%"></i><b>${b}</b></div></div>`; };
+const cells = (n, of) => `<span class="cells" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+const isOpen = (id) => (open === id || open === 'all' ? 'open' : '');
+
+const MISTAKES = [
+  ['7K/8/k1P5/7p/8/8/8/8 w - - 0 1', 'Stopping too early', 'Your line ended while a check or capture was still on the board.', 7, 6, 'Drill this'],
+  ['8/8/1KP5/3r4/8/8/8/k7 w - - 0 1', 'Missing their best reply', 'The line assumed a weaker answer. All three were defensive positions.', 1, 3, 'Drill this'],
+  ['1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1', 'Right line, wrong verdict', 'Calculated correctly, then judged the final position wrongly.', 3, 2, 'See positions'],
+];
+
+document.getElementById('root').innerHTML = `${appbar('Progress')}
+<main class="pd">
+  <header class="pagehead"><div><p>Last 6 weeks · each mode on its own</p><h1>Progress</h1></div>
+    <nav class="seg" aria-label="Mode">${Object.entries(MODE).map(([k, m]) => `<a href="#" ${k === 'standard' ? 'aria-current="page"' : ''}>${modeGlyph(k, 22)}${m.name}</a>`).join('')}</nav></header>
+
+  <section class="card span12 hero" aria-label="Summary and goal">
+    <div class="hero-l">
+      <h2>You’re calculating <em>deeper than in September</em>, but some lines still stop too early.</h2>
+      <ul class="verd">
+        <li class="ok"><span class="ic">${I.depth}</span><span><b>Improving</b>Lines are 2.4 moves longer and you try more first moves.</span></li>
+        <li class="bad"><span class="ic">${I.target}</span><span><b>Holding you back</b>Ending a line while a check or capture is still possible.</span></li>
+      </ul>
+      <div class="next"><div><b>Next: finish every forcing line</b><span>10-minute drill · built from your last receipts</span></div><button class="go">${I.play}Start</button></div>
+    </div>
+    <div class="goal-v">
+      <span class="k">${I.star}Your goal · Rapid on Lichess</span>
+      <div class="nums"><span class="big">1712</span><span class="to">→</span><em>1900</em><span class="up">▲ 48 in six weeks</span></div>
+      ${goalChart()}
+    </div>
+  </section>
+
+  <div class="sec-t"><h2>How you calculate</h2><span>from the analysis trees you submit</span></div>
+  <section class="card span12 calc ${isOpen('calc')}" aria-label="How you calculate">
+    <div>
+      <div class="ch"><h3>Your typical tree</h3></div>
+      <div class="then-now" role="img" aria-label="Typical tree in September: one line, three moves deep. Now: three first moves, the main line six moves deep with side lines.">
+        <figure class="past">${tree([{ d: 3, m: 1 }], { u: 26, g: 22, r: 5 })}<figcaption><b>September</b>1 line · 3 moves</figcaption></figure>
+        <span class="arrow">${I.next}</span>
+        <figure class="now">${tree([{ d: 6, m: 1, side: [[3, 2]] }, { d: 3, side: [[1, 2]] }, { d: 2 }], { u: 26, g: 22, r: 5 })}<figcaption><b>Now</b>3 first moves · 6 deep</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <div class="ch"><h3>This month</h3>${more('Week by week')}</div>
+      <div class="kpis">
+        <div class="kpi"><span class="l">Moves deep</span><span class="v">5.2</span>${spark([2.8, 3.1, 3.6, 4.0, 4.6, 5.2])}<span class="up">▲ 2.4</span></div>
+        <div class="kpi"><span class="l">First moves tried</span><span class="v">2.5</span>${spark([1.4, 1.6, 1.9, 2.1, 2.3, 2.5])}<span class="up">▲ 1.1</span></div>
+        <div class="kpi"><span class="l">Side lines checked</span><span class="v">1.2</span>${spark([0.4, 0.5, 0.7, 0.9, 1.0, 1.2])}<span class="up">▲ 0.8</span></div>
+        <div class="kpi"><span class="l">Solved on the first try</span><span class="v">35<small>%</small></span>${spark([33, 31, 36, 34, 37, 35], true)}<span class="up flat">steady</span><span class="kn">while positions got harder</span></div>
+      </div>
+      <div class="extra"><table class="tb"><tr><th>Week of</th><th>Moves deep</th><th>First moves</th><th>Side lines</th><th>First try</th></tr>
+        ${[['Sep 14', 2.8, 1.4, 0.4, '33%'], ['Sep 21', 3.1, 1.6, 0.5, '31%'], ['Sep 28', 3.6, 1.9, 0.7, '36%'], ['Oct 5', 4.0, 2.1, 0.9, '34%'], ['Oct 12', 4.6, 2.3, 1.0, '37%'], ['This week', 5.2, 2.5, 1.2, '35%']].map((r) => `<tr>${r.map((c) => `<td>${typeof c === 'number' ? c.toFixed(1) : c}</td>`).join('')}</tr>`).join('')}</table></div>
+    </div>
+  </section>
+
+  <div class="sec-t"><h2>What to work on</h2><span>patterns from your receipts · last 19 positions against the 19 before</span></div>
+  <section class="card span7 work" aria-label="What to work on">
+    ${MISTAKES.map(([fen, t, s, a, b, cta]) => `<div class="mist">${board(fen, { coords: false, label: `Example position: ${t}` })}<div class="t"><b>${t}</b><span>${s}</span></div>${ba(a, b)}<button class="btn sm">${cta}</button></div>`).join('')}
+  </section>
+  <section class="card span5 lvl ${isOpen('level')}" aria-label="Estimated level">
+    <div class="ch"><h3>Estimated level</h3>${more('How it’s worked out')}</div>
+    <div class="nums" style="display:flex;align-items:baseline;gap:12px"><span class="big">1404<small>±122</small></span><span class="up">▲ 97</span></div>
+    ${levelChart()}
+    <p class="say">The shaded range narrows as you play. It accounts for <b>how hard each position was</b>.</p>
+    <div class="extra"><p class="say">A provisional model of your calculation level in Standard mode, not a chess rating. It updates after each first attempt.</p></div>
+  </section>
+
+  <div class="sec-t"><h2>What sticks</h2><span>positions that came back later</span></div>
+  <section class="card span7 ${isOpen('sticks')}" aria-label="What sticks">
+    <div class="ch"><h3>Solved stays solved?</h3>${more()}</div>
+    <div class="squares">
+      <div class="sq-row"><span class="l"><b>The same position, days later</b>Each square is a review; filled means it held.</span><span class="n">3<small>/9</small></span>${cells(3, 9)}</div>
+      <div class="sq-row"><span class="l"><b>A related position you hadn’t seen</b>The idea, on a new board.</span><span class="n">3<small>/5</small></span>${cells(3, 5)}</div>
+    </div>
+    <div class="extra"><p class="say">Reviews come back after 1, 3, 7 and 21 days. <b>5 are waiting</b> now. Positions that keep holding move to long-term review, about every two months.</p></div>
+  </section>
+  <section class="card span5" aria-label="Knowing when you're right">
+    <div class="ch"><h3>When you feel sure</h3></div>
+    <div class="conf">
+      <div><span>“Sure”</span><span class="bar"><i style="width:27%"></i></span><b>4 of 15</b></div>
+      <div><span>“Fairly”</span><span class="bar dim"><i style="width:36%"></i></span><b>5 of 14</b></div>
+      <div><span>“Not sure”</span><span class="bar dim"><i style="width:33%"></i></span><b>3 of 9</b></div>
+    </div>
+    <p class="say">Lines you feel sure about hold <b>no more often</b> than the rest. One more look at their best reply is worth it.</p>
+  </section>
+
+  <div class="sec-t"><h2>Consistency</h2><span>showing up · kept apart from your learning</span></div>
+  <section class="card span12 cons" aria-label="Consistency">
+    <div class="fl"><span>${I.flame}</span><div><b>2 weeks in a row</b><small>longest 3 weeks</small></div></div>
+    <div class="wbars" role="img" aria-label="Weeks: 6 of the last 7 reached 3 training days. This week 2 of 3 so far.">
+      ${[['Sep 7', 'met'], ['Sep 14', 'met'], ['Sep 21', 'met'], ['Sep 28', ''], ['Oct 5', 'met'], ['Oct 12', 'met'], ['This week', 'now']].map(([l, c]) => `<div class="${c}" style="--p:66%"><i></i><span>${l}</span></div>`).join('')}
+    </div>
+    <div class="side"><b>2 of 3 days this week</b>one more completes it</div>
+  </section>
+
+  <p class="foot">Specimen with sample data. Every rate shows its count; small samples show counts instead of percentages.</p>
+</main>
+${mock([[[`studies/v2/progress-d.html?theme=${theme}`, 'Default', !open], [`studies/v2/progress-d.html?theme=${theme}&open=all`, 'Details open', open === 'all']],
+  [[`studies/v2/progress-d.html?theme=${theme === 'dark' ? 'light' : 'dark'}${open ? `&open=${open}` : ''}`, theme === 'dark' ? 'Light' : 'Dark', false]]])}`;
+document.querySelectorAll('.more').forEach((b) => b.addEventListener('click', () => b.closest('.card').classList.toggle('open')));
+</script>
+</body>
+</html>

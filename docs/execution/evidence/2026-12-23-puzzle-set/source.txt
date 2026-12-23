@@ -1,0 +1,6 @@
+url: https://database.lichess.org/lichess_db_puzzle.csv.zst
+downloaded-utc: 2026-12-23T14:50:15Z
+content-length: 311006374
+last-modified: Tue, 01 Dec 2026 20:55:29 GMT
+etag: "6b0f3441-128994a6"
+sha256: 5ca83388981ff2f480ebc2e18f532bef820ec89312ec0583cd5c19a9d52ef12a

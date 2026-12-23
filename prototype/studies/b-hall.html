@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study B · Quiet Hall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board-base.css">
+<style>
+:root {
+  --room: #0d1015;
+  --lamp: #1b2028;
+  --ink: #e9e6df;
+  --ink-2: #a9aab0;
+  --ink-3: #6f737c;
+  --line: #262b34;
+  --amber: #f0c36a;
+  --amber-wash: rgba(240, 195, 106, .12);
+  --sq-l: #e2cfae;
+  --sq-d: #a77e57;
+  --frame: #3a2a1d;
+  --arrow: rgba(240, 195, 106, .75);
+  --ui: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --coord-font: var(--mono);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  -webkit-font-smoothing: antialiased;
+  background: radial-gradient(ellipse 55% 75% at 38% 52%, var(--lamp), var(--room) 70%) fixed, var(--room);
+  min-height: 100dvh;
+}
+button { font: inherit; color: inherit; }
+.top { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; font-size: 13px; color: var(--ink-3); z-index: 2; }
+.top .mark { color: var(--ink-2); font-weight: 700; letter-spacing: -.02em; font-size: 15px; }
+.top .meta { display: flex; gap: 20px; font-family: var(--mono); }
+.top .meta b { color: var(--ink); font-weight: 500; }
+main {
+  --rail: clamp(300px, 26vw, 380px);
+  --board-size: min(calc(100dvh - 190px), calc(100vw - var(--rail) - 180px));
+  display: grid;
+  grid-template-columns: auto var(--rail);
+  gap: 64px;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 64px 32px 40px;
+}
+.stage { display: grid; gap: 18px; justify-items: center; }
+.frame { padding: calc(var(--board-size) * .034); background: linear-gradient(145deg, #4a3626, var(--frame)); border-radius: 6px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.04) inset, 0 1px 0 rgba(255,255,255,.08) inset; position: relative; }
+.frame .fl, .frame .rk { position: absolute; font: 500 calc(var(--board-size) * .018) var(--mono); color: rgba(233, 210, 170, .55); }
+.bd-sq.trace::after { content: ''; position: absolute; inset: 0; background: rgba(240, 195, 106, .28); }
+.caption { text-align: center; max-width: var(--board-size); }
+.caption .line { font-size: 19px; letter-spacing: -.01em; color: var(--ink); }
+.caption .line .n { color: var(--ink-3); font-family: var(--mono); font-size: 15px; margin: 0 2px 0 6px; }
+.caption .line .mv.cur { color: var(--amber); }
+.caption .sub { font: 12px var(--mono); color: var(--ink-3); margin-top: 4px; letter-spacing: .04em; }
+
+.rail { display: grid; gap: 28px; align-content: center; }
+.rail h2 { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.lanes { display: grid; gap: 2px; }
+.lane { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; padding: 12px 14px 12px 12px; border-radius: 10px; align-items: baseline; }
+.lane:hover { background: rgba(255,255,255,.03); }
+.lane.on { background: var(--amber-wash); }
+.lane .k { font: 500 13px var(--mono); color: var(--ink-3); }
+.lane.on .k { color: var(--amber); }
+.lane .mvs { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+.lane .mvs .first { color: var(--ink); font-weight: 600; font-size: 17px; margin-right: 4px; }
+.lane .mvs .n { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin: 0 1px 0 4px; }
+.lane .mvs .cur { color: var(--amber); }
+.lane .ev { font: 500 15px var(--mono); color: var(--ink); }
+.lane .ev.empty { color: var(--ink-3); }
+.lane .note { grid-column: 2; font-size: 12px; color: var(--ink-3); }
+.declare { display: flex; gap: 4px; }
+.declare button { flex: 1; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.02); font: 500 15px var(--mono); cursor: pointer; color: var(--ink-2); }
+.declare button:hover { border-color: var(--amber); color: var(--amber); }
+.acts { display: flex; gap: 18px; font-size: 13px; color: var(--ink-2); }
+.acts button { background: none; border: 0; padding: 0; cursor: pointer; border-bottom: 1px solid var(--line); }
+.commit { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); }
+.commit span { font-size: 13px; color: var(--ink-3); }
+.commit span b { color: var(--ink); font-weight: 600; }
+.commit button { height: 48px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--amber); color: #1a1408; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 8px 24px -10px rgba(240,195,106,.6); }
+
+@media (max-width: 900px) {
+  body { background: var(--room); }
+  .top { position: static; padding: 12px 14px; }
+  main { grid-template-columns: 1fr; gap: 20px; padding: 0 0 100px; --board-size: calc(100vw - 20px); min-height: 0; }
+  .frame { padding: 10px 0; border-radius: 0; width: 100vw; display: grid; justify-items: center; box-shadow: none; }
+  .frame .fl, .frame .rk { display: none; }
+  .caption .line { font-size: 16px; }
+  .rail { padding: 0 14px; }
+  .commit { position: fixed; inset: auto 0 0 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: var(--room); }
+}
+</style>
+</head>
+<body>
+<header class="top"><span class="mark">chess2gm</span><span class="meta"><span>Position <b>2</b>/4</span><span>Standard</span><span><b>07:42</b></span><span>Esc · pause</span></span></header>
+<main>
+  <section class="stage">
+    <div class="frame" id="frame"><div id="board"></div></div>
+    <div class="caption">
+      <div class="line" id="cap"></div>
+      <div class="sub">IN YOUR HEAD · WHITE TO MOVE · 6 PLIES DEEP</div>
+    </div>
+  </section>
+  <aside class="rail">
+    <div>
+      <h2>Candidates</h2>
+      <div class="lanes" id="lanes"></div>
+    </div>
+    <div>
+      <h2>Evaluate this position</h2>
+      <div class="declare"><button title="White winning">+−</button><button title="White better">±</button><button title="Equal">=</button><button title="Black better">∓</button><button title="Black winning">−+</button><button title="Unclear">∞</button></div>
+    </div>
+    <div class="acts"><button>Branch here</button><button>Checkpoint</button><button>Delete move</button><button>Notes</button></div>
+    <div class="commit"><span>Commit <b>13.Rxd7</b></span><button>Commit analysis</button></div>
+  </aside>
+</main>
+<script type="module">
+import { renderBoard, STUDY, lineTokens, figurine, EVAL_GLYPH } from './shared.js';
+renderBoard(document.getElementById('board'), STUDY.fen, { coords: 'none', marks: { b5: 'trace', d7: 'trace' }, arrows: [{ from: 'b5', to: 'd7' }] });
+const fr = document.getElementById('frame');
+'abcdefgh'.split('').forEach((f, i) => { fr.insertAdjacentHTML('beforeend', `<span class="fl" style="left:calc(var(--board-size)*.034 + ${i + 0.5} * var(--board-size)/8);bottom:calc(var(--board-size)*.004);transform:translateX(-50%)">${f}</span>`); });
+for (let r = 0; r < 8; r++) fr.insertAdjacentHTML('beforeend', `<span class="rk" style="top:calc(var(--board-size)*.034 + ${r + 0.5} * var(--board-size)/8);left:calc(var(--board-size)*.011);transform:translateY(-50%)">${8 - r}</span>`);
+const tokens = (c, cur) => lineTokens(c).map((t, i) => `${t.color === 'w' ? `<span class="n">${t.num}.</span>` : i === 0 ? `<span class="n">${t.num}…</span>` : ''}<span class="mv${i === 0 ? ' first' : ''}${cur && i === c.moves.length - 1 ? ' cur' : ''}">${figurine(t.san, t.color)}</span>`).join(' ');
+document.getElementById('cap').innerHTML = tokens(STUDY.candidates[0], true);
+document.getElementById('lanes').innerHTML = STUDY.candidates.map(c => `<div class="lane${c.current ? ' on' : ''}"><span class="k">${c.id}</span><span class="mvs">${tokens(c, c.current)}</span><span class="ev${c.eval ? '' : ' empty'}">${c.eval ? EVAL_GLYPH[c.eval] : '—'}</span>${c.note ? `<span class="note">${c.note}</span>` : ''}</div>`).join('');
+</script>
+</body>
+</html>

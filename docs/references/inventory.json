@@ -1,0 +1,341 @@
+{
+  "checkedOn": "2026-10-18",
+  "scope": "Presence, hashes, headings and structured identifiers indexed; no claim of a fresh primary-source audit of all pages/videos.",
+  "files": [
+    {
+      "path": "books/100 Endgame Patterns You Must Know.pdf",
+      "bytes": 20507747,
+      "sha256": "eb07cf65eb2f94f0befcffe0af391810ae4f0707a94bf82ab24471757329c551"
+    },
+    {
+      "path": "books/100 Endgames you must know.pdf",
+      "bytes": 14849984,
+      "sha256": "a0e638765b65f5ddc14bb34c252eb7faaead2b633edb73af5446a5e035a5b66b"
+    },
+    {
+      "path": "books/Bobby Fischer Teaches Chess.pdf",
+      "bytes": 17911721,
+      "sha256": "912899a591d3a67ef6352acd029537e2dbdadf27104d825b0206c071e7c6f261"
+    },
+    {
+      "path": "books/Botvinnik's Best Games_ Volume 3_ 1957-1970.pdf",
+      "bytes": 51587141,
+      "sha256": "597703a61af9c693d4d8577f7e2d175c39704552f9052e459770e24880c37bd0"
+    },
+    {
+      "path": "books/Dvoretsky's Analytical Manual.pdf",
+      "bytes": 21678111,
+      "sha256": "e3af327bfe77e12b62b2195af16e880452d8c26883084e6a9530360c609ea935"
+    },
+    {
+      "path": "books/Dvoretsky's Endgame Manual.pdf",
+      "bytes": 7427334,
+      "sha256": "87dc42e279f7cd918755769340057dba189ab66ee714c9f0ecaeff67d8f9179a"
+    },
+    {
+      "path": "books/Dynamic Decision Making in Chess.pdf",
+      "bytes": 52072714,
+      "sha256": "2ee0ed04044e334cb1600d3be32b0feeb68d4cfc93367343ae639f204bac308e"
+    },
+    {
+      "path": "books/Endgame Strategy.pdf",
+      "bytes": 44121119,
+      "sha256": "6382c825737d1f8dce846d59816fe2f8d76f03af678af019601f4a4a3a3e8271"
+    },
+    {
+      "path": "books/Excelling at Chess Calculation.pdf",
+      "bytes": 71422704,
+      "sha256": "5a2f3133077068d1d42e52410e63c7a3dae665a6467bf843db1e34756ecedcc8"
+    },
+    {
+      "path": "books/Grandmaster Preparation - Positional Play.pdf",
+      "bytes": 7799915,
+      "sha256": "eb5e3c4a4c0216515f2760ec8d69ff399318caca62704bd70000b84e5b0356e1"
+    },
+    {
+      "path": "books/Grandmaster Preparation - Strategic Play.pdf",
+      "bytes": 11814916,
+      "sha256": "2526c483c228ea2ed17ede9ccaf8ab3837e61a0656be8e215727c03dd3943bf0"
+    },
+    {
+      "path": "books/Grandmaster Preparation_ Calculation.pdf",
+      "bytes": 6355187,
+      "sha256": "df7824fee5d6a23450c363df95ef55e82e3c7b9540409b40439ae4673a741b2d"
+    },
+    {
+      "path": "books/Grandmaster Training Camp 1 - Calculation.pdf",
+      "bytes": 76137127,
+      "sha256": "51f88b80aa5a0e7e7cd663f2f4a281bebd4849d025a83fc2ec860db59c4336b6"
+    },
+    {
+      "path": "books/How to Play Chess Endgames.pdf",
+      "bytes": 15463963,
+      "sha256": "cf34303b0928c112ef961cbdeddc6e1ff775284fa4984b6ef34c08542eb8ecc9"
+    },
+    {
+      "path": "books/Improve Your Chess Now.pdf",
+      "bytes": 15362893,
+      "sha256": "c41691be908b12de246c0d0e092c64233e2f610ea96cd18cc69d9078fd444992"
+    },
+    {
+      "path": "books/Improve your chess calculations.pdf",
+      "bytes": 30055341,
+      "sha256": "d9f0257bb7a6109775739a02220fc144388d319b1a781f16ad797f9c4691fe32"
+    },
+    {
+      "path": "books/Move First, Think Later_ Sense and Nonsense in Improving.pdf",
+      "bytes": 10744336,
+      "sha256": "1443cfdfc10136b163c3ab6a38321d5f949e5bd30a838746cce860fe07fa7c0a"
+    },
+    {
+      "path": "books/My 60 Memorable Games.pdf",
+      "bytes": 8116179,
+      "sha256": "61fb464386302ea4e1f04c2a7bbf3e9439a01e65ab1eae9d9a7bd2def83a5627"
+    },
+    {
+      "path": "books/On the Origin of Good Moves.pdf",
+      "bytes": 20017312,
+      "sha256": "4efb9f6730fb3d5d07b32d9c8a9a2d693eb12c835eb70858a8f1e83b7c0751f8"
+    },
+    {
+      "path": "books/Perfect Your Chess.pdf",
+      "bytes": 12203260,
+      "sha256": "b2e5dc3c740565c9cb2980d911d9e0aa67e5bae7befc25a309aa42de7999bb54"
+    },
+    {
+      "path": "books/Positional Decision Making in Chess.pdf",
+      "bytes": 25471653,
+      "sha256": "5ee5102e9c1fdd9aea82879e6c3db0fe0d0eb5310fc83a98eabcbce37e99a611"
+    },
+    {
+      "path": "books/Recognizing your opponent’s resources _ developing.pdf",
+      "bytes": 11988566,
+      "sha256": "a35f5f98ddc58a601cfaeaae34255af9857a9288a4cefb9e641ce48a401c377d"
+    },
+    {
+      "path": "books/Small Steps to Giant Improvements- Master Pawn Play in Chess.pdf",
+      "bytes": 14887441,
+      "sha256": "5d275732b7b49f60d8698f753601e710512918b30012c4d5cf591b9f7fece114"
+    },
+    {
+      "path": "books/The Life and Games of Mikhail Tal.pdf",
+      "bytes": 48383468,
+      "sha256": "32245c4c4019ea3c198fafd43677ef12adec5d7693a9c2c77fe9aa913877ba54"
+    },
+    {
+      "path": "books/Van Perlo's Endgame Tactics.pdf",
+      "bytes": 26041221,
+      "sha256": "311ed361f26010f4b16fa1777f69c278319436728f1cb586ce11c7106c750e04"
+    },
+    {
+      "path": "books/Zurich International Chess Tournament, 1953.pdf",
+      "bytes": 8682470,
+      "sha256": "4748ea69bb3cb5ac611e44e135dae7df4a870c7931011fba47a20045a4423ff6"
+    },
+    {
+      "path": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+      "bytes": 47567,
+      "sha256": "c28fbbcc6ad6b0dfe4df8eda03f11f2353f5a13fde2a73bcdef953a51d1dabcc"
+    },
+    {
+      "path": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+      "bytes": 65339,
+      "sha256": "dd650940232ff47f2746ac59a37e75c793af2c0254e76ab8b8e70d1069226ce1"
+    },
+    {
+      "path": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+      "bytes": 97960,
+      "sha256": "631fa910cd236db75ec08aa6a4c96d0c3f68dc27edaa91d91b3fe65a757942b7"
+    },
+    {
+      "path": "books-extractors/dvoretsky_pedagogical_rule_specifications.md",
+      "bytes": 41842,
+      "sha256": "99fc9b15d795478849584833cd0fe29bb2f27d1442e4cef5c16b6b3f05ad9c28"
+    },
+    {
+      "path": "books-extractors/fischer_calculation_discipline_pedagogical_rule_specifications.md",
+      "bytes": 28844,
+      "sha256": "637d983499d4950ece450c4bb8b04bd66ed4c63e6b5db4072bc5a33027b9dd20"
+    },
+    {
+      "path": "books-extractors/hendriks_design_and_coaching_rules.md",
+      "bytes": 29567,
+      "sha256": "0802d5ffe94867446dd4f2e9d303c4ab21a6d0e6b4c67a12dd45d609e840c8cf"
+    },
+    {
+      "path": "books-extractors/kasparov_and_botvinnik_pedagogical_rule_specifications.md",
+      "bytes": 50152,
+      "sha256": "6300d782b04f13ba6f9739ecd56aa2340589880fbd7827d7c172ac7b30943277"
+    },
+    {
+      "path": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+      "bytes": 23624,
+      "sha256": "257aaca2f0102c8e622607ceecc01b5920191fb20ef135a285ee01c8596229fe"
+    },
+    {
+      "path": "books-extractors/pedagogical_rule_specifications.md",
+      "bytes": 37544,
+      "sha256": "36de98eb316a9d473b18e146a131a395f3a27209c6ecbf3864751d5696e75445"
+    },
+    {
+      "path": "books-extractors/pedagogical_rule_specifications_gelfand_excerpts.md",
+      "bytes": 30665,
+      "sha256": "0095563105c3abbadd95db1e94e9019b5149fbca36103fa5d7e3cf0a1422b5e8"
+    },
+    {
+      "path": "books-extractors/pedagogical_rule_specifications_gm_jacob_aagaard.md",
+      "bytes": 39267,
+      "sha256": "3ac3c9e6d78064e01a52fa3455743354ecb3245f850d5c5d5489a79c2a920381"
+    },
+    {
+      "path": "books-extractors/pedagogical_rule_specifications_gm_jonathan_tisdall.md",
+      "bytes": 23471,
+      "sha256": "9930baea2f90498466abe161f5f4918305b6e2496f07ce2747983200784eb053"
+    },
+    {
+      "path": "books-extractors/pedagogical_rule_specifications_gm_rb_ramesh.md",
+      "bytes": 35133,
+      "sha256": "2a134304abb95c168128d3f662a6e17f915e629e808ba6e470f67fce2d99ec54"
+    },
+    {
+      "path": "books-extractors/pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md",
+      "bytes": 32094,
+      "sha256": "566cd33300fdc7d80d90944fab2cbf9ca6a09f238505136ef81379b4054eabb1"
+    },
+    {
+      "path": "books-extractors/perfect_your_chess_drill_mode_specifications.md",
+      "bytes": 33251,
+      "sha256": "61925afb77c28b86abb6b774191e109dc810909da36f37d2018ba4741cd3304c"
+    },
+    {
+      "path": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+      "bytes": 27262,
+      "sha256": "b327371466e8fc4d36c9b214658d0d4b27426054dc9aa135ef481b318f525e5f"
+    },
+    {
+      "path": "books-extractors/shankland_pedagogical_rule_specifications.md",
+      "bytes": 97499,
+      "sha256": "ed1cc48c4e5ef2f4a9801c3315179eaa2a3169c5e8b4e6fa2d8bae6faf1111eb"
+    },
+    {
+      "path": "books-extractors/shereshevsky_endgame_strategy_analysis_and_pedagogicalrulespec_json.md",
+      "bytes": 38724,
+      "sha256": "1385a84c061dd6e7869698cf919539baff95571c27c3fa6a9a397bff42823ec2"
+    },
+    {
+      "path": "books-extractors/skinnerian_mechanics_state_audit_extraction.md",
+      "bytes": 20810,
+      "sha256": "d6dd876b3e2c0de45bb93c6d036889b6286f8da142e5ea90d605673ab7090f79"
+    },
+    {
+      "path": "books-extractors/yusupov_pedagogical_specifications_comp_2_comp_5.md",
+      "bytes": 32918,
+      "sha256": "86df7a22125e149044f29b69efca82685e0f9fbc5fb46e73dc924863d1310eff"
+    },
+    {
+      "path": "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_a.md",
+      "bytes": 54156,
+      "sha256": "ec8660ac1cc750ef4ed90e47d78d81faa76fbde2a1c15656ab7744c0717a608f"
+    },
+    {
+      "path": "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_b.md",
+      "bytes": 56640,
+      "sha256": "be92a031fadd3c53ef57191aa6aca51ce4bc133f3071a4c9d7cab88bc4f03ddf"
+    },
+    {
+      "path": "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_c.md",
+      "bytes": 57821,
+      "sha256": "f20bcb6e6c4c302b9e4bad12dad2e826812e6be24110ca8180cc8ce0aa1ab338"
+    },
+    {
+      "path": "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_d.md",
+      "bytes": 47838,
+      "sha256": "0a99e93f6e8b7decd1c52a62acbd0808c14e011e7e9902a1ca5263db1b2b3a71"
+    },
+    {
+      "path": "youtube-extractors/gm_calculation_workbench_phase_3_video_extraction_batch_e.md",
+      "bytes": 53325,
+      "sha256": "3732ef7c8445ed8d002919b25ca761bdadb8481a85aac61b787fe65a00abc44f"
+    },
+    {
+      "path": "researches/AI Chess Startup Market Research.md",
+      "bytes": 679127,
+      "sha256": "746d816baaa2bdb32a0a5da40b456c6de7e314ca2f29cd464cab5ae715589d89"
+    },
+    {
+      "path": "researches/AI Chess Startup Market Research.pdf",
+      "bytes": 2345831,
+      "sha256": "8918d74bdbc351325542291da5c03c21fe307920af8c165d3ea633ac3394035d"
+    },
+    {
+      "path": "researches/Chess Calculation Cognitive Research.md",
+      "bytes": 453781,
+      "sha256": "d8cb338f821cc080150df73650ea2f0f387514e9b0c4ee8c55625c2675e5557f"
+    },
+    {
+      "path": "researches/Chess Calculation Cognitive Research.pdf",
+      "bytes": 1453597,
+      "sha256": "5fadf94dbfb83c72d26038e4a52c0fc0ac08974e75499fcb225550cbecd1b7f1"
+    },
+    {
+      "path": "researches/Chess Calculation Platform UX Architecture.md",
+      "bytes": 840467,
+      "sha256": "52531a0e9398697db45336709dc87f04ae6a1b34f9bbcdc6b51cedae5efe5c1e"
+    },
+    {
+      "path": "researches/Chess Calculation Platform UX Architecture.pdf",
+      "bytes": 2269932,
+      "sha256": "94e70d80b37a6cdbaca3ae8ca1fad5300c14db850fd6e4d669a1473ad934a223"
+    },
+    {
+      "path": "researches/Chess Literature Analysis and Extraction.md",
+      "bytes": 480627,
+      "sha256": "30b840315b9ff9142aa9ec2a73e3cffe414b02d66787957feaa323e032ac42fb"
+    },
+    {
+      "path": "researches/Chess Literature Analysis and Extraction.pdf",
+      "bytes": 1723695,
+      "sha256": "f489ab87d17b0fb21feb38d9af2242e1b049ff9e265720a2f89420632f36ef48"
+    },
+    {
+      "path": "researches/Chess YouTube Pedagogy Research.md",
+      "bytes": 734253,
+      "sha256": "2abcb7ff7e083756ebe0c8b82226ee844d436fa7f60b904a3187b9f8913a2cfd"
+    },
+    {
+      "path": "researches/Chess YouTube Pedagogy Research.pdf",
+      "bytes": 2455785,
+      "sha256": "837f2349a0227c1745567880af8b299fd7b7bd71482b3cb5e216cf182b84b75a"
+    },
+    {
+      "path": "docs/references/history/batch-1.txt",
+      "bytes": 95729,
+      "sha256": "658e6bf765331e05be6a0ff9417ddab960657ae1021b0788f5337c45c1364ff1"
+    },
+    {
+      "path": "docs/references/history/batch-2.txt",
+      "bytes": 111511,
+      "sha256": "04e5fc25a244848d6aa74b46f78b8ebbba8f48e740421358eefbd45b66a5eb96"
+    },
+    {
+      "path": "docs/references/history/core-clarification.txt",
+      "bytes": 23157,
+      "sha256": "eaa58138102737556d5c83176fa3c6fa4ab183e6e6a0f8c3a755d5976e9e549d"
+    },
+    {
+      "path": "docs/references/history/correction-draft.txt",
+      "bytes": 119223,
+      "sha256": "c305295bf1cf48d155e7d0a4fac8e913bf9e9c3b4eb45047c5c4c135d87e55b3"
+    },
+    {
+      "path": "docs/references/history/gemini-conversation.md",
+      "bytes": 905129,
+      "sha256": "3920ff9eef09bb233abd38941adb609537c971d5460b82e1ad74b508d0268dad"
+    },
+    {
+      "path": "docs/references/history/mode-walkthrough-proposal.txt",
+      "bytes": 11541,
+      "sha256": "0d7a1457eecb6ffeab6a9cf278553df1697add824863fcf4b34747f72b799f61"
+    }
+  ]
+}

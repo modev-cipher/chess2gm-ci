@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-23T15:22:01Z",
+  "engineLock": {
+    "path": "apps/api/engine.lock.json",
+    "fileSha256": "a3ef00a2c844c858642ef2fe1b540222e7d6bc283c461ebf417fed95897532a8",
+    "manifestSha256": "cbc0dec7819c16866d95341054c456cb14720766b0d23ad0f4dadc7bea6207ba",
+    "engine": "Stockfish",
+    "version": "19",
+    "target": "linux-x86-64-universal",
+    "binarySha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "networkName": "nn-1a298aa575a0.nnue",
+    "networkSha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+    "threads": 1,
+    "hashMiB": 16
+  },
+  "input": {
+    "path": ".local-tools/lichess_db_puzzle.csv.zst",
+    "filename": "lichess_db_puzzle.csv.zst",
+    "sha256": "5ca83388981ff2f480ebc2e18f532bef820ec89312ec0583cd5c19a9d52ef12a",
+    "downloadDate": "2026-12-23",
+    "mtimeUtc": "2026-12-23T14:50:15Z"
+  },
+  "params": {
+    "sample": 300,
+    "seed": 42,
+    "depth": 20,
+    "multipv": 4,
+    "plyTimeoutSec": 120.0,
+    "dryRun": false,
+    "allowedThemes": null,
+    "motifBuckets": {
+      "back-rank-and-mating-nets": [
+        "backRankMate",
+        "mateIn2",
+        "mateIn3",
+        "smotheredMate"
+      ],
+      "deflection-and-decoy": [
+        "deflection",
+        "attraction",
+        "clearance"
+      ],
+      "double-attack-and-forks": [
+        "fork",
+        "doubleCheck",
+        "discoveredAttack",
+        "skewer"
+      ]
+    }
+  },
+  "counts": {
+    "totalRowsScanned": 6217718,
+    "filteredRows": 430966,
+    "sampledRows": 300,
+    "passedRows": 300,
+    "multiSolutionRows": 0,
+    "timeoutRows": 0,
+    "engineRestarts": 0
+  }
+}

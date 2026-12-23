@@ -1,0 +1,1064 @@
+[
+  {
+    "kind": "WorkerRequestV2",
+    "id": "position-work",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [],
+        "completeness": "COMPLETE"
+      },
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "movesFromRoot": [
+        "e2e4"
+      ],
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "budget": {
+        "timeMs": 1000,
+        "nodes": 500000,
+        "threads": 1,
+        "hashMiB": 64,
+        "multiPv": 2
+      }
+    }
+  },
+  {
+    "kind": "WorkerRequestV2",
+    "id": "over-budget",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [],
+        "completeness": "COMPLETE"
+      },
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "movesFromRoot": [
+        "e2e4"
+      ],
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "budget": {
+        "timeMs": 1000,
+        "nodes": 500000,
+        "threads": 65,
+        "hashMiB": 64,
+        "multiPv": 2
+      }
+    }
+  },
+  {
+    "kind": "WorkerRequestV2",
+    "id": "extra-position-field",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [],
+        "completeness": "COMPLETE"
+      },
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "movesFromRoot": [
+        "e2e4"
+      ],
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "budget": {
+        "timeMs": 1000,
+        "nodes": 500000,
+        "threads": 1,
+        "hashMiB": 64,
+        "multiPv": 2
+      },
+      "hiddenHint": "fixture"
+    }
+  },
+  {
+    "kind": "WorkerRequestV2",
+    "id": "missing-work-digest",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [],
+        "completeness": "COMPLETE"
+      },
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "movesFromRoot": [
+        "e2e4"
+      ],
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "budget": {
+        "timeMs": 1000,
+        "nodes": 500000,
+        "threads": 1,
+        "hashMiB": 64,
+        "multiPv": 2
+      }
+    }
+  },
+  {
+    "kind": "HumanPolicyRequestV2",
+    "id": "preserve-distinct-model-and-rule-history",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "movesFromRoot": [
+        "e2e4"
+      ],
+      "rulesHistory": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [],
+        "completeness": "COMPLETE"
+      },
+      "orderedModelFens": [
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      ],
+      "availablePriorPlies": 1,
+      "ratings": {
+        "sourceScale": "LICHESS",
+        "timeControl": "RAPID",
+        "selfRating": 1900,
+        "opponentRating": null
+      },
+      "modelSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "preprocessingVersion": "v1",
+      "outputKind": "RAW_POLICY"
+    }
+  },
+  {
+    "kind": "HumanPolicyRequestV2",
+    "id": "bad-rating-range",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "movesFromRoot": [
+        "e2e4"
+      ],
+      "rulesHistory": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [],
+        "completeness": "COMPLETE"
+      },
+      "orderedModelFens": [
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      ],
+      "availablePriorPlies": 1,
+      "ratings": {
+        "sourceScale": "LICHESS",
+        "timeControl": "RAPID",
+        "selfRating": 2147483648,
+        "opponentRating": null
+      },
+      "modelSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "preprocessingVersion": "v1",
+      "outputKind": "RAW_POLICY"
+    }
+  },
+  {
+    "kind": "HumanPolicyRequestV2",
+    "id": "invalid-path-move",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "movesFromRoot": [
+        "Nf3"
+      ],
+      "rulesHistory": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [],
+        "completeness": "COMPLETE"
+      },
+      "orderedModelFens": [
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+      ],
+      "availablePriorPlies": 1,
+      "ratings": {
+        "sourceScale": "LICHESS",
+        "timeControl": "RAPID",
+        "selfRating": 1900,
+        "opponentRating": null
+      },
+      "modelSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "preprocessingVersion": "v1",
+      "outputKind": "RAW_POLICY"
+    }
+  },
+  {
+    "kind": "WorkerResultV2",
+    "id": "terminal-with-fact",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "status": "TERMINAL",
+      "terminal": "DRAW",
+      "score": null,
+      "error": null,
+      "achieved": {
+        "nodes": 10000,
+        "depth": 12,
+        "elapsedMs": 45
+      }
+    }
+  },
+  {
+    "kind": "WorkerResultV2",
+    "id": "terminal-without-fact",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "status": "TERMINAL",
+      "terminal": null,
+      "score": null,
+      "error": null,
+      "achieved": {
+        "nodes": 10000,
+        "depth": 12,
+        "elapsedMs": 45
+      }
+    }
+  },
+  {
+    "kind": "WorkerResultV2",
+    "id": "complete-without-score",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "status": "COMPLETE",
+      "terminal": null,
+      "score": null,
+      "error": null,
+      "achieved": {
+        "nodes": 10000,
+        "depth": 12,
+        "elapsedMs": 45
+      }
+    }
+  },
+  {
+    "kind": "WorkerResultV2",
+    "id": "failed-with-score",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "status": "FAILED",
+      "terminal": null,
+      "score": {
+        "kind": "CP",
+        "cp": 30,
+        "perspective": "WHITE",
+        "bound": "EXACT"
+      },
+      "error": "ENGINE_FAILED",
+      "achieved": {
+        "nodes": 10000,
+        "depth": 12,
+        "elapsedMs": 45
+      }
+    }
+  },
+  {
+    "kind": "WorkerResultV2",
+    "id": "failed-with-bounded-error",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "status": "FAILED",
+      "terminal": null,
+      "score": null,
+      "error": "ENGINE_FAILED",
+      "achieved": {
+        "nodes": 10000,
+        "depth": 12,
+        "elapsedMs": 45
+      }
+    }
+  },
+  {
+    "kind": "AssessmentWorkResultV2",
+    "id": "verified-assessment-without-score",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "workKind": "RUBRIC",
+      "status": "COMPLETE",
+      "error": null,
+      "assessment": {
+        "coverage": {
+          "required": [
+            "r1"
+          ],
+          "assessed": [
+            "r1"
+          ]
+        },
+        "rules": [
+          {
+            "ruleId": "r1",
+            "ruleVersion": "2",
+            "status": "OBSERVED",
+            "evidenceNodeIds": [
+              "n1"
+            ],
+            "limitation": null
+          }
+        ],
+        "grade": null,
+        "humanPolicy": null,
+        "limitations": []
+      }
+    }
+  },
+  {
+    "kind": "AssessmentWorkResultV2",
+    "id": "assessment-with-score",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "workKind": "RUBRIC",
+      "status": "COMPLETE",
+      "error": null,
+      "assessment": {
+        "coverage": {
+          "required": [
+            "r1"
+          ],
+          "assessed": [
+            "r1"
+          ]
+        },
+        "rules": [
+          {
+            "ruleId": "r1",
+            "ruleVersion": "2",
+            "status": "OBSERVED",
+            "evidenceNodeIds": [
+              "n1"
+            ],
+            "limitation": null
+          }
+        ],
+        "grade": null,
+        "humanPolicy": null,
+        "limitations": []
+      },
+      "score": {
+        "kind": "CP",
+        "cp": 30,
+        "perspective": "WHITE",
+        "bound": "EXACT"
+      }
+    }
+  },
+  {
+    "kind": "AssessmentWorkResultV2",
+    "id": "assessment-missing-required-coverage",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "workKind": "RUBRIC",
+      "status": "COMPLETE",
+      "error": null,
+      "assessment": {
+        "coverage": {
+          "required": [
+            "r1"
+          ],
+          "assessed": []
+        },
+        "rules": [
+          {
+            "ruleId": "r1",
+            "ruleVersion": "2",
+            "status": "OBSERVED",
+            "evidenceNodeIds": [
+              "n1"
+            ],
+            "limitation": null
+          }
+        ],
+        "grade": null,
+        "humanPolicy": null,
+        "limitations": []
+      }
+    }
+  },
+  {
+    "kind": "AssessmentWorkResultV2",
+    "id": "human-assessment-missing-policy",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "workKind": "HUMAN_POLICY",
+      "status": "COMPLETE",
+      "error": null,
+      "assessment": {
+        "coverage": {
+          "required": [
+            "r1"
+          ],
+          "assessed": [
+            "r1"
+          ]
+        },
+        "rules": [
+          {
+            "ruleId": "r1",
+            "ruleVersion": "2",
+            "status": "OBSERVED",
+            "evidenceNodeIds": [
+              "n1"
+            ],
+            "limitation": null
+          }
+        ],
+        "grade": null,
+        "humanPolicy": null,
+        "limitations": []
+      }
+    }
+  },
+  {
+    "kind": "AssessmentWorkResultV2",
+    "id": "complete-human-policy",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "jobId": "job",
+      "workUnitId": "unit",
+      "submissionId": "sub",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "leaseToken": 2,
+      "coverageKey": "node:n1",
+      "workKind": "HUMAN_POLICY",
+      "status": "COMPLETE",
+      "error": null,
+      "assessment": {
+        "coverage": {
+          "required": [
+            "r1"
+          ],
+          "assessed": [
+            "r1"
+          ]
+        },
+        "rules": [
+          {
+            "ruleId": "r1",
+            "ruleVersion": "2",
+            "status": "OBSERVED",
+            "evidenceNodeIds": [
+              "n1"
+            ],
+            "limitation": null
+          }
+        ],
+        "grade": null,
+        "humanPolicy": {
+          "coverage": "FULL",
+          "moves": [
+            {
+              "move": "e2e4",
+              "probability": 1
+            }
+          ]
+        },
+        "limitations": []
+      }
+    }
+  },
+  {
+    "kind": "acceptWorkerResult",
+    "id": "exact-correlation",
+    "valid": true,
+    "payload": {
+      "request": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "history": {
+          "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "completeness": "COMPLETE"
+        },
+        "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "movesFromRoot": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "budget": {
+          "timeMs": 1000,
+          "nodes": 500000,
+          "threads": 1,
+          "hashMiB": 64,
+          "multiPv": 2
+        }
+      },
+      "result": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "status": "COMPLETE",
+        "terminal": null,
+        "score": {
+          "kind": "CP",
+          "cp": 30,
+          "perspective": "WHITE",
+          "bound": "EXACT"
+        },
+        "error": null,
+        "achieved": {
+          "nodes": 10000,
+          "depth": 12,
+          "elapsedMs": 45
+        }
+      }
+    }
+  },
+  {
+    "kind": "acceptWorkerResult",
+    "id": "mismatch-leaseToken",
+    "valid": false,
+    "payload": {
+      "request": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "history": {
+          "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "completeness": "COMPLETE"
+        },
+        "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "movesFromRoot": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "budget": {
+          "timeMs": 1000,
+          "nodes": 500000,
+          "threads": 1,
+          "hashMiB": 64,
+          "multiPv": 2
+        }
+      },
+      "result": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 1,
+        "coverageKey": "node:n1",
+        "status": "COMPLETE",
+        "terminal": null,
+        "score": {
+          "kind": "CP",
+          "cp": 30,
+          "perspective": "WHITE",
+          "bound": "EXACT"
+        },
+        "error": null,
+        "achieved": {
+          "nodes": 10000,
+          "depth": 12,
+          "elapsedMs": 45
+        }
+      }
+    }
+  },
+  {
+    "kind": "acceptWorkerResult",
+    "id": "mismatch-workUnitId",
+    "valid": false,
+    "payload": {
+      "request": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "history": {
+          "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "completeness": "COMPLETE"
+        },
+        "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "movesFromRoot": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "budget": {
+          "timeMs": 1000,
+          "nodes": 500000,
+          "threads": 1,
+          "hashMiB": 64,
+          "multiPv": 2
+        }
+      },
+      "result": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "other",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "status": "COMPLETE",
+        "terminal": null,
+        "score": {
+          "kind": "CP",
+          "cp": 30,
+          "perspective": "WHITE",
+          "bound": "EXACT"
+        },
+        "error": null,
+        "achieved": {
+          "nodes": 10000,
+          "depth": 12,
+          "elapsedMs": 45
+        }
+      }
+    }
+  },
+  {
+    "kind": "acceptWorkerResult",
+    "id": "mismatch-workInputSha256",
+    "valid": false,
+    "payload": {
+      "request": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "history": {
+          "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "completeness": "COMPLETE"
+        },
+        "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "movesFromRoot": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "budget": {
+          "timeMs": 1000,
+          "nodes": 500000,
+          "threads": 1,
+          "hashMiB": 64,
+          "multiPv": 2
+        }
+      },
+      "result": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "status": "COMPLETE",
+        "terminal": null,
+        "score": {
+          "kind": "CP",
+          "cp": 30,
+          "perspective": "WHITE",
+          "bound": "EXACT"
+        },
+        "error": null,
+        "achieved": {
+          "nodes": 10000,
+          "depth": 12,
+          "elapsedMs": 45
+        }
+      }
+    }
+  },
+  {
+    "kind": "acceptWorkerResult",
+    "id": "mismatch-inputSha256",
+    "valid": false,
+    "payload": {
+      "request": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "history": {
+          "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "completeness": "COMPLETE"
+        },
+        "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "movesFromRoot": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "budget": {
+          "timeMs": 1000,
+          "nodes": 500000,
+          "threads": 1,
+          "hashMiB": 64,
+          "multiPv": 2
+        }
+      },
+      "result": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "status": "COMPLETE",
+        "terminal": null,
+        "score": {
+          "kind": "CP",
+          "cp": 30,
+          "perspective": "WHITE",
+          "bound": "EXACT"
+        },
+        "error": null,
+        "achieved": {
+          "nodes": 10000,
+          "depth": 12,
+          "elapsedMs": 45
+        }
+      }
+    }
+  },
+  {
+    "kind": "acceptWorkerResult",
+    "id": "mismatch-evaluatorManifestSha256",
+    "valid": false,
+    "payload": {
+      "request": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "history": {
+          "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "completeness": "COMPLETE"
+        },
+        "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "movesFromRoot": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "budget": {
+          "timeMs": 1000,
+          "nodes": 500000,
+          "threads": 1,
+          "hashMiB": 64,
+          "multiPv": 2
+        }
+      },
+      "result": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "status": "COMPLETE",
+        "terminal": null,
+        "score": {
+          "kind": "CP",
+          "cp": 30,
+          "perspective": "WHITE",
+          "bound": "EXACT"
+        },
+        "error": null,
+        "achieved": {
+          "nodes": 10000,
+          "depth": 12,
+          "elapsedMs": 45
+        }
+      }
+    }
+  },
+  {
+    "kind": "acceptWorkerResult",
+    "id": "mismatch-coverageKey",
+    "valid": false,
+    "payload": {
+      "request": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:n1",
+        "history": {
+          "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "completeness": "COMPLETE"
+        },
+        "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "movesFromRoot": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "budget": {
+          "timeMs": 1000,
+          "nodes": 500000,
+          "threads": 1,
+          "hashMiB": 64,
+          "multiPv": 2
+        }
+      },
+      "result": {
+        "schemaVersion": "2.0.0",
+        "jobId": "job",
+        "workUnitId": "unit",
+        "submissionId": "sub",
+        "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "workInputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluatorManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "leaseToken": 2,
+        "coverageKey": "node:other",
+        "status": "COMPLETE",
+        "terminal": null,
+        "score": {
+          "kind": "CP",
+          "cp": 30,
+          "perspective": "WHITE",
+          "bound": "EXACT"
+        },
+        "error": null,
+        "achieved": {
+          "nodes": 10000,
+          "depth": 12,
+          "elapsedMs": 45
+        }
+      }
+    }
+  },
+  {
+    "kind": "workInputSha256",
+    "id": "canonical-descriptor",
+    "valid": true,
+    "payload": "{\"kind\":\"ENTERED_NODE\",\"depth\":30,\"indices\":[2,1],\"root\":\"example\"}",
+    "sha256": "8bebce049f04051fdcd205d77944804534a75aff5aac2b4a849903b5f12e2d51"
+  },
+  {
+    "kind": "workInputSha256",
+    "id": "equivalent-descriptor",
+    "valid": true,
+    "payload": "{\"root\":\"example\",\"indices\":[2,1],\"depth\":30.0,\"kind\":\"ENTERED_NODE\"}",
+    "sha256": "8bebce049f04051fdcd205d77944804534a75aff5aac2b4a849903b5f12e2d51"
+  },
+  {
+    "kind": "workInputSha256",
+    "id": "changed-descriptor",
+    "valid": true,
+    "payload": "{\"kind\":\"ENTERED_NODE\",\"depth\":31,\"indices\":[2,1],\"root\":\"example\"}",
+    "sha256": "3d9b9dfa904afb513a2d2438a26d0203137ee79bfd8b058c2c60f5d51a497d7a"
+  },
+  {
+    "kind": "workInputSha256",
+    "id": "fractional-descriptor",
+    "valid": false,
+    "payload": "{\"kind\":\"RUBRIC\",\"threshold\":2.5}"
+  },
+  {
+    "kind": "workInputSha256",
+    "id": "duplicated-descriptor-key",
+    "valid": false,
+    "payload": "{\"kind\":\"ENTERED_NODE\",\"kind\":\"RUBRIC\"}"
+  }
+]

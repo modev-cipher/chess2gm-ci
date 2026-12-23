@@ -1,0 +1,114 @@
+{
+  "reviewDate": "2026-10-24",
+  "scope": "NORMATIVE_SCHEMA_OBSERVATIONS_NOT_RUNTIME_SECURITY_OR_ENGINE_PROOF",
+  "node": "v24.22.0",
+  "sourceHashes": {
+    "docs/specification/contracts.ts": "c091cd5cfcff73ffbd3647c8a321e9a2bdb1f2b2bb11bf71cca67cc7d87fd9e2",
+    "docs/specification/examples.json": "315f927fe398d2e039afaf929d99a92ba225d79d7619b56d86eaadb317f4ff7a",
+    "docs/verification/verify.cjs": "fb6b1b5406114d17a788a56af24fb5effc4361218f085668457bfa533f966046"
+  },
+  "results": [
+    {
+      "id": "CONTROL-1",
+      "description": "Complete submitted tree and initial-success evidence are accepted",
+      "actual": [
+        true,
+        true
+      ],
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "CONTROL-2",
+      "description": "Self-check rejects added breakdown, grade and human-policy fields",
+      "actual": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-1",
+      "description": "Assisted evaluation-bar sound first attempt has no valid success outcome",
+      "actual": {
+        "INITIAL_SUCCESS": false,
+        "UNASSISTED_CORRECTION": false,
+        "ASSISTED_CORRECTION": false
+      },
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-2",
+      "description": "Sparring success with retained flawed submission/audit is rejected; no challenge evidence record exists",
+      "actual": false,
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-3",
+      "description": "A later re-audit can be selected as the initial-success baseline despite a retained flawed first audit",
+      "actual": true,
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-4",
+      "description": "Conflicting audits with the same audit ID are accepted by aggregate validation",
+      "actual": true,
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-5",
+      "description": "TERMINAL worker result with no terminal classification is accepted",
+      "actual": true,
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-6",
+      "description": "A question can reference the root as its supporting continuation",
+      "actual": true,
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-7",
+      "description": "Normalized-game contract cannot preserve specified time-control, result and variant metadata",
+      "actual": [
+        true,
+        false
+      ],
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-8",
+      "description": "Integer timing accepts values outside the exact JavaScript integer range",
+      "actual": true,
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-9",
+      "description": "Document-verifier JSON hashing changes with object insertion order",
+      "actual": {
+        "sameValues": true,
+        "sameDigest": false
+      },
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-10",
+      "description": "Human-policy entries can be duplicated and exceed total probability one",
+      "actual": true,
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-11",
+      "description": "Attempt evidence can reuse a transport idempotency key across different learner attempts",
+      "actual": true,
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    },
+    {
+      "id": "GAP-12",
+      "description": "Audit schema cannot record the documented supersedes link for analytic reprocessing",
+      "actual": false,
+      "assertion": "CURRENT_BEHAVIOR_REPRODUCED"
+    }
+  ]
+}

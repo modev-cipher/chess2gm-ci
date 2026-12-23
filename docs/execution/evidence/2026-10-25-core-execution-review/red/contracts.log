@@ -1,0 +1,146 @@
+
+> chess2gm-documentation-verification@0.1.0 verify
+> tsc -p verification/tsconfig.json && node verification/verify.cjs && node --test verification/backend-core.test.cjs verification/consistency.test.cjs
+
+PASS: 69 documents, 745 relative links, 67 preserved reference hashes, 25 fixtures, 10 complete schema examples.
+This command checks documentation/specifications only; application, engine/model and device evidence is tracked separately.
+✔ v2 preserves the valid capture baseline and closes question/numeric/width gaps (8.227825ms)
+✔ sound first attempts with evaluation-bar assistance have an explicit assisted outcome (1.475947ms)
+✔ later re-audits cannot replace the original audit or duplicate identities (1.374218ms)
+✔ verified sparring resolves faults without rewriting the submitted tree (2.581739ms)
+✔ give-up does not require inventing a completed audit (0.500678ms)
+✔ assistance provenance cannot be added after resolution or to an incompatible drill (0.842628ms)
+✔ wire parsing rejects invalid Unicode and prototype-sensitive keys (1.00996ms)
+✔ a run cannot change its frozen position, drill, history or evaluator between attempts (1.555652ms)
+✔ grade and import numeric boundaries reject non-finite or unsafe values (0.434784ms)
+✔ challenge evidence requires a complete source audit and cannot resolve an older snapshot (0.490087ms)
+✔ give-up before committing records no invented cognitive attempt (0.243425ms)
+✔ worker completion is fenced, correlated and semantically closed (0.525112ms)
+✔ assessment work can complete without fabricating an objective score (0.356914ms)
+✔ V2 receipt projections support precommit give-up and keep self-check non-spoiling (0.653325ms)
+✔ policy distributions and normalized import metadata preserve real semantics (0.473248ms)
+✔ the same snapshot corpus is accepted/rejected and hashed across runtimes (13.243023ms)
+✔ authored rubric slots bound defense, alternative and bonus credit independently (1.267531ms)
+✔ newer cognitive work and analytic reprocessing cannot be bypassed at resolution (1.993576ms)
+✔ standalone resolution rejects invented no-attempt success and mismatched verification (0.272558ms)
+✔ clues and challenges require a completed canonical source at authorization time (1.089491ms)
+✔ sparring receipt includes the current canonical assessment being repaired (0.608294ms)
+✖ geometric assistance cannot bypass its pinpoint stage (4.6349ms)
+✖ challenge input requires current-snapshot pinpoint authorization before entry (1.189945ms)
+✖ standalone resolution preserves assistance classification and repair kind (0.552771ms)
+✖ receipt outcomes and challenge evidence cannot contradict their embedded baseline (0.647577ms)
+✖ self-check projections identify their immutable source and bound attempt numbers (0.293373ms)
+✔ task index, brief statuses and acceptance dependency graph agree (3.827188ms)
+✔ selected decisions, operational proposals and unverified gates stay distinct (0.660718ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 23
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.826544
+
+✖ failing tests:
+
+test at verification/backend-core.test.cjs:653:1
+✖ geometric assistance cannot bypass its pinpoint stage (4.6349ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!S.RunEvidenceV2Schema.safeParse(e).success)
+  
+      at TestContext.<anonymous> (/home/medo/torkiv-labs/chess2gm/docs/verification/backend-core.test.cjs:658:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at verification/backend-core.test.cjs:662:1
+✖ challenge input requires current-snapshot pinpoint authorization before entry (1.189945ms)
+  AssertionError [ERR_ASSERTION]: missing
+      at TestContext.<anonymous> (/home/medo/torkiv-labs/chess2gm/docs/verification/backend-core.test.cjs:672:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at verification/backend-core.test.cjs:679:1
+✖ standalone resolution preserves assistance classification and repair kind (0.552771ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!S.ResolutionV2Schema.safeParse(changed).success)
+  
+      at TestContext.<anonymous> (/home/medo/torkiv-labs/chess2gm/docs/verification/backend-core.test.cjs:686:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at verification/backend-core.test.cjs:689:1
+✖ receipt outcomes and challenge evidence cannot contradict their embedded baseline (0.647577ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!S.ReceiptViewV2Schema.safeParse(wrongOutcome).success)
+  
+      at TestContext.<anonymous> (/home/medo/torkiv-labs/chess2gm/docs/verification/backend-core.test.cjs:699:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at verification/backend-core.test.cjs:707:1
+✖ self-check projections identify their immutable source and bound attempt numbers (0.293373ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!S.SelfCheckViewV2Schema.safeParse(view).success)
+  
+      at TestContext.<anonymous> (/home/medo/torkiv-labs/chess2gm/docs/verification/backend-core.test.cjs:713:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

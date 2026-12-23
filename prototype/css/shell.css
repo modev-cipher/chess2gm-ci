@@ -1,0 +1,22 @@
+/* The app bar from css/app.css, for the pages whose content still uses the Lit Board styles (base.css, screens.css).
+   Scoped to header.bar so it wins over the older .nav, .wordmark and .iconbtn rules without changing them. */
+:root { --gutter: clamp(16px, 4vw, 48px); --wash: color-mix(in srgb, var(--ink) 4%, transparent); --wash-2: color-mix(in srgb, var(--ink) 7%, transparent); }
+header.bar { position: sticky; top: 0; z-index: 20; height: 60px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 0 var(--gutter); background: color-mix(in srgb, var(--desk) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.bar .wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; text-decoration: none; letter-spacing: -0.01em; min-height: 0; }
+header.bar .wordmark svg { width: 24px; height: 24px; }
+header.bar .wordmark b { color: var(--you-ink); font-weight: 700; }
+header.bar .nav { display: flex; gap: 2px; }
+header.bar .nav a { padding: 8px 14px; border-radius: var(--r-2); text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: 14px; }
+header.bar .nav a:hover { color: var(--ink); background: var(--wash); }
+header.bar .nav a[aria-current='page'] { color: var(--ink); background: var(--wash-2); }
+header.bar .bar-end { justify-self: end; display: flex; gap: 6px; align-items: center; }
+header.bar .iconbtn { width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: var(--r-2); border: 0; background: transparent; color: var(--ink-2); cursor: pointer; text-decoration: none; }
+header.bar .iconbtn:hover { background: var(--wash); color: var(--ink); }
+header.bar .iconbtn[aria-current='page'] { background: var(--wash-2); color: var(--ink); }
+header.bar .i { width: 18px; height: 18px; flex: none; }
+@media (max-width: 899px) {
+  header.bar { grid-template-columns: auto 1fr auto; padding: 0 10px; gap: 6px; }
+  header.bar .nav { justify-self: center; }
+  header.bar .nav a { padding: 8px 9px; font-size: 13.5px; }
+  header.bar .wordmark span, header.bar [data-act='theme'] { display: none; }
+}

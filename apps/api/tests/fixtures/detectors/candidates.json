@@ -1,0 +1,97 @@
+[
+  {
+    "id": "single-choice-with-a-deep-line",
+    "lines": [["e2e4", "e7e5", "g1f3"]],
+    "items": [
+      {"id": "open", "required": true, "paths": [["e2e4", "c7c5"]]},
+      {"id": "optional", "required": false, "paths": [["d2d4"]]}
+    ],
+    "count": 1,
+    "accepted": true,
+    "missing": []
+  },
+  {
+    "id": "second-alternative-and-second-recorded-candidate",
+    "lines": [["a2a3", "e7e5"], ["d2d4"]],
+    "commit": 1,
+    "items": [
+      {"id": "center", "required": true, "paths": [["e2e4"], ["d2d4"]]}
+    ],
+    "count": 2,
+    "accepted": true,
+    "missing": []
+  },
+  {
+    "id": "optional-acceptance-with-a-missing-required-slot",
+    "lines": [["e2e4"]],
+    "items": [
+      {"id": "required", "required": true, "paths": [["d2d4"]]},
+      {"id": "optional", "required": false, "paths": [["e2e4"]]}
+    ],
+    "count": 1,
+    "accepted": true,
+    "missing": ["required"]
+  },
+  {
+    "id": "later-moves-do-not-count-as-root-alternatives",
+    "lines": [["e2e4", "d7d5"]],
+    "items": [
+      {"id": "develop", "required": true, "paths": [["g1f3", "d7d5", "e2e4"]]}
+    ],
+    "count": 1,
+    "accepted": false,
+    "missing": ["develop"]
+  },
+  {
+    "id": "required-candidate-present-but-not-committed",
+    "lines": [["a2a3"], ["d2d4"], ["g1f3"]],
+    "items": [
+      {"id": "required", "required": true, "paths": [["d2d4"]]},
+      {"id": "optional", "required": false, "paths": [["g1f3"]]}
+    ],
+    "count": 3,
+    "accepted": false,
+    "missing": []
+  },
+  {
+    "id": "strict-records-an-illegal-candidate-without-authoring-credit",
+    "mode": "STRICT_OTB",
+    "lines": [["a3a4"], ["e2e4"]],
+    "items": [
+      {"id": "center", "required": true, "paths": [["d2d4"]]},
+      {"id": "develop", "required": true, "paths": [["g1f3"]]}
+    ],
+    "count": 2,
+    "accepted": false,
+    "missing": ["center", "develop"]
+  },
+  {
+    "id": "bonus-only-root-move-does-not-count",
+    "lines": [["e2e4"]],
+    "items": [
+      {"id": "center", "required": true, "paths": [["d2d4"]]}
+    ],
+    "bonus": ["e2e4"],
+    "count": 1,
+    "accepted": false,
+    "missing": ["center"]
+  },
+  {
+    "id": "unauthored-tree-retains-candidate-count",
+    "lines": [["g1f3", "g8f6"], ["e2e4"], ["a2a3"]],
+    "count": 3,
+    "accepted": "CANDIDATE_RUBRIC_UNAVAILABLE",
+    "missing": "CANDIDATE_RUBRIC_UNAVAILABLE"
+  },
+  {
+    "id": "unassessed-required-criterion-cannot-block",
+    "lines": [["g1f3"]],
+    "items": [
+      {"id": "center", "required": true, "paths": [["d2d4"]], "applicability": "NOT_ASSESSED"},
+      {"id": "optional", "required": false, "paths": [["g1f3"]]}
+    ],
+    "count": 1,
+    "accepted": true,
+    "missing": "REQUIRED_CANDIDATE_SCOPE_UNAVAILABLE"
+  }
+]

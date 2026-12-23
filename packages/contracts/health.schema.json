@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HealthResponse",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "$ref": "#/$defs/ApiVersion"
+    },
+    "service": {
+      "$ref": "#/$defs/HealthService"
+    },
+    "status": {
+      "$ref": "#/$defs/HealthStatus"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "service",
+    "apiVersion"
+  ],
+  "$defs": {
+    "ApiVersion": {
+      "type": "string",
+      "enum": [
+        "1"
+      ]
+    },
+    "HealthService": {
+      "type": "string",
+      "enum": [
+        "chess2gm-api"
+      ]
+    },
+    "HealthStatus": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "unavailable"
+      ]
+    }
+  }
+}
