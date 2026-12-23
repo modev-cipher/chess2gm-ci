@@ -1,0 +1,2 @@
+info depth 6 seldepth 8 multipv 1 score cp -38 lowerbound nodes 100066 nps 505383 hashfull 32 tbhits 0 time 198 pv e7e5 g1f3
+bestmove e7e5 ponder g1f3

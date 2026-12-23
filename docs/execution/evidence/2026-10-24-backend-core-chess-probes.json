@@ -1,0 +1,82 @@
+{
+  "reviewDate": "2026-10-24",
+  "node": "v24.22.0",
+  "scope": "RELEASE_WASM_FOUNDATION_OBSERVATIONS_NOT_FULL_CHESS_AUDIT_ACCEPTANCE",
+  "wasmSha256": "e9bb170296463ebb09e2b1ae4bf696f11eb9c0632d0a1d27ae1f0931ec4954db",
+  "sourceSha256": "b0834349dd8e0686164a869b4efd38054983af080ccf2ae33c4365f3bec7fd85",
+  "results": [
+    {
+      "id": "CONTROL-STANDARD-CASTLING",
+      "rootFen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1",
+      "moves": [
+        "e1g1"
+      ],
+      "firstIllegalPly": null,
+      "terminal": "NONE",
+      "lastLegalFen": "4k3/8/8/8/8/8/8/5RK1 b - - 1 1"
+    },
+    {
+      "id": "CONTROL-STRICT-LEGAL-ANCESTOR",
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "g1f3",
+        "b8c6",
+        "g1h3",
+        "g8f6"
+      ],
+      "firstIllegalPly": 3,
+      "terminal": "NONE",
+      "lastLegalFen": "r1bqkbnr/pppppppp/2n5/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 2 2"
+    },
+    {
+      "id": "GAP-DEAD-POSITION",
+      "rootFen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+      "moves": [],
+      "firstIllegalPly": null,
+      "terminal": "NONE",
+      "lastLegalFen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1"
+    },
+    {
+      "id": "GAP-FIVEFOLD-REPETITION",
+      "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8",
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8",
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8",
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8"
+      ],
+      "firstIllegalPly": null,
+      "terminal": "NONE",
+      "lastLegalFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 16 9"
+    },
+    {
+      "id": "GAP-HALFMOVE-COUNTER",
+      "rootFen": "4k3/8/8/8/8/8/8/R3K3 w Q - 99 51",
+      "moves": [
+        "a1a2",
+        "e8e7"
+      ],
+      "firstIllegalPly": null,
+      "terminal": "NONE",
+      "lastLegalFen": "8/4k3/8/8/8/8/R7/4K3 w - - 100 52"
+    },
+    {
+      "id": "GAP-AUTOMATIC-DRAW-ROOT",
+      "rootFen": "4k3/8/8/8/8/8/8/R3K3 w Q - 150 76",
+      "moves": [],
+      "error": "INVALID_ROOT"
+    }
+  ]
+}

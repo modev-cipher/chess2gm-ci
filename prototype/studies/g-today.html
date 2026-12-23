@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-board="diagram">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today · redesign mockup</title>
+<script>
+  try {
+    const q = new URLSearchParams(location.search);
+    document.documentElement.dataset.theme = q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/screens.css">
+<style>
+/* ===== Today: the desk before work starts =====
+   Left: today's sheets, face down, and how hard you want to work (the mode ladder).
+   Right: how you calculate, from your receipts — process, not puzzle scores. */
+.td { max-width: 1200px; margin: 0 auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.col { display: grid; gap: 20px; min-width: 0; }
+.card { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-3); padding: 24px; }
+.card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.card-h h2 { margin: 0; font-size: 18px; }
+.card-h span { font-size: 13px; color: var(--ink-3); }
+
+/* Session sheet */
+.ses { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 8px 24px; }
+.ses-date { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.ses h1 { margin: 4px 0 0; font-size: 34px; line-height: 1.15; }
+.ses-sum { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); }
+.ses-sum b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+.ses-art { grid-row: span 2; align-self: center; }
+.ses-art .il { max-width: 200px; margin-left: auto; }
+
+/* Four sheets, face down: no hint of what kind of position is under each one. */
+.sheets { grid-column: 1 / -1; display: flex; align-items: stretch; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.sh { flex: 1; min-width: 0; display: grid; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--sheet-hi); position: relative; }
+.sh.now { border-color: var(--you); box-shadow: 0 0 0 1px var(--you); }
+.sh .face { position: relative; aspect-ratio: 1; border-radius: 2px; overflow: hidden; background: var(--desk); box-shadow: inset 0 0 0 1px var(--line); }
+.sh .face .mini { opacity: 0.16; filter: grayscale(1); }
+.sh .face b { position: absolute; inset: 0; display: grid; place-items: center; font: 600 28px var(--mono); color: var(--ink-3); }
+.sh .meta { display: grid; gap: 2px; font-size: 13px; }
+.sh .meta strong { font-weight: 600; }
+.sh .meta span { color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+a.btn { text-decoration: none; }
+.sh .rv { position: absolute; top: 16px; left: 16px; z-index: 1; }
+.brk { flex: none; width: 28px; display: grid; place-items: center; align-content: center; gap: 6px; color: var(--ink-3); font-size: 11px; text-align: center; }
+.brk i { width: 1px; flex: 1; min-height: 30px; border-left: 1px dashed var(--line-2); }
+.brk svg { width: 18px; height: 18px; }
+.ses-note { grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; color: var(--ink-3); }
+
+.ses-go { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+.ses-go .plunger { min-width: 240px; }
+.ses-go .m { font-size: 14px; color: var(--ink-2); }
+.ses-go .m b { color: var(--you-ink); }
+
+/* Mode ladder: three rungs; what the screen holds for you shrinks as you climb. */
+.ladder-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rung { position: relative; display: grid; align-content: start; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--sheet-hi); cursor: pointer; }
+.rung.on { border-color: var(--you); box-shadow: 0 0 0 1px var(--you); }
+.rung.next { border-style: dashed; border-color: var(--line-2); }
+.rung .top { display: flex; align-items: center; gap: 8px; }
+.rung .top h3 { margin: 0; font-size: 16px; }
+.rung .top .chip { margin-left: auto; height: 22px; font-size: 11px; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 5px; height: 12px; border-radius: 1px; box-shadow: inset 0 0 0 1px var(--line-2); }
+.pips i.on { background: var(--you); box-shadow: none; }
+/* Who holds what: screen vs your head, as two short bars. */
+.hold { display: grid; gap: 5px; font-size: 12px; color: var(--ink-3); }
+.hold div { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 8px; }
+.hold u { text-decoration: none; height: 6px; border-radius: 1px; background: var(--line); position: relative; overflow: hidden; }
+.hold u::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--ink-3); }
+.hold u.y::after { background: var(--you); }
+.rung p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.rung .ev { font-size: 12px; color: var(--ink-3); padding-top: 8px; border-top: 1px dashed var(--line); }
+.rung .ev b { font-family: var(--mono); color: var(--ink-2); }
+.suggest { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 14px 16px; border-radius: var(--r-2); background: var(--you-wash); }
+.suggest p { margin: 0; flex: 1; font-size: 14px; color: var(--ink); }
+.suggest p span { display: block; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.suggest .acts { display: flex; gap: 8px; flex: none; }
+
+/* How you calculate: the five things a receipt grades, from your last 20 receipts. */
+.crit { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.crit li { display: grid; gap: 6px; }
+.crit .r { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.crit .r b { font: 600 13px var(--mono); color: var(--ink-2); }
+.crit .bar { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; }
+.crit .bar i { height: 10px; border-radius: 1px; background: var(--line); }
+.crit .bar i.y { background: var(--you); }
+.crit li.low .r span { font-weight: 600; }
+.crit li.low .bar i.y { background: var(--coach-fill); }
+.crit li.low .r b { color: var(--coach); }
+.focus { margin: 18px 0 0; padding: 14px 0 0 14px; border-left: 2px solid var(--coach-fill); font-size: 14px; color: var(--ink); }
+.focus .k { display: block; font-size: 12px; font-weight: 600; color: var(--coach); margin-bottom: 4px; }
+
+.wk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wk div { display: grid; gap: 2px; padding: 12px; border-radius: var(--r-2); background: var(--sheet-hi); border: 1px solid var(--line); }
+.wk b { font: 600 22px var(--mono); }
+.wk span { font-size: 12px; color: var(--ink-3); }
+.wk-link { display: inline-flex; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--you-ink); }
+
+@media (max-width: 899px) {
+  .td { grid-template-columns: 1fr; padding: 16px 16px 40px; gap: 14px; }
+  .card { padding: 18px 16px; }
+  .ses { grid-template-columns: 1fr; }
+  .ses-art { display: none; }
+  .ses h1 { font-size: 28px; }
+  .sheets { overflow-x: auto; gap: 8px; padding-bottom: 4px; }
+  .sh { flex: 0 0 132px; }
+  .ses-go { flex-direction: column; align-items: stretch; }
+  .ses-go .plunger { min-width: 0; }
+  .ladder-l { grid-template-columns: 1fr; }
+  .suggest { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import { miniBoard, MARK_SVG, ICONS } from './js/util.js';
+import { heroTrace, eyeBreak } from './js/illustrations.js';
+
+const q = new URLSearchParams(location.search);
+const mode = ['guided', 'standard', 'strict'].includes(q.get('mode')) ? q.get('mode') : 'guided';
+const ANY = '8/8/8/8/8/8/8/8 w - - 0 1';
+// Sample data for the mockup only.
+const SHEETS = [
+  { side: 'White', min: 9 }, { side: 'Black', min: 12, review: 'Seen Tue' }, { side: 'White', min: 8 }, { side: 'Black', min: 10 },
+];
+const RUNGS = [
+  { k: 'guided', n: 1, name: 'Guided', screen: 90, head: 25, text: 'The screen draws your last moves and checks each checkpoint as you go.', ev: '<b>23</b> positions · <b>80%</b> held first time' },
+  { k: 'standard', n: 2, name: 'Standard', screen: 50, head: 65, text: 'Only the move you just entered is traced. You hold the position; checkpoints are checked after you submit.', ev: '<b>4</b> of 10 positions before a percentage' },
+  { k: 'strict', n: 3, name: 'Strict OTB', screen: 10, head: 100, text: 'As at the board: coordinates only, nothing drawn, only candidates and depth written down.', ev: 'Not tried yet' },
+];
+const CRIT = [
+  ['Found the key candidates', 17],
+  ['Checked the toughest defence', 11],
+  ['Kept going until the position was quiet', 9, true],
+  ['Kept track of the pieces at checkpoints', 15],
+  ['Judged the final position right', 14],
+];
+const pips = (n) => `<span class="pips" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+const cur = RUNGS.find((r) => r.k === mode);
+
+const sheets = SHEETS.map((s, i) => `<li class="sh ${i === 0 ? 'now' : ''}">
+    ${s.review ? '<span class="chip rv">Review</span>' : ''}
+    <div class="face">${miniBoard(ANY, { label: `Position ${i + 1}, hidden until you play it` })}<b>${String(i + 1).padStart(2, '0')}</b></div>
+    <div class="meta"><strong>${s.side} to move</strong><span>${s.review ? s.review : 'New'} · ~${s.min} min</span></div>
+  </li>${i === 1 ? `<li class="brk" aria-label="Eye break"><i></i>${ICONS.eye}<span>break</span><i></i></li>` : ''}`).join('');
+
+const rungs = RUNGS.map((r) => `<li class="rung ${r.k === mode ? 'on' : ''} ${r.n === cur.n + 1 ? 'next' : ''}">
+    <div class="top">${pips(r.n)}<h3>${r.name}</h3>${r.k === mode ? '<span class="chip you">Today</span>' : r.n === cur.n + 1 ? '<span class="chip">Next step</span>' : ''}</div>
+    <div class="hold"><div><span>Screen holds</span><u style="--w:${r.screen}%"></u></div><div><span>Your head</span><u class="y" style="--w:${r.head}%"></u></div></div>
+    <p>${r.text}</p>
+    <div class="ev">${r.ev}</div>
+  </li>`).join('');
+
+const crit = CRIT.map(([l, n, low]) => `<li class="${low ? 'low' : ''}"><div class="r"><span>${l}</span><b>${n}/20</b></div><div class="bar" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i < n ? 'y' : ''}"></i>`).join('')}</div></li>`).join('');
+
+document.getElementById('root').innerHTML = `
+<header class="appbar">
+  <a class="wordmark" href="studies/g-today.html" aria-label="chess2gm home">${MARK_SVG}<span>chess<b>2</b>gm</span></a>
+  <nav class="nav" aria-label="Primary"><a aria-current="page">Today</a><a>Drills</a><a>Games</a><a>Progress</a></nav>
+  <div class="end"><a class="iconbtn" aria-label="Settings">${ICONS.gear}</a></div>
+</header>
+<main class="td">
+  <div class="col">
+    <section class="card ses" aria-labelledby="ses-h">
+      <div><p class="ses-date">Monday 26 October</p><h1 id="ses-h">Today’s session</h1>
+        <p class="ses-sum"><b>4</b> positions · <b>39</b> minutes · <b>1</b> review · one eye break</p></div>
+      <div class="ses-art">${heroTrace()}</div>
+      <ol class="sheets" aria-label="Today’s positions">${sheets}</ol>
+      <p class="ses-note">Nothing on a sheet says what kind of position it is. Any of them can be an attack, a defence or a quiet move, as in a real game.</p>
+      <div class="ses-go"><button class="plunger">Start session</button><span class="m">in <b>${cur.name}</b> mode · fixed for each position</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="lad-h">
+      <div class="card-h"><h2 id="lad-h">How much the screen holds for you</h2><span>Pick for today</span></div>
+      <ol class="ladder-l">${rungs}</ol>
+      ${mode === 'guided' ? `<div class="suggest"><p>16 of your last 20 Guided first attempts held.<span>Standard is the next step: the screen stops drawing the position for you.</span></p><div class="acts"><a class="btn sm" href="studies/g-today.html?mode=standard">Try Standard today</a><button class="btn sm quiet">Stay on Guided</button></div></div>` : ''}
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card" aria-labelledby="hc-h">
+      <div class="card-h"><h2 id="hc-h">How you calculate</h2><span>Last 20 receipts · ${cur.name}</span></div>
+      <ol class="crit">${crit}</ol>
+      <p class="focus"><span class="k">Where most points go</span>Stopping while a capture or check is still on the board. Before you give a verdict, ask what the other side can still take or check.</p>
+    </section>
+    <section class="card" aria-labelledby="wk-h">
+      <div class="card-h"><h2 id="wk-h">This week</h2></div>
+      <div class="wk"><div><b>9</b><span>positions</span></div><div><b>3</b><span>reviews waiting</span></div><div><b>4.2</b><span>moves deep, on average</span></div></div>
+      <a class="wk-link">See all progress ${ICONS.next}</a>
+    </section>
+  </div>
+</main>`;
+document.querySelector('.wk-link svg')?.setAttribute('width', '16');
+</script>
+</body>
+</html>
