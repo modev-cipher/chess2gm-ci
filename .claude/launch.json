@@ -1,0 +1,34 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "chess2gm-prototype",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "prototype/scripts/serve.py",
+        "5199"
+      ],
+      "port": 5199
+    },
+    {
+      "name": "chess2gm-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "apps/web",
+        "--config",
+        "apps/web/vite.config.ts"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "chess2gm-local",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "local"
+      ],
+      "port": 5173
+    }
+  ]
+}

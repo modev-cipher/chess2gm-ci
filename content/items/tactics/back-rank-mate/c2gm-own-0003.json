@@ -1,0 +1,49 @@
+{
+  "itemId": "c2gm-own-0003",
+  "pool": "TRAINING",
+  "skill": "TACTICS",
+  "theme": "back-rank-mate",
+  "depth": "FLUENCY",
+  "truthSourceType": "PREPARED_SOLUTION",
+  "defaultReviewPolicy": "IMMEDIATE",
+  "interaction": "SINGLE",
+  "answerKind": "ONE_PLY",
+  "difficultyBand": 1,
+  "reviewForm": "SAME_THEME",
+  "mustKnow": true,
+  "drill": "NEXT_MOVE",
+  "position": {
+    "positionId": "c2gm-own-0003-pos",
+    "rootFen": "3r2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+    "history": {
+      "startFen": "3r2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+      "moves": [],
+      "completeness": "PARTIAL"
+    }
+  },
+  "prompt": {
+    "question": null,
+    "closedAnswer": null,
+    "reasons": [],
+    "freeTextReason": false
+  },
+  "truth": {
+    "kind": "PREPARED_SOLUTION",
+    "move": "d8d1",
+    "keyReply": null,
+    "verification": {
+      "verificationId": "kv-c2gm-own-0003",
+      "manifestSha256": "b363dd9c92d345da9be85f7b1df27bf984d28692a14ac93a4e084bcdcf87d108",
+      "depth": 20,
+      "marginCp": 100,
+      "readings": []
+    },
+    "explanation": "Rd1# is mate: White's pawns on f2, g2 and h2 box in the king on g1."
+  },
+  "explanation": "Rd1# is mate: White's pawns on f2, g2 and h2 box in the king on g1.",
+  "source": {
+    "sourceId": "c2gm-own-curated",
+    "rightsTag": "OWN",
+    "locator": "Composed for chess2gm; key move screened with Stockfish 19 at depth 20"
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+docs/.verification-build/
+docs/references/stack-review-2026-10-20/probe/target/
+.env
+.env.*
+!.env.example
+docs/references/hybrid-review-2026-10-20/probe/target/
+
+.local-tools/
+/target/
+/dist/
+apps/*/dist/
+packages/chess-domain/generated/
+playwright-report/
+test-results/
+apps/mobile/src-tauri/gen/schemas/

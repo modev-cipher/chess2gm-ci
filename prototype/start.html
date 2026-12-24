@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-board="walnut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1015">
+<title>Welcome · chess2gm</title>
+<script>try { const p = JSON.parse(localStorage.getItem('c2gm-proto-settings') || '{}'); const t = !p.theme || p.theme === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : p.theme; const r = document.documentElement; r.dataset.theme = t; if (p.board) r.dataset.board = p.board; if (p.boardType) r.dataset.boardType = p.boardType; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/workbench.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/shell.css">
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<div id="app"></div>
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script type="module">
+  import { host } from './js/pages/host.js';
+  import { mountFirstRun } from './js/screens/firstrun.js';
+  host(mountFirstRun, { nav: '', bare: true, bodyClass: 'lamp bare' });
+</script>
+</body>
+</html>

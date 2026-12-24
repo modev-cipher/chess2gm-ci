@@ -1,0 +1,1 @@
+{"identifier":"default","description":"Foundation shell with no filesystem, shell or engine plugin access.","windows":["main"],"permissions":["core:default"]}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Still Board · chess2gm v3</title>
+<meta name="description" content="v3 design study for chess2gm: one board, one notebook, honest progress. Fixture data; no backend.">
+<script>try { const p = JSON.parse(localStorage.getItem('c2gm-proto-settings') || '{}'); const t = !p.theme || p.theme === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : p.theme; const r = document.documentElement; r.dataset.theme = t; if (p.board) r.dataset.board = p.board; if (p.boardType) r.dataset.boardType = p.boardType; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="bar"></div>
+<main class="page">
+  <div class="hero"><div>
+    <p class="kicker">Design study v3 · 26 October 2026 · built on the approved Lit Board palette and the Trace drawings</p>
+    <h1 class="h1" style="margin-top:6px">Still Board</h1>
+    <p class="lede" style="margin-top:12px">The pieces stand still and the mind moves. Your thinking is sketched on trace sheets above a board that never changes; earlier sheets stay filed underneath. One board, one notebook beside it, one primary action at a time. The reasoning and the review of v2 are in <code>prototype/DESIGN_REVIEW_V3.md</code>.</p>
+  </div><figure class="spot il-draw" id="hero" style="margin:0"></figure></div>
+
+  <section class="section">
+    <h2 class="h2">Try it</h2>
+    <p class="lede">Real board input and audits from the prototype fixtures. Position 2 (Saavedra) shows the full discovery path if you promote to a queen.</p>
+    <div class="screens">
+      <a class="screen-link" href="today.html"><b>Today</b><span>One session, one Start. A spoiler-free reason for the selection; mode chosen per session.</span></a>
+      <a class="screen-link" href="session.html?p=1&mode=STANDARD"><b>Session · Standard</b><span>Saavedra. Each move flashes once; first moves sit in tabs above the board and your tree is drawn in a rail beside it. Commit, self-check, pinpoint, hint, and a receipt that files each attempt as a sheet.</span></a>
+      <a class="screen-link" href="session.html?p=0&mode=GUIDED"><b>Session · Guided</b><span>Opera Game. Destinations and your last four moves are drawn and numbered.</span></a>
+      <a class="screen-link" href="session.html?p=1&mode=STRICT_OTB"><b>Session · Strict OTB</b><span>Coordinates only. Lines hidden; looking is allowed and recorded.</span></a>
+      <a class="screen-link" href="session.html?p=2&mode=STANDARD&timed"><b>Timed block</b><span>The shared block clock is always visible; feedback waits until the block ends.</span></a>
+      <a class="screen-link" href="session.html?p=2&mode=STANDARD&break"><b>Eye break</b><span>Finish the position to see the break between positions, as after 20 minutes.</span></a>
+      <a class="screen-link" href="progress.html"><b>Progress</b><span>A one-glance summary first, then three learning questions, the level ladder with its range, the system’s diagnosis, and consistency apart.</span></a>
+      <a class="screen-link" href="drills.html"><b>Drills</b><span>The system’s picks with their counts, then every format. One click to start; the mode chip changes that drill only.</span></a>
+      <a class="screen-link" href="session.html?drill=question&p=0&mode=STANDARD"><b>Drill · Prove your answer</b><span>“Does 6.c8=Q win?” Answer, then show the line that proves it.</span></a>
+      <a class="screen-link" href="session.html?drill=369&p=0&mode=STANDARD&fast"><b>Drill · 3 · 6 · 9</b><span>Your best move so far is noted at each mark. Sped up 60× for the demo.</span></a>
+      <a class="screen-link" href="session.html?drill=evalbar&p=0&mode=STANDARD"><b>Drill · Evaluation bar</b><span>An engine reading above the board; the run counts as assisted.</span></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="h2">Principles</h2>
+    <div class="principles" style="margin-top:16px">
+      <div class="card principle"><span class="n">01</span><h3 class="h3">One focal object</h3><p>The board is the brightest thing on screen. Everything else lives in one notebook beside it and steps back while you think on the board.</p></div>
+      <div class="card principle"><span class="n">02</span><h3 class="h3">Read it at a glance</h3><p>Figurines drawn for text sizes; verdicts as a White-to-Black balance with words; lines flow like a scoresheet, numbered once.</p></div>
+      <div class="card principle"><span class="n">03</span><h3 class="h3">The system diagnoses</h3><p>Needs come from verified attempts and recurring receipts. Selection is explained without spoilers before a position, and in full after it.</p></div>
+      <div class="card principle"><span class="n">04</span><h3 class="h3">Measure what holds</h3><p>First attempts that held, misses you fixed yourself, what sticks. Tree size is described, never scored or called improvement.</p></div>
+      <div class="card principle"><span class="n">05</span><h3 class="h3">Uncertainty stays visible</h3><p>Every rate has its count; percentages wait for their sample; the level is a range on a ladder, with the numbers one click away.</p></div>
+      <div class="card principle"><span class="n">06</span><h3 class="h3">Calm by default</h3><p>No clock unless you ask for one or the drill is timed. No flame, no countdowns. Breaks happen between positions, never inside one.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="h2">Notation figurines</h2>
+    <p class="lede">The same moves at 15 px. v2 masks the detailed board pieces; v3 uses silhouettes drawn for text.</p>
+    <div class="card"><div class="cmp" id="figs"></div></div>
+  </section>
+
+  <section class="section">
+    <h2 class="h2">The verdict balance</h2>
+    <p class="lede">White on the left, Black on the right; the meaning never flips when you play Black. Unclear sits apart because it isn’t a point on the scale.</p>
+    <div class="card" style="max-width:560px"><div id="vs"></div></div>
+  </section>
+
+  <section class="section">
+    <h2 class="h2">Owner decisions applied (26 October)</h2>
+    <div class="card tbl-wrap"><table class="tbl">
+      <tr><th>Decision</th><th>In this study</th></tr>
+      <tr><td>Standard trace</td><td>Follows the approved matrix: a minimal transient trace. Each new or visited move flashes for about 1.2 s and fades; nothing persists.</td></tr>
+      <tr><td>Level ladder</td><td>Twelve-step difficulty ladder with the 95% range, an earlier ladder for comparison, a status that says “Likely” only when ranges separate, the queue’s difficulty, and the underlying estimate behind a disclosure.</td></tr>
+      <tr><td>No habit picker</td><td>Removed. chess2gm finds recurring patterns in verified receipts, mixes in positions that train them without labels, explains each position’s selection after it is resolved, links a receipt to a recurring pattern, and lists the patterns on Progress with counts.</td></tr>
+      <tr><td>Missing verdicts</td><td>Guided and Standard confirm sheets list where each of your lines ends and its verdict, or “No verdict at the end” with a Go there link. Neutral, never blocking. Strict shows counts only.</td></tr>
+      <tr><td>Clock</td><td>Hidden by default in untimed sessions; the clock button or menu shows it, and the choice is remembered. Timed blocks always show their shared clock.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <h2 class="h2">Now the prototype</h2>
+    <p class="lede">Approved on 26 October and applied to the prototype: these pages are its Today, Session, Drills and Progress. The session also carries sparring, checkpoints and anchors, “Try as first move” and the coach note. Games, Settings, the session summary and the first run keep their Lit Board layouts inside this app bar; the earlier app is at <a href="lit-board.html">lit-board.html</a>. Nothing here was tested with players, and no learning or comfort effect is claimed.</p>
+  </section>
+</main>
+<script type="module">
+  import { figSan } from './js/ui/glyphs.js';
+  import { appBar, bindBar } from './js/ui/common.js';
+  import { heroTrace } from './js/illustrations.js';
+  document.getElementById('hero').innerHTML = heroTrace();
+  document.getElementById('bar').innerHTML = appBar('');
+  bindBar();
+  const HALL = new URL('assets/pieces/hall/', document.baseURI).href;
+  const old = (san) => san.replace(/^([KQRBN])/, (_, p) => `<i class="fig" style="--fig:url(${HALL}w${p}.svg)"></i>`).replace(/=([QRBN])/, (_, p) => `=<i class="fig" style="--fig:url(${HALL}w${p}.svg)"></i>`);
+  const moves = ['Kb5', 'Rd4+', 'Qxc4', 'c8=R', 'Bxd7+', 'Nxd7'];
+  document.getElementById('figs').innerHTML = `<span class="hd"></span><span class="hd">v2</span><span class="hd">v3</span>` +
+    moves.map((m) => `<span class="muted small">${m}</span><span class="specimen old">${old(m)}</span><span class="specimen">${figSan(m)}</span>`).join('');
+  const SHORT = { '+-': ['+−', 'White wins'], '+/-': ['±', 'White better'], '=': ['=', 'Equal'], '-/+': ['∓', 'Black better'], '-+': ['−+', 'Black wins'] };
+  document.getElementById('vs').innerHTML = `<div class="vscale"><div class="vscale-wrap"><div class="vscale-track">${Object.entries(SHORT).map(([k, [g, w]]) => `<button class="vbtn" aria-pressed="${k === '+/-'}"><b>${g}</b><span>${w}</span></button>`).join('')}</div></div><button class="vbtn unclear" aria-pressed="false"><b>∞</b><span>Unclear</span></button></div>`;
+  document.getElementById('vs').addEventListener('click', (e) => { const b = e.target.closest('.vbtn'); if (!b) return; document.querySelectorAll('#vs .vbtn').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
+</script>
+</body>
+</html>

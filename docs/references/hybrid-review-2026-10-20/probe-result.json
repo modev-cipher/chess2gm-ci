@@ -1,0 +1,36 @@
+{
+  "assertions": "pins/checkers/rays/castling SAN-UCI/hash-clock distinction; nested PGN/NAG/comment/multi-game/SetUp promotion; 3 malformed cases",
+  "click_operation": {
+    "max_ns": 3483,
+    "p50_ns": 181,
+    "p95_ns": 191,
+    "samples": 10000,
+    "scope": "warm native operation including timer overhead"
+  },
+  "cozy_version": "0.3.4",
+  "esca_version": "0.4.0",
+  "parser_short_game": {
+    "max_ns": 7324,
+    "p50_ns": 3559,
+    "p95_ns": 3594,
+    "samples": 1000,
+    "scope": "warm native operation including timer overhead"
+  },
+  "perft": [
+    {
+      "depth": 5,
+      "nodes": 4865609,
+      "nodes_per_second": 169524495.40111303,
+      "position": "start",
+      "seconds": 0.02870151
+    },
+    {
+      "depth": 4,
+      "nodes": 4085603,
+      "nodes_per_second": 267439698.79410025,
+      "position": "kiwipete",
+      "seconds": 0.015276726
+    }
+  ],
+  "scope": "RESEARCH_ONLY native release; no WASM, mobile, engine or production benchmark"
+}

@@ -1,0 +1,49 @@
+{
+  "itemId": "c2gm-own-0012",
+  "pool": "TRAINING",
+  "skill": "CALCULATION",
+  "theme": "smothered-mate",
+  "depth": "DECISION",
+  "truthSourceType": "PREPARED_SOLUTION",
+  "defaultReviewPolicy": "IMMEDIATE",
+  "interaction": "SINGLE",
+  "answerKind": "ONE_PLY",
+  "difficultyBand": 4,
+  "reviewForm": "SAME_THEME",
+  "mustKnow": false,
+  "drill": "FIND_THE_WIN",
+  "position": {
+    "positionId": "c2gm-own-0012-pos",
+    "rootFen": "5r1k/6pp/7N/3Q4/8/8/6PP/6K1 w - - 0 1",
+    "history": {
+      "startFen": "5r1k/6pp/7N/3Q4/8/8/6PP/6K1 w - - 0 1",
+      "moves": [],
+      "completeness": "PARTIAL"
+    }
+  },
+  "prompt": {
+    "question": null,
+    "closedAnswer": null,
+    "reasons": [],
+    "freeTextReason": false
+  },
+  "truth": {
+    "kind": "PREPARED_SOLUTION",
+    "move": "d5g8",
+    "keyReply": null,
+    "verification": {
+      "verificationId": "kv-c2gm-own-0012",
+      "manifestSha256": "b363dd9c92d345da9be85f7b1df27bf984d28692a14ac93a4e084bcdcf87d108",
+      "depth": 20,
+      "marginCp": 100,
+      "readings": []
+    },
+    "explanation": "Qg8+! Rxg8 is forced, because the knight on h6 covers g8, and Nf7# follows: the smothered mate in two. Nf7+ also wins, but takes twice as long."
+  },
+  "explanation": "Qg8+! Rxg8 is forced, because the knight on h6 covers g8, and Nf7# follows: the smothered mate in two. Nf7+ also wins, but takes twice as long.",
+  "source": {
+    "sourceId": "c2gm-own-curated",
+    "rightsTag": "OWN",
+    "locator": "Composed for chess2gm; key move screened with Stockfish 19 at depth 20"
+  }
+}

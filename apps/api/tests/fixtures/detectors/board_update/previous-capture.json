@@ -1,0 +1,104 @@
+[
+  {
+    "id": "rook-captured-then-left-the-pawn-square",
+    "fen": "k7/8/3p4/4P3/8/8/8/3RK3 w - - 0 1",
+    "line": [
+      "d1d6",
+      "a8b7",
+      "d6d7",
+      "b7b8",
+      "e5d6"
+    ],
+    "legalPlies": 4,
+    "status": "OBSERVED",
+    "evidence": [
+      [
+        "n1",
+        "n5"
+      ]
+    ]
+  },
+  {
+    "id": "bishop-captured-then-left-the-pawn-square",
+    "fen": "k7/8/3p4/2B1P3/8/8/8/4K3 w - - 0 1",
+    "line": [
+      "c5d6",
+      "a8b7",
+      "d6c5",
+      "b7a8",
+      "e5d6"
+    ],
+    "legalPlies": 4,
+    "status": "OBSERVED",
+    "evidence": [
+      [
+        "n1",
+        "n5"
+      ]
+    ]
+  },
+  {
+    "id": "black-pawn-attempts-earlier-removed-target",
+    "fen": "3rk3/8/8/8/4p3/3P4/8/K7 b - - 0 1",
+    "line": [
+      "d8d3",
+      "a1b2",
+      "d3d2",
+      "b2b1",
+      "e4d3"
+    ],
+    "legalPlies": 4,
+    "status": "OBSERVED",
+    "evidence": [
+      [
+        "n1",
+        "n5"
+      ]
+    ]
+  },
+  {
+    "id": "pawn-takes-present-piece",
+    "fen": "k7/8/3p4/4P3/8/8/8/3RK3 w - - 0 1",
+    "line": [
+      "e5d6"
+    ],
+    "legalPlies": 1,
+    "status": "OBSERVED",
+    "evidence": []
+  },
+  {
+    "id": "legal-en-passant-target-is-empty",
+    "fen": "k7/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+    "line": [
+      "e5d6"
+    ],
+    "legalPlies": 1,
+    "status": "OBSERVED",
+    "evidence": []
+  },
+  {
+    "id": "legal-sacrifice-and-recapture",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": [
+      "e2e4",
+      "e7e5",
+      "f1c4",
+      "b8c6",
+      "c4f7",
+      "e8f7"
+    ],
+    "legalPlies": 6,
+    "status": "OBSERVED",
+    "evidence": []
+  },
+  {
+    "id": "diagonal-at-empty-square-without-capture-history",
+    "fen": "k7/8/8/4P3/8/8/8/4K3 w - - 0 1",
+    "line": [
+      "e5d6"
+    ],
+    "legalPlies": 0,
+    "status": "NOT_ASSESSED",
+    "evidence": []
+  }
+]

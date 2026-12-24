@@ -1,0 +1,118 @@
+[
+  {
+    "id": "omitted-check-at-leaf",
+    "fen": "k7/8/8/8/8/8/4r3/4K2R w - - 0 1",
+    "line": ["e1d1"],
+    "reply": "e2d2",
+    "scores": {
+      "n1": {"kind": "CP", "cp": 160, "perspective": "ROOT_SIDE", "bound": "EXACT"},
+      "reply": {"kind": "CP", "cp": -110, "perspective": "ROOT_SIDE", "bound": "EXACT"}
+    },
+    "expected": [["n1"]]
+  },
+  {
+    "id": "omitted-capture-with-different-continuation",
+    "fen": "k7/8/3p4/4P3/8/8/8/4K3 w - - 0 1",
+    "line": ["e1d1", "a8b8"],
+    "reply": "d6e5",
+    "scores": {
+      "n1": {"kind": "CP", "cp": -120, "perspective": "ROOT_SIDE", "bound": "EXACT"},
+      "n2": {"kind": "CP", "cp": 210, "perspective": "ROOT_SIDE", "bound": "EXACT"},
+      "reply": {"kind": "CP", "cp": -120, "perspective": "ROOT_SIDE", "bound": "EXACT"}
+    },
+    "expected": [["n1"]]
+  },
+  {
+    "id": "quiet-threat-with-black-root-and-white-score-bounds",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+    "line": ["e7e5"],
+    "reply": "d2d4",
+    "scores": {
+      "n1": {"kind": "CP", "cp": -180, "perspective": "WHITE", "bound": "UPPER"},
+      "reply": {"kind": "CP", "cp": 50, "perspective": "WHITE", "bound": "LOWER"}
+    },
+    "expected": [["n1"]]
+  },
+  {
+    "id": "unchanged-at-the-margin-boundary",
+    "fen": "k7/8/8/8/8/8/4r3/4K2R w - - 0 1",
+    "line": ["e1d1"],
+    "reply": "e2d2",
+    "scores": {
+      "n1": {"kind": "CP", "cp": 120, "perspective": "ROOT_SIDE", "bound": "EXACT"},
+      "reply": {"kind": "CP", "cp": -20, "perspective": "ROOT_SIDE", "bound": "EXACT"}
+    },
+    "expected": []
+  },
+  {
+    "id": "unchanged-objective-result",
+    "fen": "k7/8/8/8/8/8/4r3/4K2R w - - 0 1",
+    "line": ["e1d1"],
+    "reply": "e2d2",
+    "scores": {
+      "n1": {"kind": "CP", "cp": 120, "perspective": "ROOT_SIDE", "bound": "EXACT"},
+      "reply": {"kind": "CP", "cp": 120, "perspective": "ROOT_SIDE", "bound": "EXACT"}
+    },
+    "expected": []
+  },
+  {
+    "id": "slower-sound-win",
+    "fen": "k7/8/8/8/8/8/4r3/4K2R w - - 0 1",
+    "line": ["e1d1"],
+    "reply": "e2d2",
+    "scores": {
+      "n1": {"kind": "MATE", "distanceMoves": 2, "distancePlies": 4, "winningColor": "w", "bound": "EXACT"},
+      "reply": {"kind": "MATE", "distanceMoves": 5, "distancePlies": 9, "winningColor": "w", "bound": "EXACT"}
+    },
+    "expected": []
+  },
+  {
+    "id": "authored-one-ply-answer",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": ["e2e4"],
+    "drill": "NEXT_MOVE",
+    "expected": "NO_AUTHORED_CONTINUATION"
+  },
+  {
+    "id": "required-reply-entered-legally",
+    "fen": "k7/8/3p4/4P3/8/8/8/4K3 w - - 0 1",
+    "line": ["e1d1", "d6e5"],
+    "reply": "d6e5",
+    "scores": {
+      "reply": {"kind": "CP", "cp": -120, "perspective": "ROOT_SIDE", "bound": "EXACT"}
+    },
+    "expected": []
+  },
+  {
+    "id": "required-unit-result-missing",
+    "fen": "k7/8/8/8/8/8/4r3/4K2R w - - 0 1",
+    "line": ["e1d1"],
+    "reply": "e2d2",
+    "scores": {
+      "n1": {"kind": "CP", "cp": 180, "perspective": "ROOT_SIDE", "bound": "EXACT"}
+    },
+    "expected": "REQUIRED_REPLY_SCORE_UNAVAILABLE"
+  },
+  {
+    "id": "bounds-cannot-prove-the-loss",
+    "fen": "k7/8/8/8/8/8/4r3/4K2R w - - 0 1",
+    "line": ["e1d1"],
+    "reply": "e2d2",
+    "scores": {
+      "n1": {"kind": "CP", "cp": 160, "perspective": "ROOT_SIDE", "bound": "UPPER"},
+      "reply": {"kind": "CP", "cp": -110, "perspective": "ROOT_SIDE", "bound": "LOWER"}
+    },
+    "expected": "REPLY_COMPARISON_UNAVAILABLE"
+  },
+  {
+    "id": "pinned-attacker-cannot-take-target",
+    "fen": "4k3/4r3/7N/8/8/8/8/K3R3 w - - 0 1",
+    "line": ["a1b1"],
+    "reply": "e7e6",
+    "scores": {
+      "n1": {"kind": "CP", "cp": 160, "perspective": "ROOT_SIDE", "bound": "EXACT"},
+      "reply": {"kind": "CP", "cp": -110, "perspective": "ROOT_SIDE", "bound": "EXACT"}
+    },
+    "expected": "DIRECT_THREAT_UNVERIFIED"
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "kind": "crate",
+    "name": "axum",
+    "source": "https://crates.io/api/v1/crates/axum",
+    "num": "0.8.9",
+    "license": "MIT",
+    "rust_version": "1.80",
+    "created_at": "2026-04-14T07:55:20.258398Z",
+    "repository": "https://github.com/tokio-rs/axum",
+    "description": "HTTP routing and request handling library that focuses on ergonomics and modularity"
+  },
+  {
+    "kind": "crate",
+    "name": "tokio",
+    "source": "https://crates.io/api/v1/crates/tokio",
+    "num": "1.54.0",
+    "license": "MIT",
+    "rust_version": "1.85",
+    "created_at": "2026-10-19T16:33:48.987430Z",
+    "repository": "https://github.com/tokio-rs/tokio",
+    "description": "An event-driven, non-blocking I/O platform for writing asynchronous I/O\nbacked applications.\n"
+  },
+  {
+    "kind": "crate",
+    "name": "sqlx",
+    "source": "https://crates.io/api/v1/crates/sqlx",
+    "num": "0.9.0",
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.94.0",
+    "created_at": "2026-05-21T17:35:53.403466Z",
+    "repository": "https://github.com/launchbadge/sqlx",
+    "description": "\ud83e\uddf0 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite."
+  },
+  {
+    "kind": "crate",
+    "name": "cozy-chess",
+    "source": "https://crates.io/api/v1/crates/cozy-chess",
+    "num": "0.3.4",
+    "license": "MIT",
+    "rust_version": null,
+    "created_at": "2024-04-05T10:50:33.463469Z",
+    "repository": "https://github.com/analog-hors/cozy-chess/",
+    "description": "Rust Chess and Chess960 move generation library"
+  },
+  {
+    "kind": "crate",
+    "name": "pgn_parser",
+    "source": "https://crates.io/api/v1/crates/pgn_parser",
+    "num": "0.2.2",
+    "license": "MIT",
+    "rust_version": null,
+    "created_at": "2023-11-15T20:08:53.109844Z",
+    "repository": null,
+    "description": "This is a simple PGN (Portable Game Notation) parser for chess games written in Rust. It allows you to parse PGN files and extract information about chess games."
+  },
+  {
+    "kind": "crate",
+    "name": "pgnparse",
+    "source": "https://crates.io/api/v1/crates/pgnparse",
+    "num": "0.1.15",
+    "license": "MIT",
+    "rust_version": null,
+    "created_at": "2021-01-21T07:56:18.828833Z",
+    "repository": "https://github.com/hyperchessbot/pgnparse",
+    "description": "Parse PGN to Rust struct ( headers as hash map, main line moves as san, uci, fen, epd records ) or to JSON. All lichess variants are supported. Custom starting position using FEN header is supported."
+  },
+  {
+    "kind": "crate",
+    "name": "pgn-parser",
+    "source": "https://crates.io/api/v1/crates/pgn-parser",
+    "num": "0.2.2",
+    "license": "MIT",
+    "rust_version": null,
+    "created_at": "2023-11-15T20:08:53.109844Z",
+    "repository": null,
+    "description": "This is a simple PGN (Portable Game Notation) parser for chess games written in Rust. It allows you to parse PGN files and extract information about chess games."
+  },
+  {
+    "kind": "crate",
+    "name": "pgn",
+    "source": "https://crates.io/api/v1/crates/pgn",
+    "num": "0.1.3",
+    "license": "non-standard",
+    "rust_version": null,
+    "created_at": "2021-11-23T23:16:32.866974Z",
+    "repository": "https://github.com/xeenypl/pgn.git",
+    "description": "command line pass word generator in rust."
+  },
+  {
+    "kind": "crate",
+    "name": "serde",
+    "source": "https://crates.io/api/v1/crates/serde",
+    "num": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.56",
+    "created_at": "2026-07-18T23:05:13.266456Z",
+    "repository": "https://github.com/serde-rs/serde",
+    "description": "A generic serialization/deserialization framework"
+  },
+  {
+    "kind": "crate",
+    "name": "schemars",
+    "source": "https://crates.io/api/v1/crates/schemars",
+    "num": "1.2.3",
+    "license": "MIT",
+    "rust_version": "1.74",
+    "created_at": "2026-10-12T20:30:07.644403Z",
+    "repository": "https://github.com/GREsau/schemars",
+    "description": "Generate JSON Schemas from Rust code"
+  },
+  {
+    "kind": "crate",
+    "name": "ts-rs",
+    "source": "https://crates.io/api/v1/crates/ts-rs",
+    "num": "12.0.1",
+    "license": "MIT",
+    "rust_version": "1.78.0",
+    "created_at": "2026-01-31T19:05:25.017774Z",
+    "repository": "https://github.com/Aleph-Alpha/ts-rs",
+    "description": "generate typescript bindings from rust types"
+  },
+  {
+    "kind": "crate",
+    "name": "wasm-bindgen",
+    "source": "https://crates.io/api/v1/crates/wasm-bindgen",
+    "num": "0.2.129",
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.81",
+    "created_at": "2026-09-25T07:13:40.367031Z",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+    "description": "Easy support for interacting between JS and Rust.\n"
+  },
+  {
+    "kind": "crate",
+    "name": "utoipa",
+    "source": "https://crates.io/api/v1/crates/utoipa",
+    "num": "6.0.0",
+    "license": "MIT OR Apache-2.0",
+    "rust_version": "1.88",
+    "created_at": "2026-09-22T22:30:17.822880Z",
+    "repository": "https://github.com/juhaku/utoipa",
+    "description": "Compile time generated OpenAPI documentation for Rust"
+  },
+  {
+    "kind": "npm",
+    "name": "react",
+    "source": "https://registry.npmjs.org/react",
+    "version": "19.3.1",
+    "license": "MIT",
+    "engines": {
+      "node": ">=0.10.0"
+    },
+    "peerDependencies": null,
+    "published": "2026-10-14T16:47:15.290Z",
+    "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="
+  },
+  {
+    "kind": "npm",
+    "name": "react-dom",
+    "source": "https://registry.npmjs.org/react-dom",
+    "version": "19.3.1",
+    "license": "MIT",
+    "engines": null,
+    "peerDependencies": {
+      "react": "^19.3.1"
+    },
+    "published": "2026-10-14T16:49:10.081Z",
+    "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="
+  },
+  {
+    "kind": "npm",
+    "name": "typescript",
+    "source": "https://registry.npmjs.org/typescript",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "engines": {
+      "node": ">=16.20.0"
+    },
+    "peerDependencies": null,
+    "published": "2026-07-08T15:55:18.431Z",
+    "integrity": "sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA=="
+  },
+  {
+    "kind": "npm",
+    "name": "vite",
+    "source": "https://registry.npmjs.org/vite",
+    "version": "8.3.4",
+    "license": "MIT",
+    "engines": {
+      "node": "^20.19.0 || >=22.12.0"
+    },
+    "peerDependencies": {
+      "tsx": "^4.8.1",
+      "jiti": ">=1.21.0",
+      "less": "^4.0.0",
+      "sass": "^1.70.0",
+      "yaml": "^2.4.2",
+      "stylus": ">=0.54.8",
+      "terser": "^5.16.0",
+      "esbuild": "^0.27.0 || ^0.28.0",
+      "sugarss": "^5.0.0",
+      "@types/node": "^20.19.0 || >=22.12.0",
+      "sass-embedded": "^1.70.0",
+      "@vitejs/devtools": "^0.7.1"
+    },
+    "published": "2026-10-08T12:07:04.441Z",
+    "integrity": "sha512-IftLE8phJhdNRIGNEV4JCCvfNScoZQVfcXaN8TQropWGJtOHcu+iAB9pHcuGvmEb/kddw0LBe/jS8ztdC6xdiQ=="
+  },
+  {
+    "kind": "npm",
+    "name": "@vitejs/plugin-react",
+    "source": "https://registry.npmjs.org/@vitejs%2fplugin-react",
+    "version": "6.1.2",
+    "license": "MIT",
+    "engines": {
+      "node": "^20.19.0 || >=22.12.0"
+    },
+    "peerDependencies": {
+      "vite": "^8.0.0",
+      "oxc-transform-react": "^0.152.0",
+      "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0",
+      "babel-plugin-react-compiler": "^1.0.0"
+    },
+    "published": "2026-10-05T10:08:27.143Z",
+    "integrity": "sha512-fhJNGUdscQa4HkI0xFxwonWyhnVReCPDbXI7FH7jmzpnVCrFQI7PRrhWecO263610vOrs9tr2Y4xcf8uAdFxbw=="
+  },
+  {
+    "kind": "npm",
+    "name": "tailwindcss",
+    "source": "https://registry.npmjs.org/tailwindcss",
+    "version": "4.3.3",
+    "license": "MIT",
+    "engines": null,
+    "peerDependencies": null,
+    "published": "2026-07-16T12:03:35.267Z",
+    "integrity": "sha512-gOhV3P7ufE62QDGg1zVaTgCR+EtPv92k2nIhVcVKcLmxT1sUBsQGhnZj175j+MqRt4zLF7ic+sCYjfhxMxj7YQ=="
+  },
+  {
+    "kind": "npm",
+    "name": "@tailwindcss/vite",
+    "source": "https://registry.npmjs.org/@tailwindcss%2fvite",
+    "version": "4.3.3",
+    "license": "MIT",
+    "engines": null,
+    "peerDependencies": {
+      "vite": "^5.2.0 || ^6 || ^7 || ^8"
+    },
+    "published": "2026-07-16T12:04:06.316Z",
+    "integrity": "sha512-yYU8cogLeSh/ms2jh8Fj7jaba/EWa7Ja6GoUqYZaraEuCI5YS6ms6ObZgjjedm+jm6XZjdNRWBpPP6Z86oOxcw=="
+  },
+  {
+    "kind": "npm",
+    "name": "zod",
+    "source": "https://registry.npmjs.org/zod",
+    "version": "4.6.7",
+    "license": "MIT",
+    "engines": null,
+    "peerDependencies": null,
+    "published": "2026-10-12T16:29:37.778Z",
+    "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="
+  },
+  {
+    "kind": "crate",
+    "name": "esca",
+    "source": "https://crates.io/api/v1/crates/esca",
+    "num": "0.4.0",
+    "license": "MIT",
+    "rust_version": "1.85.1",
+    "created_at": "2026-09-11T16:25:03.872431Z",
+    "repository": "https://github.com/AnglerfishChess/esca",
+    "checksum": "cc0d63e7c7710279b66b49f7fb0f4fa4a3ad32e699213290dabfc323d817fcf9"
+  }
+]

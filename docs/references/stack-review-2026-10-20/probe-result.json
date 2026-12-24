@@ -1,0 +1,109 @@
+{
+  "chessFixtures": [
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": null,
+      "id": "F-01",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": 3,
+      "id": "F-02",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": 1,
+      "id": "F-03",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": 1,
+      "id": "F-04",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": 1,
+      "id": "F-05",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": null,
+      "id": "F-06",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": null,
+      "id": "F-07",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": null,
+      "id": "F-08",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": null,
+      "id": "F-09",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": null,
+      "id": "F-10",
+      "shakmaty": "PASS"
+    },
+    {
+      "cozy": "PASS",
+      "firstIllegalPly": null,
+      "id": "F-11",
+      "shakmaty": "PASS"
+    }
+  ],
+  "generatedGradeSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "basePoints": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxBasePoints": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "basePoints",
+      "maxBasePoints"
+    ],
+    "title": "GradeWire",
+    "type": "object"
+  },
+  "generatedGradeType": "type GradeWire = { basePoints: number, maxBasePoints: number, };",
+  "largeIntegerJson": "{\"total\":9007199254740993}",
+  "largeIntegerType": "type CounterWire = { total: bigint, };",
+  "maiaTested": false,
+  "mobileBuildTested": false,
+  "overCeilingGradeAcceptedBySerdeShape": true,
+  "overCeilingGradeRejectedByExplicitSemanticValidation": true,
+  "scope": "NATIVE_LIBRARY_AND_CONTRACT_RESEARCH_ONLY",
+  "stockfishTested": false,
+  "unknownFieldRejectedBySerde": true,
+  "wasmBuildTested": false,
+  "jsLargeIntegerProbe": {
+    "wire": "{\"total\":9007199254740993}",
+    "parsedAsNumber": "9007199254740992",
+    "expected": "9007199254740993",
+    "precisionLost": true
+  }
+}
