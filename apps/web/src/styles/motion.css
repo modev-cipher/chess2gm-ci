@@ -1,0 +1,287 @@
+/* How things move. Screens swap in one move, overlays grow from what opened them, and everything can be interrupted.
+   Moves the player makes many times a minute (a piece, a key, a tab) are quick; rare ones (start, commit, finish) are not. */
+
+/* ---------- Screen to screen (lib/transition.ts) ----------
+   Layers from the back: the page's ground, the wall of lights, the screen, then what floats over it.
+   They are named only while something moves, so at rest none of them carries a stacking context of its own. */
+html[data-nav] {
+  .light {
+    view-transition-name: light;
+  }
+
+  main,
+  .sb-stage {
+    view-transition-name: screen;
+  }
+
+  .abar,
+  .sb-bar {
+    view-transition-name: bar;
+  }
+
+  .nav-here {
+    view-transition-name: nav-here;
+  }
+
+  .mnav {
+    view-transition-name: dock;
+  }
+
+  .mnav .nav-here {
+    view-transition-name: dock-here;
+  }
+
+  .sheet-backdrop {
+    view-transition-name: sheet;
+  }
+}
+
+html[data-nav="open"] .sb-boardhost > .bd,
+html[data-nav="leave"] :is(.sb-boardhost > .bd, .tb-board),
+html[data-nav="page"] .tb-board {
+  view-transition-name: board;
+}
+
+/* Part of a screen: everything but the part is already in place. */
+html[data-nav="part"] [data-part] {
+  view-transition-name: part;
+}
+
+::view-transition-group(part) {
+  animation: none;
+}
+
+::view-transition-old(part) {
+  animation: vt-out 80ms linear both;
+}
+
+::view-transition-new(part) {
+  animation: vt-in 190ms var(--ease) 30ms both;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--t-move);
+  animation-timing-function: var(--ease);
+}
+
+/* The wall is always live, never a photograph of itself, and it stays behind the screens that change in front of it. */
+::view-transition-old(root),
+::view-transition-old(light) {
+  display: none;
+}
+
+::view-transition-new(root),
+::view-transition-new(light),
+::view-transition-group(screen) {
+  animation: none;
+}
+
+/* The old screen leaves from exactly where it stood, at its own size. */
+::view-transition-old(screen) {
+  width: auto;
+  height: auto;
+  margin: var(--left-y, 0) 0 0 var(--left-x, 0);
+  animation: vt-out 90ms linear both;
+}
+
+::view-transition-new(screen) {
+  animation: vt-in 240ms var(--ease) 50ms both;
+}
+
+::view-transition-group(bar) {
+  z-index: 3;
+}
+
+::view-transition-group(nav-here) {
+  z-index: 4;
+  animation-duration: 290ms;
+}
+
+::view-transition-group(dock) {
+  z-index: 3;
+}
+
+::view-transition-group(dock-here) {
+  z-index: 4;
+  animation-duration: 290ms;
+}
+
+::view-transition-old(nav-here),
+::view-transition-old(dock-here) {
+  display: none;
+}
+
+::view-transition-new(nav-here),
+::view-transition-new(dock-here) {
+  animation: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* With nowhere to travel from or to, the mark comes and goes with the bar. */
+::view-transition-new(nav-here):only-child,
+::view-transition-new(dock-here):only-child {
+  animation: vt-fade 300ms linear both;
+}
+
+::view-transition-group(board) {
+  z-index: 2;
+  animation-duration: 420ms;
+}
+
+::view-transition-old(board),
+::view-transition-new(board) {
+  width: 100%;
+  height: 100%;
+}
+
+/* The new board comes up over the old one, which stays solid beneath it, so the table never goes dim. */
+::view-transition-old(board) {
+  animation: none;
+}
+
+::view-transition-new(board) {
+  animation: vt-fade 260ms linear 60ms both;
+}
+
+/* From one table to another it is the same board: it stays, and its pieces move. */
+html[data-nav="page"]::view-transition-old(board) {
+  display: none;
+}
+
+html[data-nav="page"]::view-transition-new(board) {
+  animation: none;
+}
+
+html[data-nav]::view-transition-old(board):only-child {
+  display: block;
+  animation: vt-out 90ms linear both;
+}
+
+html[data-nav]::view-transition-new(board):only-child {
+  animation: vt-in 240ms var(--ease) 50ms both;
+}
+
+html[data-nav="part"]::view-transition-old(screen) {
+  display: none;
+}
+
+html[data-nav="part"]::view-transition-new(screen) {
+  animation: none;
+}
+
+/* The theme changes in place. */
+html[data-nav="theme"]::view-transition-old(screen) {
+  animation: vt-out 260ms linear both;
+}
+
+html[data-nav="theme"]::view-transition-new(screen) {
+  animation: vt-fade 260ms linear both;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* ---------- Things that open over the page (lib/usePresence.ts) ---------- */
+.pop {
+  transform-origin: var(--from, 50% 0);
+  transition:
+    opacity var(--t-answer) linear,
+    scale var(--t-move) var(--ease),
+    translate var(--t-move) var(--ease);
+}
+
+.pop[data-shown="false"] {
+  opacity: 0;
+  scale: 0.97;
+  translate: 0 -4px;
+  pointer-events: none;
+  transition-duration: 100ms, 100ms, 100ms;
+}
+
+@starting-style {
+  .pop {
+    opacity: 0;
+    scale: 0.95;
+    translate: 0 -8px;
+  }
+}
+
+.veil-in {
+  transition: opacity var(--t-move) linear;
+}
+
+.veil-in > * {
+  transition:
+    opacity 180ms linear,
+    scale 300ms var(--ease),
+    translate 300ms var(--ease);
+}
+
+.veil-in[data-shown="false"] {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 150ms;
+}
+
+.veil-in[data-shown="false"] > * {
+  scale: 0.98;
+  translate: 0 6px;
+  transition-duration: 150ms;
+}
+
+@starting-style {
+  .veil-in {
+    opacity: 0;
+  }
+
+  .veil-in > * {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 14px;
+  }
+}
+
+/* ---------- Something new in a list or a panel ---------- */
+:is(.sb-cand, .sb-here, .sb-ctab, .co-notice, .notice-bar, .co-panel, .co-ask) {
+  transition:
+    opacity 180ms linear,
+    translate 240ms var(--ease),
+    background-color var(--t-answer) var(--ease);
+}
+
+@starting-style {
+  :is(.sb-cand, .sb-here, .co-notice, .notice-bar, .co-panel, .co-ask) {
+    opacity: 0;
+    translate: 0 6px;
+  }
+
+  .sb-ctab {
+    opacity: 0;
+    translate: -6px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

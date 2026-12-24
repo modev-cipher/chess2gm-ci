@@ -1,0 +1,24 @@
+{
+  "lessonId": "les-fork-basics",
+  "theme": "fork",
+  "skill": "TACTICS",
+  "title": "Knight Forks on Key Squares",
+  "rightsTag": "SYNTHETIC",
+  "sections": [
+    {
+      "heading": "Double Attack Geometry",
+      "body": "Look for squares where a knight simultaneously attacks the opponent king and an undefended heavy piece."
+    }
+  ],
+  "boards": [
+    {
+      "ordinal": 0,
+      "rootFen": "r3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+      "lines": [
+        ["d5c7", "e8d7", "c7a8"]
+      ],
+      "caption": "Nc7+ forks the black king and rook on a8."
+    }
+  ],
+  "practiceItems": []
+}

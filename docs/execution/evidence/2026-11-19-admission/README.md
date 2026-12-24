@@ -1,0 +1,7 @@
+# Submission admission and work-plan sizing
+
+T-007-07 exercised the authenticated Axum submission handler in-process with disposable PostgreSQL 18.6. The harness used distinct guest principals per client, one warmup burst per cell, and five measured bursts. Each burst started its clients together. Admission timing includes request handling, snapshot validation and the durable commit. Client network transit was outside the measurement.
+
+Each cell admitted all submissions before starting a single asynchronous fixture audit. The harness retired the other admitted jobs, resumed the representative job through the real supervisor, and checked that its sealed plan contained exactly the requested number of units. The 1,000- and 16,000-unit fixtures use wide sets of repeated legal coordinates with distinct captured node identities and authored reply coverage to stress the planner and its persistence.
+
+The advisory-lock statement time in `pg_stat_statements` includes time waiting for the lock and executing the statement. The harness resets statement counters after collecting admission metrics. The nested work-unit count statement then captures the repeated work-bound checks during plan expansion. Fixture audit and seal times include scheduling and observation through a 20 ms polling interval. They include no real engine search or network transport. The [measurement file](measurement.json) records the host, PostgreSQL image, samples, percentiles and statement timings for each cell.

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progress · specimen E</title>
+<script>try { const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studies/v2/lit.css">
+<style>
+/* Specimen E refines D. The first card answers four questions within seconds: where you want to go (goal),
+   where you stand (chess2gm's own measures, with counts and ranges), what is improving or holding you back, and what to do next.
+   External ratings live only with the goal and are labelled with their source; internal estimates never borrow their numbers. */
+.pd { --gap: 20px; max-width: 1240px; margin: 0 auto; padding: 32px var(--gap) 72px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 12px; }
+.span12 { grid-column: 1 / -1; } .span7 { grid-column: span 7; } .span5 { grid-column: span 5; } .span6 { grid-column: span 6; }
+.pagehead { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 16px; margin-bottom: 8px; }
+.pagehead p { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.pagehead h1 { font-size: 40px; font-weight: 800; }
+.pagehead .seg { margin-left: auto; }
+.sec-t { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; margin: 34px 0 4px; }
+.sec-t h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.sec-t span { font-size: 13px; color: var(--ink-3); }
+.card { display: grid; gap: 18px; align-content: start; }
+.ch { display: flex; align-items: center; gap: 10px; }
+.ch h3 { font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.ch .more { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--ink-3); background: none; border: 0; cursor: pointer; padding: 4px 0; }
+.ch .more:hover { color: var(--ink); }
+.ch .more svg { width: 14px; height: 14px; transition: transform 160ms var(--ease); }
+.card.open .ch .more svg { transform: rotate(90deg); }
+.extra { display: none; padding-top: 16px; border-top: 1px solid var(--line); }
+.card.open .extra { display: grid; gap: 12px; }
+.say { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.say b { color: var(--ink); }
+.say.q { font-size: 12px; color: var(--ink-3); }
+.src { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-3); background: var(--raised-2); border: 1px solid var(--line); white-space: nowrap; }
+.src.in { color: var(--you-ink); background: var(--you-wash); border-color: transparent; }
+.src i { width: 10px; height: 10px; border-radius: 3px; background: currentColor; opacity: 0.7; }
+.src.in i { background: none; border: 0; opacity: 1; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='2' y='7' width='15' height='15' rx='2' fill='none' stroke='%23b07a12' stroke-width='2.4'/%3E%3Ccircle cx='17' cy='7' r='5' fill='%23e3a63a'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* At a glance: goal pane (destination) beside the summary pane (where you stand, what changed, what next). */
+.glance { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0; padding: 0; overflow: hidden; }
+.goalp { display: grid; gap: 16px; align-content: start; padding: 28px; background: var(--raised-2); border-right: 1px solid var(--line); }
+.goalp .k { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.goalp .k svg { width: 16px; height: 16px; color: var(--you); flex: none; }
+.goalp .k .src { margin-left: auto; }
+.goalp h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.goalp h2 small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+.dist { display: flex; align-items: baseline; gap: 10px; }
+.dist .now { font: 500 40px/1 var(--mono); letter-spacing: -0.03em; }
+.dist .now small { font-size: 18px; }
+.dist .lab { font-size: 13px; color: var(--ink-3); }
+.dist .lab b { display: block; font-size: 15px; color: var(--ink); }
+.track { position: relative; height: 44px; margin-top: 4px; }
+.track .rail { position: absolute; left: 0; right: 0; top: 10px; height: 8px; border-radius: 4px; background: var(--line); }
+.track .fill { position: absolute; left: 0; top: 10px; height: 8px; border-radius: 4px; background: var(--you); }
+.track .dot { position: absolute; top: 5px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--you); box-shadow: 0 0 0 4px var(--raised-2); }
+.track .flag { position: absolute; right: -2px; top: 0; width: 4px; height: 28px; border-radius: 2px; background: var(--ink-2); }
+.track span { position: absolute; top: 28px; font: 500 11px var(--mono); color: var(--ink-3); white-space: nowrap; }
+.track .s0 { left: 0; } .track .s1 { right: 0; color: var(--ink-2); }
+.goalp .say.q { margin-top: -4px; }
+.goalp .none { display: grid; gap: 12px; justify-items: start; }
+
+.sump { display: grid; gap: 20px; align-content: start; padding: 28px 28px 24px; }
+.sump h2 { font-size: 24px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; }
+.sump h2 em { font-style: normal; color: var(--you-ink); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-3); }
+.tile { display: grid; gap: 6px; align-content: start; padding: 14px 16px; }
+.tile + .tile { border-left: 1px solid var(--line); }
+.tile .l { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.tile .v { font: 500 30px/1 var(--mono); letter-spacing: -0.03em; }
+.tile .v small { font-size: 14px; color: var(--ink-3); margin-left: 2px; letter-spacing: 0; }
+.tile .d { font-size: 12px; line-height: 1.4; color: var(--ink-3); }
+.tile .d b { color: var(--ok); font-weight: 600; }
+.verd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.verd li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.verd li b { display: block; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 2px; }
+.verd .ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; }
+.verd .ic svg { width: 16px; height: 16px; }
+.verd .ok .ic { background: var(--ok-wash); color: var(--ok); } .verd .ok b { color: var(--ok); }
+.verd .bad .ic { background: var(--error-wash); color: var(--error); } .verd .bad b { color: var(--error); }
+.nextp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 16px 16px 16px 18px; border-radius: var(--r-3); background: var(--you-wash); }
+.nextp .t { font-size: 15px; font-weight: 700; }
+.nextp .t small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.nextp .go { grid-row: span 2; height: 44px; padding: 0 20px; font-size: 14px; }
+.why { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--ink-2); }
+.why li { display: inline-flex; align-items: center; gap: 6px; }
+.why svg { width: 13px; height: 13px; color: var(--you-ink); }
+.why a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Detail charts: labels sit on the marks; no legends. */
+svg.chart { width: 100%; height: auto; overflow: visible; }
+.chart .grid { stroke: var(--line); }
+.chart .goal { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.chart .ln { fill: none; stroke: var(--you); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .ln.ext { stroke: var(--ink-2); }
+.chart .band { fill: var(--you-wash); }
+.chart .pt { fill: var(--raised); stroke: var(--you); stroke-width: 2; }
+.chart .pt.ext { stroke: var(--ink-2); }
+.chart .now { fill: var(--you); } .chart .now.ext { fill: var(--ink); }
+.chart .t { font: 500 11px var(--mono); fill: var(--ink-3); }
+.chart .tl { font: 600 12px var(--ui); fill: var(--ink-2); }
+.chart .ty { font: 600 12px var(--ui); fill: var(--you-ink); }
+.big { font: 500 36px/1 var(--mono); letter-spacing: -0.03em; }
+.big small { font-size: 16px; color: var(--ink-3); margin-left: 4px; letter-spacing: 0; }
+.headnum { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.headnum span:not(.big) { font-size: 13px; color: var(--ink-3); }
+
+.calc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; padding: 28px; }
+.then-now { display: flex; align-items: flex-end; justify-content: center; gap: 28px; padding: 8px 0 0; }
+.then-now figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.then-now .tree { height: 168px; width: auto; }
+.then-now .past .tree .br.m, .then-now .past .tree .n.m { stroke: var(--ink-3); }
+.then-now .past .tree .lf.m { fill: var(--ink-3); }
+.then-now figcaption { display: grid; justify-items: center; gap: 2px; font-size: 12px; color: var(--ink-3); }
+.then-now figcaption b { font: 600 13px var(--ui); color: var(--ink-2); }
+.then-now .now figcaption b { color: var(--you-ink); }
+.then-now .arrow { align-self: center; color: var(--ink-3); margin-bottom: 40px; }
+.then-now .arrow svg { width: 22px; height: 22px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
+.kpi { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-content: start; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.kpi:nth-child(odd) { padding-right: 20px; border-right: 1px solid var(--line); }
+.kpi:nth-child(even) { padding-left: 20px; }
+.kpi:nth-last-child(-n+2) { border-bottom: 0; }
+.kpi .l { grid-column: 1 / -1; font-size: 13px; color: var(--ink-3); }
+.kpi .v { font: 500 30px/1 var(--mono); letter-spacing: -0.03em; }
+.kpi .v small { font-size: 14px; color: var(--ink-3); margin-left: 3px; letter-spacing: 0; }
+.kpi .sp { width: 96px; height: 30px; overflow: visible; }
+.sp .ln { fill: none; stroke: var(--you); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sp .ln.flat { stroke: var(--ink-3); }
+.sp .end { fill: var(--you); } .sp .end.flat { fill: var(--ink-3); }
+.kpi .kn { grid-column: 1 / -1; font-size: 12px; color: var(--ink-3); }
+
+.work3 { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.mist { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px 18px; align-content: start; padding: 22px; }
+.mist .board { width: 112px; padding: 5%; border-radius: var(--r-2); }
+.mist .t { padding-top: 30px; }
+.mist .t b { display: block; font-size: 16px; margin-bottom: 4px; }
+.mist .t span { font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+.mist .row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); }
+.mist { position: relative; }
+.mist .pin { position: absolute; top: 14px; right: 14px; }
+.mist.top { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--you) 45%, transparent); }
+.ba { display: grid; gap: 6px; }
+.ba div { display: grid; grid-template-columns: 48px 1fr 46px; align-items: center; gap: 8px; font-size: 11px; color: var(--ink-3); }
+.ba i { height: 8px; border-radius: 4px; background: var(--line-2); }
+.ba .r i { background: var(--you); }
+.ba .r.bad i { background: var(--error); }
+.ba b { font: 500 12px var(--mono); color: var(--ink); text-align: right; }
+.ba b small { color: var(--ink-3); font-size: 11px; }
+
+.squares { display: grid; gap: 14px; }
+.sq-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; }
+.sq-row .l { font-size: 14px; color: var(--ink-2); }
+.sq-row .l b { display: block; font-size: 15px; color: var(--ink); }
+.sq-row .n { font: 500 22px var(--mono); color: var(--ink); text-align: right; }
+.sq-row .n small { font-size: 13px; color: var(--ink-3); }
+.cells { grid-column: 1 / -1; display: flex; gap: 4px; }
+.cells i { width: 26px; height: 26px; border-radius: 4px; background: var(--sq-d); opacity: 0.28; }
+.cells i:nth-child(even) { background: var(--sq-l); }
+.cells i.on { opacity: 1; background: var(--you); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.conf { display: grid; gap: 12px; }
+.conf div { display: grid; grid-template-columns: 82px 1fr 64px; gap: 12px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.conf .bar { height: 12px; border-radius: 6px; background: var(--raised-2); overflow: hidden; }
+.conf .bar i { display: block; height: 100%; border-radius: 6px; background: var(--you); }
+.conf .bar.dim i { background: var(--line-2); }
+.conf b { font: 500 13px var(--mono); color: var(--ink); text-align: right; }
+
+.cons { grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 20px 24px; }
+.cons .fl { display: flex; align-items: center; gap: 12px; }
+.cons .fl span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--you-wash); color: var(--you-ink); }
+.cons .fl svg { width: 20px; height: 20px; }
+.cons .fl b { display: block; font-size: 18px; font-weight: 800; }
+.cons .fl small { font-size: 12px; color: var(--ink-3); }
+.wbars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; }
+.wbars div { display: grid; gap: 6px; justify-items: center; }
+.wbars i { width: 100%; height: 10px; border-radius: 5px; background: var(--line); }
+.wbars .met i { background: var(--you); }
+.wbars .now i { background: linear-gradient(90deg, var(--you) 66%, var(--line) 66%); }
+.wbars span { font: 500 11px var(--mono); color: var(--ink-3); white-space: nowrap; }
+.wbars .now span { color: var(--you-ink); font-weight: 600; }
+.cons .side { font-size: 13px; color: var(--ink-3); text-align: right; }
+.cons .side b { display: block; color: var(--ink); font-size: 14px; }
+
+.tb { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tb th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 0 0 6px; }
+.tb td { padding: 7px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.tb td + td, .tb th + th { text-align: right; font-family: var(--mono); }
+.foot { grid-column: 1 / -1; margin-top: 24px; font-size: 12px; color: var(--ink-3); }
+
+@media (max-width: 1099px) {
+  .glance { grid-template-columns: 1fr; }
+  .goalp { border-right: 0; border-bottom: 1px solid var(--line); }
+  .work3 { grid-template-columns: 1fr; }
+  .mist { grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr); }
+  .mist .row { grid-column: 3; grid-row: 1 / span 2; grid-template-columns: 1fr; padding-top: 0; border-top: 0; }
+}
+@media (max-width: 1023px) {
+  .span7, .span5, .span6 { grid-column: 1 / -1; }
+  .calc { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .pd { padding: 18px 12px 64px; }
+  .pagehead { flex-wrap: wrap; } .pagehead h1 { font-size: 32px; }
+  .pagehead .seg { margin-left: 0; width: 100%; } .pagehead .seg a { flex: 1; justify-content: center; padding: 0 6px; }
+  .sec-t { flex-direction: column; gap: 2px; margin-top: 26px; }
+  .goalp, .sump { padding: 20px; }
+  .sump h2 { font-size: 20px; }
+  .tiles { grid-template-columns: 1fr; }
+  .tile { grid-template-columns: 1fr auto; align-items: baseline; }
+  .tile .l { grid-column: 1; } .tile .v { grid-column: 2; grid-row: 1 / span 2; font-size: 26px; } .tile .d { grid-column: 1; }
+  .tile + .tile { border-left: 0; border-top: 1px solid var(--line); }
+  .verd { grid-template-columns: 1fr; }
+  .nextp { grid-template-columns: 1fr; } .nextp .go { grid-row: auto; width: 100%; }
+  .calc { padding: 20px; }
+  .kpis { grid-template-columns: 1fr; }
+  .kpi:nth-child(odd) { padding-right: 0; border-right: 0; } .kpi:nth-child(even) { padding-left: 0; }
+  .kpi:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .mist { grid-template-columns: 76px minmax(0, 1fr); padding: 18px; }
+  .mist .board { width: 76px; }
+  .mist .row { grid-column: 1 / -1; grid-row: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+  .cons { grid-template-columns: 1fr; gap: 16px; }
+  .cons .side { text-align: left; }
+  .wbars { gap: 5px; } .wbars div:not(.now):not(:first-child) span { visibility: hidden; }
+  .cells i { width: 22px; height: 22px; }
+  .appbar { grid-template-columns: auto 1fr auto; padding: 0 12px; } .appbar .nav { justify-content: center; } .nav a { padding: 8px; font-size: 13px; } .wordmark span { display: none; }
+}
+</style>
+</head>
+<body class="lamp">
+<div id="root"></div>
+<script type="module">
+import { I, appbar, board, modeGlyph, MODE, tree, mock, params } from './studies/v2/kit.js';
+
+const q = params();
+const theme = q.get('theme') ?? 'dark';
+const open = q.get('open');
+const kind = q.get('goal') ?? 'online';
+const CH = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>';
+const more = (label = 'Details') => `<button class="more" type="button">${label}${CH}</button>`;
+const isOpen = (id) => (open === id || open === 'all' ? 'open' : '');
+const EXT = (t) => `<span class="src"><i></i>${t}</span>`;
+const INT = '<span class="src in"><i></i>chess2gm</span>';
+
+// Each goal type supplies its own wording, source and history; a goal never edits the internal measures below it.
+const GOALS = {
+  online: {
+    k: 'Online rating', tag: EXT('Lichess'), title: 'Rapid 1900', sub: 'on Lichess', now: 1712, start: 1664, target: 1900, unit: '',
+    nowL: 'rapid now', startL: 'Sep 7', src: 'Fetched Oct 25 from your Lichess username.', why: 'Rapid goal: leaning toward longer calculation',
+    hist: { title: 'Lichess rapid rating', tag: EXT('Lichess'), pts: [[1664, 'Sep 7'], [1671], [1668, 'Sep 21'], [1685], [1693, 'Oct 5'], [1701], [1712, 'Oct 25']], lo: 1640, note: 'Your rating depends on games, opponents and form. chess2gm shows it next to your goal but doesn’t measure or promise it.' },
+  },
+  fide: {
+    k: 'FIDE rating', tag: EXT('Self-reported'), title: 'FIDE 2000', sub: 'standard rating', now: 1745, start: 1720, target: 2000, unit: '',
+    nowL: 'last entered', startL: 'Aug', src: 'You entered this. It isn’t checked against FIDE.', why: 'FIDE goal: leaning toward longer calculation',
+    hist: { title: 'FIDE rating you entered', tag: EXT('Self-reported'), pts: [[1720, 'Aug'], [1731, 'Sep'], [1745, 'Oct']], lo: 1700, note: 'Updated when you enter a new monthly rating. chess2gm doesn’t promise a rating change.' },
+  },
+  title: {
+    k: 'Title', tag: EXT('Self-reported'), title: 'FM title', sub: 'needs a FIDE rating of 2300', now: 2041, start: 2030, target: 2300, unit: '',
+    nowL: 'FIDE, last entered', startL: 'Aug', src: 'Rating you entered. Titles are awarded by FIDE.', why: 'Title goal: leaning toward longer calculation',
+    hist: { title: 'FIDE rating you entered', tag: EXT('Self-reported'), pts: [[2030, 'Aug'], [2022, 'Sep'], [2041, 'Oct']], lo: 2000, note: 'Updated when you enter a new monthly rating. chess2gm can’t promise a title.' },
+  },
+  training: {
+    k: 'Training goal', tag: INT, title: 'Strict OTB: hold 70%', sub: 'of first attempts', now: 41, start: 30, target: 70, unit: '%',
+    nowL: '9 of 22 lately', startL: 'Sep', src: 'Measured by chess2gm on your Strict OTB first attempts. 22 so far, so it will still move a lot.', why: 'Training goal: leaning toward Strict OTB practice',
+    hist: { title: 'Strict OTB first attempts held', tag: INT, pts: [[30, 'Sep'], [33], [38, 'Oct'], [41, 'Now']], lo: 0, pct: true, note: 'Each point is the share of your last few Strict OTB first attempts held. Small samples swing; read the trend, not one week.' },
+  },
+};
+const G = GOALS[kind];
+
+function goalPane() {
+  if (!G) return `<div class="goalp"><span class="k">${I.star}Your goal</span>
+    <div class="none"><h2>No goal set<small>Optional. A goal can shape which positions you get, and its reason is shown each time.</small></h2><button class="btn">${I.plus}Set a goal</button></div>
+    <p class="say q">Online rating, FIDE rating, a title or a training goal.</p></div>`;
+  const span = G.target - G.start, p = Math.max(0, Math.min(1, (G.now - G.start) / span));
+  return `<div class="goalp">
+    <span class="k">${I.star}Your goal · ${G.k}${G.tag}</span>
+    <h2>${G.title}<small>${G.sub}</small></h2>
+    <div class="dist"><span class="now">${G.now}<small>${G.unit}</small></span><span class="lab"><b>${G.target - G.now}${G.unit ? ' points' : ''} to go</b>${G.nowL}</span></div>
+    <div class="track" role="img" aria-label="From ${G.start}${G.unit} at ${G.startL} to ${G.now}${G.unit} now; goal ${G.target}${G.unit}.">
+      <span class="rail"></span><span class="fill" style="width:${p * 100}%"></span><span class="dot" style="left:${p * 100}%"></span><span class="flag"></span>
+      <span class="s0">${G.start}${G.unit} · ${G.startL}</span><span class="s1">${G.target}${G.unit}</span></div>
+    <p class="say q">${G.src}</p></div>`;
+}
+
+const tile = (l, v, d, tag = '') => `<div class="tile"><span class="l">${l}${tag}</span><span class="v">${v}</span><span class="d">${d}</span></div>`;
+function summaryPane() {
+  return `<div class="sump">
+    <h2>Your lines are <em>getting deeper</em>. The main thing holding you back is stopping before the forcing moves run out.</h2>
+    <div class="tiles">
+      ${tile('Estimated level', '1404<small>±122</small>', 'chess2gm estimate · was 1307 ±180 in Sep')}
+      ${tile('Moves deep', '5.2', '<b>up from 2.8</b> in Sep · average of 38 positions')}
+      ${tile('Solved first try', '13<small>/38</small>', 'about the same as Sep, on harder positions')}
+    </div>
+    <ul class="verd">
+      <li class="ok"><span class="ic">${I.depth}</span><span><b>Improving</b>Longer lines and more first moves checked, on harder positions.</span></li>
+      <li class="bad"><span class="ic">${I.target}</span><span><b>Holding you back</b>Stopping too early: 6 of your last 19 positions.</span></li>
+    </ul>
+    <div class="nextp">
+      <span class="t">Next: finish every forcing line<small>10-minute drill · 5 positions from your own slips</small></span>
+      <button class="go">${I.play}Start</button>
+      <ul class="why"><li>${I.check}Your most common slip</li>${G ? `<li>${I.star}${G.why}</li><li><a href="#">Change</a></li>` : ''}</ul>
+    </div></div>`;
+}
+
+function lineChart(pts, { W = 560, H = 200, lo, hi, step, target, ext = false, unit = '', band } = {}) {
+  const n = pts.length, R = W - 60;
+  const x = (i) => (i * R) / (n - 1), y = (v) => H - 26 - ((v - lo) / (hi - lo)) * (H - 46);
+  const d = pts.map(([v], i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join(' ');
+  const last = pts.at(-1)[0];
+  const ticks = []; for (let v = Math.ceil((lo + 1) / step) * step; v < hi; v += step) if (v !== target) ticks.push(v);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">
+    ${ticks.map((v) => `<line class="grid" x1="0" x2="${R}" y1="${y(v)}" y2="${y(v)}"/><text class="t" x="${W}" y="${y(v) + 4}" text-anchor="end">${v}${unit}</text>`).join('')}
+    ${target != null ? `<line class="goal" x1="0" x2="${R}" y1="${y(target)}" y2="${y(target)}"/><text class="tl" x="${W}" y="${y(target) + 4}" text-anchor="end">Goal ${target}${unit}</text>` : ''}
+    ${band ? `<path class="band" d="${pts.map(([v], i) => `${i ? 'L' : 'M'}${x(i)} ${y(v + band[i])}`).join(' ')} ${pts.map(([v], i) => [i, v]).reverse().map(([i, v]) => `L${x(i)} ${y(v - band[i])}`).join(' ')} Z"/>` : ''}
+    <path class="ln ${ext ? 'ext' : ''}" d="${d}"/>
+    ${pts.slice(0, -1).map(([v], i) => `<circle class="pt ${ext ? 'ext' : ''}" cx="${x(i)}" cy="${y(v)}" r="3.5"/>`).join('')}
+    <circle class="now ${ext ? 'ext' : ''}" cx="${R}" cy="${y(last)}" r="6"/><text class="${ext ? 'tl' : 'ty'}" x="${R - 10}" y="${y(last) - 12}" text-anchor="end">${last}${unit} now</text>
+    ${pts.map(([, l], i) => (l ? `<text class="t" x="${x(i)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${l}</text>` : '')).join('')}</svg>`;
+}
+const spark = (vals, flat = false) => {
+  const W = 96, H = 30, lo = Math.min(...vals), hi = Math.max(...vals);
+  const x = (i) => (i * W) / (vals.length - 1), y = (v) => H - 3 - ((v - lo) / Math.max(1e-9, hi - lo)) * (H - 6);
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="ln ${flat ? 'flat' : ''}" d="${vals.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${flat ? H / 2 : y(v)}`).join(' ')}"/><circle class="end ${flat ? 'flat' : ''}" cx="${W}" cy="${flat ? H / 2 : y(vals.at(-1))}" r="3"/></svg>`;
+};
+const ba = (a, b, of) => { const m = Math.max(a, b, 1); return `<div class="ba" aria-label="${a} of ${of} before, ${b} of ${of} recently">
+  <div><span>before</span><i style="width:${(a / m) * 100}%"></i><b>${a}<small>/${of}</small></b></div>
+  <div class="r ${b > a ? 'bad' : ''}"><span>recent</span><i style="width:${(b / m) * 100}%"></i><b>${b}<small>/${of}</small></b></div></div>`; };
+const cells = (n, of) => `<span class="cells" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+
+const MISTAKES = [
+  ['7K/8/k1P5/7p/8/8/8/8 w - - 0 1', 'Stopping too early', 'Your line ended while a check or capture was still on the board.', 7, 6, 'Drill this', true],
+  ['8/8/1KP5/3r4/8/8/8/k7 w - - 0 1', 'Missing their best reply', 'You expected a weaker answer. All three were defensive positions.', 1, 3, 'Drill this'],
+  ['1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1', 'Right line, wrong verdict', 'Calculated correctly, then judged the final position wrongly.', 3, 2, 'See positions'],
+];
+
+function goalHistory() {
+  if (!G) return '';
+  const h = G.hist, vals = h.pts.map(([v]) => v);
+  const hi = h.pct ? 80 : Math.max(G.target, ...vals) + 20, lo = h.pct ? 20 : h.lo;
+  return `<section class="card span5" aria-label="${h.title}">
+    <div class="ch"><h3>${h.title}</h3>${h.tag}</div>
+    ${lineChart(h.pts, { W: 440, H: 190, lo, hi, step: h.pct ? 20 : 100, target: G.target, ext: !h.pct, unit: h.pct ? '%' : '' })}
+    <p class="say q">${h.note}</p></section>`;
+}
+
+const goalLinks = [['online', 'Online'], ['fide', 'FIDE'], ['title', 'Title'], ['training', 'Training'], ['none', 'No goal']];
+const url = (o) => { const s = new URLSearchParams({ theme, goal: kind, ...(open ? { open } : {}), ...o }); if (!s.get('open')) s.delete('open'); return `studies/v2/progress-e.html?${s}`; };
+
+document.getElementById('root').innerHTML = `${appbar('Progress')}
+<main class="pd">
+  <header class="pagehead"><div><p>Last 6 weeks</p><h1>Progress</h1></div>
+    <nav class="seg" aria-label="Mode">${Object.entries(MODE).map(([k, m]) => `<a href="#" ${k === 'standard' ? 'aria-current="page"' : ''}>${modeGlyph(k, 22)}${m.name}</a>`).join('')}</nav></header>
+
+  <section class="card span12 glance" aria-label="At a glance">${goalPane()}${summaryPane()}</section>
+
+  <div class="sec-t"><h2>How you calculate</h2><span>Standard · from the trees you submit · 38 positions</span></div>
+  <section class="card span12 calc ${isOpen('calc')}" aria-label="How you calculate">
+    <div>
+      <div class="ch"><h3>Your typical tree</h3></div>
+      <div class="then-now" role="img" aria-label="Typical tree in September: one line, three moves deep. Now: three first moves, the main line six moves deep with side lines.">
+        <figure class="past">${tree([{ d: 3, m: 1 }], { u: 26, g: 22, r: 5 })}<figcaption><b>September</b>1 line · 3 moves</figcaption></figure>
+        <span class="arrow">${I.next}</span>
+        <figure class="now">${tree([{ d: 6, m: 1, side: [[3, 2]] }, { d: 3, side: [[1, 2]] }, { d: 2 }], { u: 26, g: 22, r: 5 })}<figcaption><b>Now</b>3 first moves · 6 deep</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <div class="ch"><h3>Week by week</h3>${INT}${more('Table')}</div>
+      <div class="kpis">
+        <div class="kpi"><span class="l">Moves deep</span><span class="v">5.2</span>${spark([2.8, 3.1, 3.6, 4.0, 4.6, 5.2])}<span class="kn">was 2.8 in mid-September</span></div>
+        <div class="kpi"><span class="l">First moves tried</span><span class="v">2.5</span>${spark([1.4, 1.6, 1.9, 2.1, 2.3, 2.5])}<span class="kn">was 1.4</span></div>
+        <div class="kpi"><span class="l">Side lines checked</span><span class="v">1.2</span>${spark([0.4, 0.5, 0.7, 0.9, 1.0, 1.2])}<span class="kn">was 0.4</span></div>
+        <div class="kpi"><span class="l">Solved on the first try</span><span class="v">13<small>/38</small></span>${spark([33, 31, 36, 34, 37, 34], true)}<span class="kn">about the same, while position difficulty rose from ~1290 to ~1420</span></div>
+      </div>
+      <div class="extra"><table class="tb"><tr><th>Week of</th><th>Positions</th><th>Moves deep</th><th>First moves</th><th>Side lines</th><th>First try</th></tr>
+        ${[['Sep 14', 6, 2.8, 1.4, 0.4, '2/6'], ['Sep 21', 7, 3.1, 1.6, 0.5, '2/7'], ['Sep 28', 5, 3.6, 1.9, 0.7, '2/5'], ['Oct 5', 7, 4.0, 2.1, 0.9, '2/7'], ['Oct 12', 8, 4.6, 2.3, 1.0, '3/8'], ['This week', 5, 5.2, 2.5, 1.2, '2/5']].map((r) => `<tr>${r.map((c, i) => `<td>${typeof c === 'number' && i > 1 ? c.toFixed(1) : c}</td>`).join('')}</tr>`).join('')}</table></div>
+    </div>
+  </section>
+
+  <div class="sec-t"><h2>What to work on</h2><span>from your receipts · last 19 positions against the 19 before</span></div>
+  <div class="work3">
+    ${MISTAKES.map(([fen, t, s, a, b, cta, top]) => `<section class="card mist ${top ? 'top' : ''}" aria-label="${t}">${top ? '<span class="pin src in"><i></i>In your next drill</span>' : ''}${board(fen, { coords: false, label: `Example position: ${t}` })}<div class="t"><b>${t}</b><span>${s}</span></div><div class="row">${ba(a, b, 19)}<button class="btn sm">${cta}</button></div></section>`).join('')}
+  </div>
+
+  <div class="sec-t"><h2>Where you stand</h2><span>chess2gm’s estimate and your goal, shown apart</span></div>
+  <section class="card ${G ? 'span7' : 'span12'} ${isOpen('level')}" aria-label="Estimated level">
+    <div class="ch"><h3>Estimated level</h3>${INT}${more('How it’s worked out')}</div>
+    <div class="headnum"><span class="big">1404<small>±122</small></span><span>likely between 1282 and 1526</span></div>
+    ${lineChart([[1307, 'Sep 14'], [1330], [1352, 'Sep 28'], [1368], [1391, 'Oct 12'], [1404, 'Now']], { W: 600, H: 190, lo: 1100, hi: 1600, step: 200, band: [180, 168, 150, 140, 130, 122] })}
+    <p class="say">Rising, and the range is narrowing. It weighs <b>how hard each position was</b>, so harder positions can raise it even when you miss some.</p>
+    <div class="extra"><p class="say">A provisional model of your calculation in Standard mode, not a chess rating, and not on the same scale as Lichess or FIDE. It updates after each first attempt; reviews don’t count.</p></div>
+  </section>
+  ${goalHistory()}
+
+  <div class="sec-t"><h2>What sticks</h2><span>positions that came back later</span></div>
+  <section class="card span7 ${isOpen('sticks')}" aria-label="What sticks">
+    <div class="ch"><h3>Solved stays solved?</h3>${more()}</div>
+    <div class="squares">
+      <div class="sq-row"><span class="l"><b>The same position, days later</b>Each square is a review; filled means it held.</span><span class="n">3<small>/9</small></span>${cells(3, 9)}</div>
+      <div class="sq-row"><span class="l"><b>A related position you hadn’t seen</b>The idea, on a new board.</span><span class="n">3<small>/5</small></span>${cells(3, 5)}</div>
+    </div>
+    <div class="extra"><p class="say">Reviews come back after 1, 3, 7 and 21 days. <b>5 are waiting</b> now.</p></div>
+  </section>
+  <section class="card span5" aria-label="When you feel sure">
+    <div class="ch"><h3>When you feel sure</h3></div>
+    <div class="conf">
+      <div><span>“Sure”</span><span class="bar"><i style="width:27%"></i></span><b>4 of 15</b></div>
+      <div><span>“Fairly”</span><span class="bar dim"><i style="width:36%"></i></span><b>5 of 14</b></div>
+      <div><span>“Not sure”</span><span class="bar dim"><i style="width:33%"></i></span><b>3 of 9</b></div>
+    </div>
+    <p class="say">So far, lines you feel sure about hold <b>no more often</b> than the rest. Few positions yet, so treat it as a hint.</p>
+  </section>
+
+  <div class="sec-t"><h2>Consistency</h2><span>showing up · kept apart from your learning</span></div>
+  <section class="card span12 cons" aria-label="Consistency">
+    <div class="fl"><span>${I.flame}</span><div><b>2 weeks in a row</b><small>longest 3 weeks</small></div></div>
+    <div class="wbars" role="img" aria-label="6 of the last 7 weeks reached 3 training days. This week 2 of 3 so far.">
+      ${[['Sep 7', 'met'], ['Sep 14', 'met'], ['Sep 21', 'met'], ['Sep 28', ''], ['Oct 5', 'met'], ['Oct 12', 'met'], ['This week', 'now']].map(([l, c]) => `<div class="${c}"><i></i><span>${l}</span></div>`).join('')}
+    </div>
+    <div class="side"><b>2 of 3 days this week</b>one more completes it</div>
+  </section>
+
+  <p class="foot">Specimen with sample data. Counts appear next to every rate; chess2gm measures are marked, external ratings show their source.</p>
+</main>
+${mock([goalLinks.map(([k, l]) => [url({ goal: k }), l, kind === k]),
+  [[url({ open: '' }), 'Default', !open], [url({ open: 'all' }), 'Details open', open === 'all']],
+  [[url({ theme: theme === 'dark' ? 'light' : 'dark' }), theme === 'dark' ? 'Light' : 'Dark', false]]])}`;
+document.querySelectorAll('.more').forEach((b) => b.addEventListener('click', () => b.closest('.card').classList.toggle('open')));
+</script>
+</body>
+</html>

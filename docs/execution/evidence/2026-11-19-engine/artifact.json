@@ -1,0 +1,40 @@
+{
+  "status": "APPROVED",
+  "scope": "SERVER_ONLY",
+  "version": "19",
+  "target": "linux-x86-64-universal",
+  "release": "https://github.com/official-stockfish/Stockfish/releases/tag/sf_19",
+  "sourceCommit": "edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+  "distribution": {
+    "download": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz",
+    "sha256": "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f",
+    "bytes": 81388977
+  },
+  "binary": {
+    "name": "stockfish-linux-x86-64-universal",
+    "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "bytes": 103153472
+  },
+  "network": {
+    "name": "nn-1a298aa575a0.nnue",
+    "download": "https://tests.stockfishchess.org/api/nn/nn-1a298aa575a0.nnue",
+    "sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+    "bytes": 98511183
+  },
+  "evaluatorManifestSha256": "b363dd9c92d345da9be85f7b1df27bf984d28692a14ac93a4e084bcdcf87d108",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "notice": "https://github.com/official-stockfish/Stockfish/blob/sf_19/Copying.txt",
+    "source": "https://github.com/official-stockfish/Stockfish/tree/edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+    "sourceOffer": "Retain the upstream archive, its license and notices, the release source with build scripts, and the exact NNUE file. If a server image is distributed, offer its corresponding source bundle to recipients from the distribution location alongside the image. If the build is modified, retain and offer the patches and build steps used for that image."
+  },
+  "observed": [
+    "Archive SHA-256 matched release metadata",
+    "Native executable reported Stockfish 19 and returned uciok and readyok",
+    "Exported embedded NNUE hash matched the independent upstream NNUE download"
+  ],
+  "approval": {
+    "date": "2026-11-19",
+    "scope": "Official Stockfish 19 Linux x86-64 universal build for server use"
+  }
+}

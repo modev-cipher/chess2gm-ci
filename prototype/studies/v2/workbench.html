@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workbench · v2</title>
+<script>try { const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studies/v2/lit.css">
+<style>
+body { overflow: hidden; }
+.wb { height: 100dvh; display: grid; grid-template-rows: 60px minmax(0, 1fr); }
+
+/* Bar */
+.wbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.wbar .wordmark svg { width: 22px; height: 22px; }
+.pips-s { display: flex; align-items: center; gap: 6px; font: 500 12px var(--mono); color: var(--ink-3); }
+.pips-s i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--raised-2); }
+.pips-s i.done { background: var(--ink-3); border-color: var(--ink-3); }
+.pips-s i.now { border-color: var(--you); box-shadow: 0 0 0 1px var(--you); background: var(--you-wash); }
+.wbar-r { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.mbadge, .clock { display: inline-flex; align-items: center; gap: 8px; height: 40px; border-radius: var(--r-2); border: 1px solid var(--line); background: var(--raised); }
+.mbadge { padding: 0 12px 0 6px; font-size: 13px; font-weight: 700; }
+.mbadge .mg { width: 30px; height: 30px; }
+.clock { padding: 0 12px; font: 500 15px var(--mono); }
+
+/* Desk: three columns locked to the board.
+   Row 1 is a header row shared by all columns; the side cards run exactly from the board's top edge to the verdict's bottom edge. */
+.desk {
+  --gap: 20px; --head: 40px; --below: 100px;
+  --S: min(calc(100dvh - 60px - 2 * var(--gap) - var(--head) - var(--below) - 2 * 12px), calc(100vw - 4 * var(--gap) - 2 * 272px));
+  display: grid; grid-template-columns: minmax(272px, 1fr) var(--S) minmax(272px, 1fr); grid-template-rows: var(--head) var(--S) var(--below);
+  column-gap: var(--gap); row-gap: 12px; padding: var(--gap); min-height: 0;
+}
+.colh { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.colh h2 { font-size: 15px; font-weight: 700; color: var(--ink-2); letter-spacing: 0; }
+.colh .chip { margin-left: auto; }
+.c1 { grid-column: 1; } .c2 { grid-column: 2; } .c3 { grid-column: 3; }
+.tall { grid-row: 2 / 4; display: grid; min-height: 0; padding: 20px; overflow: auto; }
+
+/* Lines */
+.rails { list-style: none; margin: 0; padding: 0; position: relative; align-self: start; }
+.rails li { position: relative; display: flex; align-items: center; gap: 8px; height: 30px; padding-left: calc(26px + var(--lane) * 16px); padding-right: 6px; border-radius: var(--r-1); font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.rails li.cur { background: var(--you-wash); color: var(--ink); }
+.rails li .n { font: 500 11px var(--mono); color: var(--ink-3); min-width: 22px; }
+.rails li .tg { font: 700 11px var(--mono); color: var(--you-ink); }
+.rails li .end { margin-left: auto; font: 600 12px var(--mono); padding: 0 6px; border-radius: 5px; border: 1px solid var(--line-2); color: var(--ink); }
+.rails li .open { margin-left: auto; width: 16px; border-top: 2px dotted var(--ink-3); }
+.rails li .gap { display: inline-block; width: 28px; border-top: 2px dotted var(--line-2); }
+.rails svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.rails .br { fill: none; stroke: var(--line-2); stroke-width: 2; }
+.rails .br.m { stroke: var(--you); stroke-width: 2.6; }
+.rails .nd { fill: var(--raised); stroke: var(--ink-3); stroke-width: 1.5; }
+.rails .nd.m { stroke: var(--you); }
+.rails .nd.c { fill: var(--you); }
+.rails .nd.rt { fill: var(--ink-2); stroke: none; }
+.shape { display: grid; justify-items: center; align-content: center; gap: 24px; }
+.shape .tree { width: auto; height: min(48vh, 460px); }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--ink-3); }
+.legend b { font: 600 13px var(--mono); color: var(--ink); }
+
+/* Board column */
+.cands { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cand { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: var(--r-2); border: 1px solid var(--line); background: var(--raised); font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.cand .k { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--raised-2); font: 700 12px var(--mono); }
+.cand[aria-pressed='true'] { border-color: var(--you); color: var(--ink); box-shadow: 0 0 0 1px var(--you); }
+.cand[aria-pressed='true'] .k { background: var(--you); color: var(--on-you); }
+.cand .ev { font: 600 12px var(--mono); color: var(--ink-3); }
+.cand.add { border-style: dashed; color: var(--ink-3); width: 40px; padding: 0; justify-content: center; }
+.cands .chip { margin-left: auto; }
+.bw { position: relative; grid-row: 2; }
+.bw::before { content: ''; position: absolute; inset: -12%; z-index: -1; background: radial-gradient(closest-side, var(--glow), transparent); }
+.below { grid-row: 3; display: grid; grid-template-rows: 44px 44px; gap: 12px; min-width: 0; }
+.strip { display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* One row of moves; the current one is kept in view. */
+.toks { flex: 1; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); padding: 0 16px; }
+.toks::-webkit-scrollbar { display: none; }
+.box { flex: 1; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 14px; border-radius: var(--r-2); border: 1px dashed var(--line-2); font-size: 14px; color: var(--ink-3); min-width: 0; }
+.box .dots { display: flex; gap: 4px; }
+.box .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--you); }
+.box .btn { margin-left: auto; }
+.box .btn small { color: var(--ink-3); font-weight: 500; }
+.box .ok { color: var(--ok); } .box .bad { color: var(--error); }
+.box .lg { display: inline-flex; align-items: center; gap: 6px; }
+.box .lg i { width: 12px; height: 12px; border-radius: 3px; }
+.coord { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); }
+.coord span { display: grid; place-items: center; width: 50px; height: 44px; border-radius: var(--r-2); border: 1px solid var(--line-2); background: var(--raised-2); font: 500 17px var(--mono); color: var(--ink); }
+.coord span.f { border-color: var(--you); box-shadow: 0 0 0 2px var(--you-wash-2); color: var(--ink-3); }
+.verdict { display: flex; align-items: center; gap: 12px; }
+.verdict > span { font-size: 13px; font-weight: 700; color: var(--ink-3); width: 56px; }
+.verdict .seg { flex: 1; }
+.verdict .seg > * { flex: 1; justify-content: center; font: 600 15px var(--mono); padding: 0; }
+.verdict .seg > .on { background: var(--you); color: var(--on-you); box-shadow: none; }
+.verdict.locked .seg { opacity: 0.55; }
+
+/* Side */
+.side { grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 16px; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tool { display: grid; justify-items: center; gap: 4px; padding: 12px 4px; border-radius: var(--r-2); border: 1px solid var(--line); background: var(--raised-2); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.tool svg { width: 20px; height: 20px; color: var(--ink-3); }
+.tool.on { border-color: var(--you); color: var(--ink); } .tool.on svg { color: var(--you); }
+.tool[disabled] { opacity: 0.4; cursor: default; }
+.facts { display: grid; gap: 10px; align-content: start; padding-top: 16px; border-top: 1px solid var(--line); }
+.fact { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-3); }
+.fact b { margin-left: auto; color: var(--ink); font-weight: 700; }
+.fact .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); margin: 0 5px; }
+.fact .dot.c { background: var(--coach); }
+.acts { display: grid; gap: 8px; }
+.submit { display: grid; gap: 8px; align-self: end; }
+.submit .go { width: 100%; }
+.submit .meta { display: flex; justify-content: space-between; font: 500 12px var(--mono); color: var(--ink-3); }
+.filed { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border-radius: var(--r-3); border: 1px solid var(--line); background: var(--raised-2); font-size: 14px; font-weight: 700; }
+.filed svg { color: var(--ok); }
+.filed span { margin-left: auto; font: 500 12px var(--mono); color: var(--ink-3); }
+
+@media (max-width: 899px) {
+  body { overflow: auto; }
+  .wb { height: auto; grid-template-rows: 56px auto; }
+  .wbar { grid-template-columns: auto 1fr auto; padding: 0 12px; }
+  .wbar .wordmark span, .mbadge > span, .pips-s span { display: none; }
+  .desk { --S: calc(100vw - 24px); display: flex; flex-direction: column; padding: 12px 12px 100px; gap: 12px; }
+  .colh.c1, .colh.c3 { display: none; }
+  .cands .chip { display: none; }
+  .side { order: 5; background: none; border: 0; padding: 0; }
+  .side .tools, .side .facts { display: none; }
+  .side .submit, .side .filed { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 12px; background: var(--raised); border-radius: 0; border-top: 1px solid var(--line); }
+  .lines { order: 6; }
+  .verdict > span { display: none; }
+}
+</style>
+</head>
+<body class="lamp">
+<div id="root"></div>
+<script type="module">
+import { I, MARK, board, arrow, sqMark, modeGlyph, MODE, steps, tree, fig, mock, params } from './studies/v2/kit.js';
+
+const q = params();
+const mode = MODE[q.get('mode')] ? q.get('mode') : 'guided';
+const STATES = { analyse: 'Analysing', checkpoint: 'Checkpoint', selfcheck: 'Self-check', pinpoint: 'Pinpoint' };
+let state = STATES[q.get('state')] ? q.get('state') : 'analyse';
+if (state === 'checkpoint' && mode === 'strict') state = 'analyse';
+const theme = q.get('theme') ?? 'dark';
+const G = mode === 'guided', ST = mode === 'standard', X = mode === 'strict';
+
+const ROOT = '8/8/1KP5/3r4/8/8/8/k7 w - - 0 1';
+const PIN = '8/2P5/8/8/3r4/8/2K5/k7 w - - 0 1';
+// Line A (Saavedra), a side branch at 5…, and candidate B.
+const A = [['1.', 'c7', 'c6', 'c7', 'you'], ['1…', 'Rd6+', 'd5', 'd6', 'them'], ['2.', 'Kb5', 'b6', 'b5', 'you'], ['2…', 'Rd5+', 'd6', 'd5', 'them'], ['3.', 'Kb4', 'b5', 'b4', 'you'], ['3…', 'Rd4+', 'd5', 'd4', 'them'], ['4.', 'Kb3', 'b4', 'b3', 'you'], ['4…', 'Rd3+', 'd4', 'd3', 'them'], ['5.', 'Kc2', 'b3', 'c2', 'you'], ['5…', 'Rd4', 'd3', 'd4', 'them'], ['6.', 'c8=Q', 'c7', 'c8', 'you']];
+const cur = { analyse: 4, checkpoint: 3, selfcheck: 10, pinpoint: 9 }[state];
+const depth = state === 'analyse' ? cur + 1 : state === 'checkpoint' ? 4 : 11;
+const next = (i) => (A[i][4] === 'you' ? 'Black' : 'White');
+const filed = state === 'selfcheck' || state === 'pinpoint';
+
+// Board overlay: Guided keeps a fading trail of four, Standard one, Strict only a registration ring.
+function trail() {
+  const keep = G ? 4 : ST ? 1 : 0;
+  return A.slice(0, cur + 1).map(([, , f, t, who], i) => (cur - i < keep ? arrow(f, t, who, [1, 0.62, 0.4, 0.24][cur - i], (i % 2 ? 1 : -1) * 0.1) : '')).join('');
+}
+let ov = '', fen = ROOT, bcls = X ? 'mind' : '';
+if (state === 'analyse') ov = X ? sqMark(A[cur][3], 'reg', 0.1) : trail();
+if (state === 'checkpoint') ov = G ? ['c6', 'c7', 'b6', 'b5'].map((s) => sqMark(s, 'm-ok')).join('') + sqMark('d6', 'm-bad', 0.1) : ['c6', 'c7', 'b6', 'b5', 'd6'].map((s) => sqMark(s, 'm-you')).join('');
+if (state === 'pinpoint') { fen = PIN; bcls = 'live'; ov = sqMark('c7', 'm-coach') + sqMark('c8', 'm-coach', 0.12); }
+
+// Lines
+function rails() {
+  const rows = [
+    { lane: 0, root: 1 },
+    ...A.map(([n, san], i) => ({ lane: 0, n, san, m: 1, line: 'A', first: i === 0, cur: i === cur && !filed, end: i === 10 ? '+−' : '' })),
+    { lane: 1, n: '5…', san: 'Rd2+', line: 'A2', open: 1 },
+    { lane: 2, n: '1.', san: 'Kb7', line: 'B', first: 1, tg: 'B' },
+    { lane: 2, n: '1…', san: 'Rb5+', line: 'B', end: '=' },
+  ];
+  const H = 30, cx = (l) => 11 + l * 16, cy = (i) => i * H + H / 2;
+  const shown = (r) => G || r.first || (ST && r.line === 'A');
+  const curve = (l1, i1, l2, i2) => `M${cx(l1)} ${cy(i1)} C ${cx(l1)} ${cy(i1) + 18}, ${cx(l2)} ${cy(i1) + 10}, ${cx(l2)} ${cy(i1) + H} V${cy(i2)}`;
+  const paths = `<path class="br m" d="M${cx(0)} ${cy(0)} V${cy(11)}"/><path class="br" d="${curve(0, 10, 1, 12)}"/><path class="br" d="${curve(0, 0, 2, 14)}"/>`;
+  const nodes = rows.map((r, i) => `<circle class="nd ${r.root ? 'rt' : r.m ? 'm' : ''} ${r.cur ? 'c' : ''}" cx="${cx(r.lane)}" cy="${cy(i)}" r="${r.root ? 4.5 : 4}"/>`).join('');
+  const li = rows.map((r) => r.root ? '<li style="--lane:0"><span class="n">start</span></li>'
+    : `<li style="--lane:${r.lane}" class="${r.cur ? 'cur' : ''}">${r.first ? `<span class="tg">${r.tg ?? 'A'}</span>` : ''}${shown(r) ? `<span class="n">${r.n}</span><span>${fig(r.san)}</span>` : '<span class="gap"></span>'}${r.end ? `<span class="end">${r.end}</span>` : r.open ? '<span class="open"></span>' : ''}</li>`).join('');
+  return `<ol class="rails"><svg width="60" height="${rows.length * H}">${paths}${nodes}</svg>${li}</ol>`;
+}
+// Strict keeps the shape of your thinking, never the moves.
+const shape = () => `<div class="shape">${tree([{ d: depth, m: 1, side: depth === 11 ? [[9, 1]] : [] }, { d: 2 }], { u: 26, g: 40, r: 5.5 })}
+  <div class="legend"><span><b>2</b> candidates</span><span><b>${depth}</b> moves in A</span></div></div>`;
+
+// Under the board: one row for the line, one for the verdict. Both rows exist in every state so the board never resizes.
+const toks = (bd) => `<div class="toks">${A.map(([n, san], i) => `<span class="tok ${i === cur && !filed ? 'cur' : ''} ${i > cur && !filed ? 'dim' : ''} ${bd === i ? 'bd' : ''}">${n.endsWith('.') ? `<span class="n">${n}</span>` : ''}${fig(san)}</span>`).join('')}</div>`;
+const nav = `<button class="btn q ico" aria-label="Back">${I.prev}</button><button class="btn q ico" aria-label="Forward">${I.next}</button>`;
+let strip;
+if (state === 'checkpoint') {
+  strip = G ? `<div class="box"><span class="lg ok"><i style="background:var(--ok)"></i>4 right</span><span class="lg bad"><i style="border:2px dashed var(--error)"></i>1 wrong</span></div>`
+    : `<div class="box"><span class="lg"><i style="background:var(--mark-trace)"></i>5 marked</span><span>· checked after submit</span></div>`;
+} else if (X && !filed) {
+  strip = `<div class="box"><span class="dots">${'<i></i>'.repeat(depth)}</span>${depth} moves<button class="btn sm q">${I.eye}Show <small>· help</small></button></div>${state === 'analyse' ? `<span class="coord"><span>d5</span>${I.next}<span class="f">_</span></span>` : ''}`;
+} else strip = `${toks(state === 'pinpoint' ? 10 : null)}${nav}`;
+const V = ['+−', '±', '=', '∓', '−+', '∞'];
+const VL = { '+−': 'White winning', '±': 'White better', '=': 'Equal', '∓': 'Black better', '−+': 'Black winning', '∞': 'Unclear' };
+const chosen = filed ? '+−' : null;
+const verdict = `<div class="verdict ${state === 'analyse' ? '' : 'locked'}"><span>Verdict</span><div class="seg">${V.map((s) => `<button title="${VL[s]}" class="${s === chosen ? 'on' : ''}" ${state === 'analyse' ? '' : 'disabled'}>${s}</button>`).join('')}</div></div>`;
+
+// Side
+const facts = (rows) => `<div class="facts">${rows.map(([i, l, v]) => `<div class="fact">${i}${l}<b>${v}</b></div>`).join('')}</div>`;
+const modeFacts = { guided: [[I.eye, 'Trail', '4 moves'], [I.anchor, 'Checkpoint', 'checked now']], standard: [[I.eye, 'Trail', 'last move'], [I.anchor, 'Checkpoint', 'after submit']], strict: [[I.eye, 'Trail', 'none'], [I.key, 'Input', 'coordinates']] }[mode];
+const evidence = [['<i class="dot"></i>', 'First submission', '06:12'], ...(X ? [['<i class="dot c"></i>', 'Line shown', '04:51']] : []), ...(state === 'pinpoint' ? [['<i class="dot c"></i>', 'Pinpoint asked', '07:40']] : [])];
+const tools = `<div class="tools"><button class="tool ${state === 'checkpoint' ? 'on' : ''}" ${X || filed ? 'disabled' : ''}>${I.anchor}Checkpoint</button><button class="tool" ${filed ? 'disabled' : ''}>${I.note}Note</button><button class="tool" ${filed ? 'disabled' : ''}>${I.trash}Cut here</button></div>`;
+const submit = filed ? `<div class="filed">${I.check}Attempt 1 filed<span>06:12</span></div>`
+  : `<div class="submit"><button class="go">${I.check}Submit · 1.c7</button><div class="meta"><span>2 lines</span><span>13 moves</span></div></div>`;
+const note = {
+  analyse: `<div class="note"><span class="ic">${I.head}</span><b>${X ? `Move ${Math.ceil((cur + 2) / 2)} · ${next(cur)}` : `${A[cur][0]}${fig(A[cur][1])} · ${next(cur)} to move`}</b><span>${depth} moves deep, in your head</span></div>`,
+  checkpoint: G ? `<div class="note"><span class="ic">${I.anchor}</span><b>4 of 5 right</b><span>d6 is empty: the rook went back to d5</span></div>`
+    : `<div class="note"><span class="ic">${I.anchor}</span><b>Anchored after 2…${fig('Rd5+')}</b><span>Checked when you submit</span></div>`,
+  selfcheck: `<div class="note coach"><span class="ic">${I.question}</span><b>Something doesn’t hold</b><span>No square named. Check it as your opponent.</span></div>`,
+  pinpoint: `<div class="note coach"><span class="ic">${I.target}</span><b>Look at c8</b><span>After 6.${fig('c8=Q')}, what does Black play?</span></div>`,
+}[state];
+const acts = {
+  analyse: '<div></div>',
+  checkpoint: `<div class="acts"><button class="go">${G ? 'Fix and go on' : 'Go on'}</button></div>`,
+  selfcheck: `<div class="acts"><button class="go">Recheck my lines</button><button class="btn coach">${I.target}Pinpoint it</button></div>`,
+  pinpoint: '<div class="acts"><button class="go ink">Work it out on the board</button></div>',
+}[state];
+const side = `${note}${acts}${tools}${facts(filed ? evidence : modeFacts)}${submit}`;
+
+const sideHead = filed ? '<span class="chip coach">Attempt 1 · filed</span>' : state === 'checkpoint' ? '<span class="chip you">Checkpoint</span>' : '<span class="chip">Attempt 1 · draft</span>';
+document.getElementById('root').innerHTML = `<div class="wb">
+  <header class="wbar">
+    <a class="wordmark" aria-label="chess2gm">${MARK}<span>chess<b>2</b>gm</span></a>
+    <div class="pips-s"><i class="done"></i><i class="now"></i><i></i><i></i><span>2 / 4</span></div>
+    <div class="wbar-r"><span class="mbadge">${modeGlyph(mode, 30)}<span>${MODE[mode].name}</span>${steps(MODE[mode].n)}</span><span class="clock">06:12</span><button class="btn ico" aria-label="Pause">${I.pause}</button></div>
+  </header>
+  <div class="desk">
+    <div class="colh c1"><h2>Lines</h2><span class="chip">${I.branch}2 candidates</span></div>
+    <div class="cands c2"><button class="cand" aria-pressed="${state !== 'pinpoint'}"><span class="k">A</span>1.c7</button><button class="cand" aria-pressed="false"><span class="k">B</span>1.${fig('Kb7')}<span class="ev">=</span></button>${state === 'analyse' ? `<button class="cand add" aria-label="New candidate">${I.plus}</button>` : ''}
+      <span class="chip">${state === 'pinpoint' ? 'Your line, after 5…Rd4' : state === 'checkpoint' ? 'Mark what changed' : 'Pieces stay put'}</span></div>
+    <div class="colh c3"><h2>${X ? 'In your head' : 'Now'}</h2>${sideHead}</div>
+    <aside class="card tall lines c1" aria-label="Lines">${X && !filed ? shape() : rails()}</aside>
+    <div class="bw c2">${board(fen, { ov, cls: bcls })}</div>
+    <div class="below c2"><div class="strip">${strip}</div>${verdict}</div>
+    <aside class="card tall side c3" aria-label="Notes">${side}</aside>
+  </div>
+</div>
+${mock([
+  Object.entries(MODE).map(([k, m]) => [`studies/v2/workbench.html?mode=${k}&state=${state}&theme=${theme}`, m.name, k === mode]),
+  Object.entries(STATES).filter(([k]) => !(X && k === 'checkpoint')).map(([k, l]) => [`studies/v2/workbench.html?mode=${mode}&state=${k}&theme=${theme}`, l, k === state]),
+  [[`studies/v2/today.html?mode=${mode}&theme=${theme}`, '← Today', false], [`studies/v2/workbench.html?mode=${mode}&state=${state}&theme=${theme === 'dark' ? 'light' : 'dark'}`, theme === 'dark' ? 'Light' : 'Dark', false]],
+])}`;
+document.querySelector('.tok.cur, .tok.bd')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+</script>
+</body>
+</html>

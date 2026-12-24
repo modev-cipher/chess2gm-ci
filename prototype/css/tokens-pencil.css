@@ -1,0 +1,103 @@
+/* chess2gm design tokens: "Pencil, then ink" (proposal, 2026-10-26).
+   Pencil = the player's draft thinking. Ink = what was submitted and can no longer change.
+   Blue pencil = the coach's margin notes. Marker = where you are on the board, board only.
+   Day (graphite on paper) is the default; Night (chalk on slate) is for dim rooms. */
+
+:root {
+  color-scheme: light;
+  /* Surfaces: the desk, and the sheet the work is written on */
+  --desk: #e3e3de;
+  --sheet: #efefeb;
+  --sheet-hi: #f6f6f3;
+  --line: #cdcdc6;
+  --line-strong: #87887f;
+  /* Writing */
+  --ink: #1b2230;
+  --graphite: #454a53;
+  --graphite-soft: #5b6068;
+  --on-ink: #f6f6f3;
+  /* Voices */
+  --coach: #2a5c99;
+  --coach-wash: rgba(42, 92, 153, 0.08);
+  --danger: #a2382a;
+  --danger-wash: rgba(162, 56, 42, 0.08);
+  /* Board: "Diagram" */
+  --sq-l: #e7e3d7;
+  --sq-d: #9aa193;
+  --board-edge: #87887f;
+  --board-coord: #5b6068;
+  --marker: rgba(226, 186, 60, 0.5);
+  --prev: rgba(27, 34, 48, 0.13);
+  --pencil-stroke: rgba(40, 45, 54, 0.8);
+  --pencil-casing: rgba(246, 246, 243, 0.55);
+  --coach-stroke: rgba(42, 92, 153, 0.85);
+  /* Data: held = ink, fixed alone = ink outline, with help = coach, shown = graphite hatch */
+  --viz-grid: #d4d4ce;
+  /* One floating layer may cast a shadow: dialogs and popovers */
+  --float-shadow: 0 18px 40px -20px rgba(27, 34, 48, 0.35), 0 0 0 1px rgba(27, 34, 48, 0.08);
+  --focus: 0 0 0 2px var(--sheet), 0 0 0 4px var(--coach);
+
+  /* Type: Atkinson Hyperlegible, designed for character distinction at reading sizes */
+  --font: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, monospace;
+  --t-meta: 13px;
+  --t-small: 15px;
+  --t-body: 16px;
+  --t-lead: 18px;
+  --t-title: 22px;
+  --t-page: 28px;
+  --t-display: 40px;
+  --lh-tight: 1.2;
+  --lh-body: 1.55;
+
+  /* Space: 4px grid */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* Radius: paper is cut square, things you press are softened, round marks state only */
+  --r-sheet: 4px;
+  --r-control: 8px;
+  --r-round: 999px;
+
+  /* Motion: short, eased, never looping */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-med: 200ms;
+
+  --control-h: 44px;
+  --control-h-sm: 36px;
+}
+
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --desk: #25292e;
+  --sheet: #2d3237;
+  --sheet-hi: #353a40;
+  --line: #3d4349;
+  --line-strong: #80878e;
+  --ink: #dadbd5;
+  --graphite: #b3b6b4;
+  --graphite-soft: #a0a4a5;
+  --on-ink: #25292e;
+  --coach: #8eb1da;
+  --coach-wash: rgba(142, 177, 218, 0.1);
+  --danger: #e3907f;
+  --danger-wash: rgba(227, 144, 127, 0.1);
+  --sq-l: #96968a;
+  --sq-d: #62685f;
+  --board-edge: #4a5056;
+  --board-coord: #a0a4a5;
+  --marker: rgba(214, 190, 96, 0.42);
+  --prev: rgba(218, 219, 213, 0.16);
+  --pencil-stroke: rgba(232, 232, 225, 0.85);
+  --pencil-casing: rgba(30, 33, 37, 0.5);
+  --coach-stroke: rgba(150, 186, 228, 0.9);
+  --viz-grid: #3d4349;
+  --float-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(218, 219, 213, 0.08);
+}

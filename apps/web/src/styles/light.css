@@ -1,0 +1,174 @@
+/* The wall of lights. lib/light.ts draws it; this file only places it. */
+.light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.light[data-on="true"] {
+  opacity: 1;
+}
+
+/* Without a graphics chip there is no canvas, and the ground carries a still light instead. */
+html[data-light="painted"] {
+  background:
+    radial-gradient(
+        60% 46vh at 50% 0,
+        color-mix(in srgb, var(--light-sky) 34%, transparent),
+        transparent
+      )
+      no-repeat fixed,
+    var(--ground);
+}
+
+/* Quiet text gets a stronger ink where it stands on the open wall, and its usual one on a sheet. */
+.scr :is(main, .sb-stage, .sb-bar) {
+  --ink-3: var(--ink-2);
+}
+
+.scr :is(.co-card, .seam > *, .sb-nb, .moments, .wb-modal) {
+  --ink-3: var(--quiet);
+}
+
+.crest {
+  position: absolute;
+  inset: var(--crest-y, 0) 0 auto;
+  height: 0;
+}
+
+/* ---------- The knight on the horizon ----------
+   It stands on the curve itself: its arm turns about the middle of the circle lib/light.ts draws.
+   --hk-p runs from 0 on the near side to 1 past the horizon, and the whole jump is read from it,
+   so a jump called back in the air returns along the same path. */
+@property --hk-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.hk {
+  --hk-p: 0;
+  --hk-r: max(108cqi, 980px);
+  --hk-turn: atan2(var(--hk-x), var(--hk-r));
+  --hk-air: calc(var(--hk-p) * (1 - var(--hk-p)));
+  position: absolute;
+  z-index: 2;
+  top: var(--crest-y);
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 var(--hk-r);
+  transform: rotate(calc((2 * var(--hk-p) - 1) * var(--hk-turn)));
+  transition: --hk-p 620ms cubic-bezier(0.4, 0.2, 0.6, 0.8) 110ms;
+  animation: hk-rise 900ms var(--ease) backwards;
+}
+
+.hk[data-past="true"] {
+  --hk-p: 1;
+}
+
+.hk-jump {
+  position: absolute;
+  bottom: -1px;
+  left: calc(var(--hk-size) / -2);
+  transform: translateY(calc(var(--hk-air) * -4 * var(--hk-height)))
+    rotate(calc(var(--hk-air) * (2 * var(--hk-p) - 1) * 110deg));
+  cursor: pointer;
+}
+
+.hk-body {
+  display: block;
+  width: var(--hk-size);
+  overflow: visible;
+  transform-origin: 50% 100%;
+}
+
+/* It lands first, then turns to look back at the board. */
+.hk-body > g {
+  transform-origin: 50% 50%;
+  transform: scaleX(-1);
+  transition: transform 180ms var(--ease) 780ms;
+}
+
+.hk[data-past="true"] .hk-body > g {
+  transform: none;
+}
+
+.hk-body path {
+  fill: var(--knight);
+  stroke: var(--knight-rim);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.hk-body rect {
+  fill: var(--knight-eye);
+  transition: translate 160ms var(--ease);
+  translate: calc(var(--gx, 0px) * -1) var(--gy, 0px);
+}
+
+.hk[data-past="true"] .hk-body rect {
+  translate: var(--gx, 0px) var(--gy, 0px);
+}
+
+html[data-light="painted"] .hk {
+  display: none;
+}
+
+@keyframes hk-rise {
+  from {
+    opacity: 0;
+    translate: 0 70px;
+  }
+}
+
+/* ---------- Lights: something is being worked out ---------- */
+.lw {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lw circle {
+  fill: var(--wall-off);
+}
+
+.lw circle[data-l="1"] {
+  fill: var(--wall-off-2);
+}
+
+.lw[data-scan] circle {
+  animation: lw-scan 2.4s linear infinite;
+  animation-delay: calc(var(--o) * -37.5ms);
+}
+
+@keyframes lw-scan {
+  0%,
+  28%,
+  100% {
+    fill: var(--wall-off-2);
+  }
+  6% {
+    fill: var(--wall-bright);
+  }
+  14% {
+    fill: var(--wall-calm);
+  }
+}
+
+/* Pieces come out in the same order as the lights. */
+.bd[data-reveal="true"] .pc > img {
+  animation: pc-reveal 260ms var(--ease) backwards;
+  animation-delay: calc(var(--o, 0) * 5ms);
+}
+
+@keyframes pc-reveal {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
