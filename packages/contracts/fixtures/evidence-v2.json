@@ -1,0 +1,2058 @@
+[
+  {
+    "schema": "GradeV2",
+    "id": "fractional-grade",
+    "valid": true,
+    "payload": {
+      "rubricId": "r1",
+      "rubricVersion": "v1",
+      "maxBasePoints": 2,
+      "basePoints": 1.5,
+      "bonusPoints": 0.25,
+      "coveredBranches": 2,
+      "totalBranches": 2
+    }
+  },
+  {
+    "schema": "GradeV2",
+    "id": "grade-over-ceiling",
+    "valid": false,
+    "payload": {
+      "rubricId": "r1",
+      "rubricVersion": "v1",
+      "maxBasePoints": 2,
+      "basePoints": 2.5,
+      "bonusPoints": 0.25,
+      "coveredBranches": 2,
+      "totalBranches": 2
+    }
+  },
+  {
+    "schema": "GradeV2",
+    "id": "unsafe-count",
+    "valid": false,
+    "payload": {
+      "rubricId": "r1",
+      "rubricVersion": "v1",
+      "maxBasePoints": 2,
+      "basePoints": 1.5,
+      "bonusPoints": 0.25,
+      "coveredBranches": 2,
+      "totalBranches": 9007199254740992
+    }
+  },
+  {
+    "schema": "GradeV2",
+    "id": "utf16-id-limit",
+    "valid": true,
+    "payload": {
+      "rubricId": "♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘🧩♘♘",
+      "rubricVersion": "v1",
+      "maxBasePoints": 2,
+      "basePoints": 1.5,
+      "bonusPoints": 0.25,
+      "coveredBranches": 2,
+      "totalBranches": 2
+    }
+  },
+  {
+    "schema": "GradeV2",
+    "id": "utf16-id-beyond-limit",
+    "valid": false,
+    "payload": {
+      "rubricId": "🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩🧩",
+      "rubricVersion": "v1",
+      "maxBasePoints": 2,
+      "basePoints": 1.5,
+      "bonusPoints": 0.25,
+      "coveredBranches": 2,
+      "totalBranches": 2
+    }
+  },
+  {
+    "schema": "ObjectiveScoreV2",
+    "id": "centipawns",
+    "valid": true,
+    "payload": {
+      "kind": "CP",
+      "cp": -25,
+      "perspective": "ROOT_SIDE",
+      "bound": "LOWER"
+    }
+  },
+  {
+    "schema": "ObjectiveScoreV2",
+    "id": "mate-with-unknown-plies",
+    "valid": true,
+    "payload": {
+      "kind": "MATE",
+      "distanceMoves": 1,
+      "distancePlies": null,
+      "winningColor": "w",
+      "bound": "EXACT"
+    }
+  },
+  {
+    "schema": "ObjectiveScoreV2",
+    "id": "mate-with-centipawns",
+    "valid": false,
+    "payload": {
+      "kind": "MATE",
+      "distanceMoves": 1,
+      "distancePlies": null,
+      "winningColor": "w",
+      "bound": "EXACT",
+      "cp": 200
+    }
+  },
+  {
+    "schema": "ObjectiveScoreV2",
+    "id": "mate-missing-required-nullable-field",
+    "valid": false,
+    "payload": {
+      "kind": "MATE",
+      "distanceMoves": 1,
+      "winningColor": "w",
+      "bound": "EXACT"
+    }
+  },
+  {
+    "schema": "ObjectiveScoreV2",
+    "id": "unsafe-centipawns",
+    "valid": false,
+    "payload": {
+      "kind": "CP",
+      "cp": -9007199254740992,
+      "perspective": "ROOT_SIDE",
+      "bound": "LOWER"
+    }
+  },
+  {
+    "schema": "HumanPolicyV2",
+    "id": "full-unique-policy",
+    "valid": true,
+    "payload": {
+      "coverage": "FULL",
+      "moves": [
+        {
+          "move": "e2e4",
+          "probability": 0.6
+        },
+        {
+          "move": "d2d4",
+          "probability": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "schema": "HumanPolicyV2",
+    "id": "empty-top-k",
+    "valid": true,
+    "payload": {
+      "coverage": "TOP_K",
+      "moves": []
+    }
+  },
+  {
+    "schema": "HumanPolicyV2",
+    "id": "incomplete-full-policy",
+    "valid": false,
+    "payload": {
+      "coverage": "FULL",
+      "moves": [
+        {
+          "move": "d2d4",
+          "probability": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "schema": "HumanPolicyV2",
+    "id": "duplicate-policy-move",
+    "valid": false,
+    "payload": {
+      "coverage": "FULL",
+      "moves": [
+        {
+          "move": "e2e4",
+          "probability": 0.6
+        },
+        {
+          "move": "e2e4",
+          "probability": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "schema": "RunEvidenceV2",
+    "id": "sound-first-submission",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "drill": "MIXED",
+      "positionId": "position-example",
+      "submissions": [
+        {
+          "schemaVersion": "2.0.0",
+          "submissionId": "s1",
+          "runId": "run-example",
+          "mode": "STANDARD",
+          "attemptIndex": 1,
+          "initialSubmissionId": "s1",
+          "previousSubmissionId": null,
+          "idempotencyKey": "k1",
+          "snapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submittedAtMs": 1000,
+          "tree": {
+            "schemaVersion": "2.0.0",
+            "treeId": "tree-example",
+            "runId": "run-example",
+            "positionId": "position-example",
+            "mode": "STANDARD",
+            "lifecycle": "SUBMITTED",
+            "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "drill": "MIXED",
+            "nodes": {
+              "root": {
+                "nodeId": "root",
+                "parentId": null,
+                "ply": 0,
+                "mode": "STANDARD",
+                "move": null,
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [
+                  "n1"
+                ],
+                "enteredAtMs": 0,
+                "input": "ROOT"
+              },
+              "n1": {
+                "nodeId": "n1",
+                "parentId": "root",
+                "ply": 1,
+                "mode": "STANDARD",
+                "move": "e2e4",
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [],
+                "enteredAtMs": 1000,
+                "input": "DRAG"
+              }
+            },
+            "candidateIds": [
+              "n1"
+            ],
+            "committedNodeId": "n1",
+            "question": null,
+            "elapsedMs": 0,
+            "history": {
+              "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+              "moves": [],
+              "completeness": "PARTIAL"
+            }
+          }
+        }
+      ],
+      "audits": [
+        {
+          "schemaVersion": "2.0.0",
+          "auditId": "a1",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "auditPurpose": "INITIAL",
+          "sequence": 1,
+          "createdAtMs": 2000,
+          "supersedesAuditId": null,
+          "status": "COMPLETE",
+          "primaryFault": null,
+          "faults": [],
+          "coverage": {
+            "required": [
+              "move-quality"
+            ],
+            "assessed": [
+              "move-quality"
+            ]
+          },
+          "grade": null,
+          "objectiveScore": null,
+          "humanPolicy": null
+        }
+      ],
+      "assistance": [],
+      "challenges": [],
+      "resolution": {
+        "runId": "run-example",
+        "mode": "STANDARD",
+        "initialSubmissionId": "s1",
+        "initialAuditId": "a1",
+        "finalSubmissionId": "s1",
+        "outcome": "INITIAL_SUCCESS",
+        "verification": {
+          "kind": "SUBMISSION",
+          "submissionId": "s1",
+          "auditId": "a1"
+        },
+        "resolvedAtMs": 3000,
+        "assistanceEventIds": []
+      }
+    }
+  },
+  {
+    "schema": "AuditV2",
+    "id": "complete-audit",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "auditId": "a1",
+      "submissionId": "s1",
+      "mode": "STANDARD",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "auditPurpose": "INITIAL",
+      "sequence": 1,
+      "createdAtMs": 2000,
+      "supersedesAuditId": null,
+      "status": "COMPLETE",
+      "primaryFault": null,
+      "faults": [],
+      "coverage": {
+        "required": [
+          "move-quality"
+        ],
+        "assessed": [
+          "move-quality"
+        ]
+      },
+      "grade": {
+        "rubricId": "r1",
+        "rubricVersion": "v1",
+        "maxBasePoints": 2,
+        "basePoints": 1.5,
+        "bonusPoints": 0.25,
+        "coveredBranches": 2,
+        "totalBranches": 2
+      },
+      "objectiveScore": {
+        "kind": "CP",
+        "cp": -25,
+        "perspective": "ROOT_SIDE",
+        "bound": "LOWER"
+      },
+      "humanPolicy": {
+        "coverage": "FULL",
+        "moves": [
+          {
+            "move": "e2e4",
+            "probability": 0.6
+          },
+          {
+            "move": "d2d4",
+            "probability": 0.4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "schema": "AuditV2",
+    "id": "partial-audit-with-final-grade",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "auditId": "a1",
+      "submissionId": "s1",
+      "mode": "STANDARD",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "auditPurpose": "INITIAL",
+      "sequence": 1,
+      "createdAtMs": 2000,
+      "supersedesAuditId": null,
+      "status": "PARTIAL",
+      "primaryFault": null,
+      "faults": [],
+      "coverage": {
+        "required": [
+          "move-quality"
+        ],
+        "assessed": [
+          "move-quality"
+        ]
+      },
+      "grade": {
+        "rubricId": "r1",
+        "rubricVersion": "v1",
+        "maxBasePoints": 2,
+        "basePoints": 1.5,
+        "bonusPoints": 0.25,
+        "coveredBranches": 2,
+        "totalBranches": 2
+      },
+      "objectiveScore": null,
+      "humanPolicy": null
+    }
+  },
+  {
+    "schema": "AuditV2",
+    "id": "incomplete-required-coverage",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "auditId": "a1",
+      "submissionId": "s1",
+      "mode": "STANDARD",
+      "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "auditPurpose": "INITIAL",
+      "sequence": 1,
+      "createdAtMs": 2000,
+      "supersedesAuditId": null,
+      "status": "COMPLETE",
+      "primaryFault": null,
+      "faults": [],
+      "coverage": {
+        "required": [
+          "move-quality"
+        ],
+        "assessed": []
+      },
+      "grade": null,
+      "objectiveScore": null,
+      "humanPolicy": null
+    }
+  },
+  {
+    "schema": "ChallengeV2",
+    "id": "wrong-reply-and-verified-repair",
+    "valid": true,
+    "payload": {
+      "challengeId": "c1",
+      "runId": "run-example",
+      "sourceAuditId": "a1",
+      "faultIds": [
+        "f1"
+      ],
+      "attempts": [
+        {
+          "attemptId": "ca1",
+          "moves": [
+            "e2e4"
+          ],
+          "enteredAtMs": 2200
+        },
+        {
+          "attemptId": "ca2",
+          "moves": [
+            "d2d4"
+          ],
+          "enteredAtMs": 2600
+        }
+      ],
+      "verifications": [
+        {
+          "verificationId": "cv1",
+          "acceptedAttemptId": "ca1",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "completedAtMs": 2500,
+          "remainingFaultIds": [
+            "f1"
+          ]
+        },
+        {
+          "verificationId": "cv2",
+          "acceptedAttemptId": "ca2",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "completedAtMs": 2800,
+          "remainingFaultIds": []
+        }
+      ]
+    }
+  },
+  {
+    "schema": "ChallengeV2",
+    "id": "duplicate-verification-of-one-attempt",
+    "valid": false,
+    "payload": {
+      "challengeId": "c1",
+      "runId": "run-example",
+      "sourceAuditId": "a1",
+      "faultIds": [
+        "f1"
+      ],
+      "attempts": [
+        {
+          "attemptId": "ca1",
+          "moves": [
+            "e2e4"
+          ],
+          "enteredAtMs": 2200
+        },
+        {
+          "attemptId": "ca2",
+          "moves": [
+            "d2d4"
+          ],
+          "enteredAtMs": 2600
+        }
+      ],
+      "verifications": [
+        {
+          "verificationId": "cv1",
+          "acceptedAttemptId": "ca1",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "completedAtMs": 2500,
+          "remainingFaultIds": [
+            "f1"
+          ]
+        },
+        {
+          "verificationId": "cv2",
+          "acceptedAttemptId": "ca1",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "completedAtMs": 2800,
+          "remainingFaultIds": []
+        }
+      ]
+    }
+  },
+  {
+    "schema": "ChallengeV2",
+    "id": "verification-precedes-attempt",
+    "valid": false,
+    "payload": {
+      "challengeId": "c1",
+      "runId": "run-example",
+      "sourceAuditId": "a1",
+      "faultIds": [
+        "f1"
+      ],
+      "attempts": [
+        {
+          "attemptId": "ca1",
+          "moves": [
+            "e2e4"
+          ],
+          "enteredAtMs": 2200
+        },
+        {
+          "attemptId": "ca2",
+          "moves": [
+            "d2d4"
+          ],
+          "enteredAtMs": 2600
+        }
+      ],
+      "verifications": [
+        {
+          "verificationId": "cv2",
+          "acceptedAttemptId": "ca2",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "completedAtMs": 2500,
+          "remainingFaultIds": []
+        }
+      ]
+    }
+  },
+  {
+    "schema": "RunEvidenceV2",
+    "id": "wrong-reply-and-verified-repair",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "drill": "MIXED",
+      "positionId": "position-example",
+      "submissions": [
+        {
+          "schemaVersion": "2.0.0",
+          "submissionId": "s1",
+          "runId": "run-example",
+          "mode": "STANDARD",
+          "attemptIndex": 1,
+          "initialSubmissionId": "s1",
+          "previousSubmissionId": null,
+          "idempotencyKey": "k1",
+          "snapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submittedAtMs": 1000,
+          "tree": {
+            "schemaVersion": "2.0.0",
+            "treeId": "tree-example",
+            "runId": "run-example",
+            "positionId": "position-example",
+            "mode": "STANDARD",
+            "lifecycle": "SUBMITTED",
+            "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "drill": "MIXED",
+            "nodes": {
+              "root": {
+                "nodeId": "root",
+                "parentId": null,
+                "ply": 0,
+                "mode": "STANDARD",
+                "move": null,
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [
+                  "n1"
+                ],
+                "enteredAtMs": 0,
+                "input": "ROOT"
+              },
+              "n1": {
+                "nodeId": "n1",
+                "parentId": "root",
+                "ply": 1,
+                "mode": "STANDARD",
+                "move": "e2e4",
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [],
+                "enteredAtMs": 1000,
+                "input": "DRAG"
+              }
+            },
+            "candidateIds": [
+              "n1"
+            ],
+            "committedNodeId": "n1",
+            "question": null,
+            "elapsedMs": 0,
+            "history": {
+              "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+              "moves": [],
+              "completeness": "PARTIAL"
+            }
+          }
+        }
+      ],
+      "audits": [
+        {
+          "schemaVersion": "2.0.0",
+          "auditId": "a1",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "auditPurpose": "INITIAL",
+          "sequence": 1,
+          "createdAtMs": 2000,
+          "supersedesAuditId": null,
+          "status": "COMPLETE",
+          "primaryFault": "f1",
+          "faults": [
+            {
+              "faultId": "f1",
+              "code": "MISSED_OPPONENT_DEFENSIVE_RESOURCE",
+              "nodeId": "n1"
+            }
+          ],
+          "coverage": {
+            "required": [
+              "move-quality"
+            ],
+            "assessed": [
+              "move-quality"
+            ]
+          },
+          "grade": null,
+          "objectiveScore": null,
+          "humanPolicy": null
+        }
+      ],
+      "assistance": [
+        {
+          "eventId": "h1",
+          "runId": "run-example",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "tier": "PINPOINT",
+          "authorizedAtMs": 2100,
+          "acknowledgedAtMs": null
+        }
+      ],
+      "challenges": [
+        {
+          "challengeId": "c1",
+          "runId": "run-example",
+          "sourceAuditId": "a1",
+          "faultIds": [
+            "f1"
+          ],
+          "attempts": [
+            {
+              "attemptId": "ca1",
+              "moves": [
+                "e2e4"
+              ],
+              "enteredAtMs": 2200
+            },
+            {
+              "attemptId": "ca2",
+              "moves": [
+                "d2d4"
+              ],
+              "enteredAtMs": 2600
+            }
+          ],
+          "verifications": [
+            {
+              "verificationId": "cv1",
+              "acceptedAttemptId": "ca1",
+              "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completedAtMs": 2500,
+              "remainingFaultIds": [
+                "f1"
+              ]
+            },
+            {
+              "verificationId": "cv2",
+              "acceptedAttemptId": "ca2",
+              "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completedAtMs": 2800,
+              "remainingFaultIds": []
+            }
+          ]
+        }
+      ],
+      "resolution": {
+        "runId": "run-example",
+        "mode": "STANDARD",
+        "initialSubmissionId": "s1",
+        "initialAuditId": "a1",
+        "finalSubmissionId": "s1",
+        "outcome": "ASSISTED_CORRECTION",
+        "verification": {
+          "kind": "CHALLENGES",
+          "challengeIds": [
+            "c1"
+          ]
+        },
+        "resolvedAtMs": 3000,
+        "assistanceEventIds": [
+          "h1"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "RunEvidenceV2",
+    "id": "wrong-reply-is-not-a-repair",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "drill": "MIXED",
+      "positionId": "position-example",
+      "submissions": [
+        {
+          "schemaVersion": "2.0.0",
+          "submissionId": "s1",
+          "runId": "run-example",
+          "mode": "STANDARD",
+          "attemptIndex": 1,
+          "initialSubmissionId": "s1",
+          "previousSubmissionId": null,
+          "idempotencyKey": "k1",
+          "snapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submittedAtMs": 1000,
+          "tree": {
+            "schemaVersion": "2.0.0",
+            "treeId": "tree-example",
+            "runId": "run-example",
+            "positionId": "position-example",
+            "mode": "STANDARD",
+            "lifecycle": "SUBMITTED",
+            "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "drill": "MIXED",
+            "nodes": {
+              "root": {
+                "nodeId": "root",
+                "parentId": null,
+                "ply": 0,
+                "mode": "STANDARD",
+                "move": null,
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [
+                  "n1"
+                ],
+                "enteredAtMs": 0,
+                "input": "ROOT"
+              },
+              "n1": {
+                "nodeId": "n1",
+                "parentId": "root",
+                "ply": 1,
+                "mode": "STANDARD",
+                "move": "e2e4",
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [],
+                "enteredAtMs": 1000,
+                "input": "DRAG"
+              }
+            },
+            "candidateIds": [
+              "n1"
+            ],
+            "committedNodeId": "n1",
+            "question": null,
+            "elapsedMs": 0,
+            "history": {
+              "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+              "moves": [],
+              "completeness": "PARTIAL"
+            }
+          }
+        }
+      ],
+      "audits": [
+        {
+          "schemaVersion": "2.0.0",
+          "auditId": "a1",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "auditPurpose": "INITIAL",
+          "sequence": 1,
+          "createdAtMs": 2000,
+          "supersedesAuditId": null,
+          "status": "COMPLETE",
+          "primaryFault": "f1",
+          "faults": [
+            {
+              "faultId": "f1",
+              "code": "MISSED_OPPONENT_DEFENSIVE_RESOURCE",
+              "nodeId": "n1"
+            }
+          ],
+          "coverage": {
+            "required": [
+              "move-quality"
+            ],
+            "assessed": [
+              "move-quality"
+            ]
+          },
+          "grade": null,
+          "objectiveScore": null,
+          "humanPolicy": null
+        }
+      ],
+      "assistance": [
+        {
+          "eventId": "h1",
+          "runId": "run-example",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "tier": "PINPOINT",
+          "authorizedAtMs": 2100,
+          "acknowledgedAtMs": null
+        }
+      ],
+      "challenges": [
+        {
+          "challengeId": "c1",
+          "runId": "run-example",
+          "sourceAuditId": "a1",
+          "faultIds": [
+            "f1"
+          ],
+          "attempts": [
+            {
+              "attemptId": "ca1",
+              "moves": [
+                "e2e4"
+              ],
+              "enteredAtMs": 2200
+            },
+            {
+              "attemptId": "ca2",
+              "moves": [
+                "d2d4"
+              ],
+              "enteredAtMs": 2600
+            }
+          ],
+          "verifications": [
+            {
+              "verificationId": "cv1",
+              "acceptedAttemptId": "ca1",
+              "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completedAtMs": 2500,
+              "remainingFaultIds": [
+                "f1"
+              ]
+            }
+          ]
+        }
+      ],
+      "resolution": {
+        "runId": "run-example",
+        "mode": "STANDARD",
+        "initialSubmissionId": "s1",
+        "initialAuditId": "a1",
+        "finalSubmissionId": "s1",
+        "outcome": "ASSISTED_CORRECTION",
+        "verification": {
+          "kind": "CHALLENGES",
+          "challengeIds": [
+            "c1"
+          ]
+        },
+        "resolvedAtMs": 3000,
+        "assistanceEventIds": [
+          "h1"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "RunEvidenceV2",
+    "id": "repair-verification-after-resolution",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "drill": "MIXED",
+      "positionId": "position-example",
+      "submissions": [
+        {
+          "schemaVersion": "2.0.0",
+          "submissionId": "s1",
+          "runId": "run-example",
+          "mode": "STANDARD",
+          "attemptIndex": 1,
+          "initialSubmissionId": "s1",
+          "previousSubmissionId": null,
+          "idempotencyKey": "k1",
+          "snapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submittedAtMs": 1000,
+          "tree": {
+            "schemaVersion": "2.0.0",
+            "treeId": "tree-example",
+            "runId": "run-example",
+            "positionId": "position-example",
+            "mode": "STANDARD",
+            "lifecycle": "SUBMITTED",
+            "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "drill": "MIXED",
+            "nodes": {
+              "root": {
+                "nodeId": "root",
+                "parentId": null,
+                "ply": 0,
+                "mode": "STANDARD",
+                "move": null,
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [
+                  "n1"
+                ],
+                "enteredAtMs": 0,
+                "input": "ROOT"
+              },
+              "n1": {
+                "nodeId": "n1",
+                "parentId": "root",
+                "ply": 1,
+                "mode": "STANDARD",
+                "move": "e2e4",
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [],
+                "enteredAtMs": 1000,
+                "input": "DRAG"
+              }
+            },
+            "candidateIds": [
+              "n1"
+            ],
+            "committedNodeId": "n1",
+            "question": null,
+            "elapsedMs": 0,
+            "history": {
+              "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+              "moves": [],
+              "completeness": "PARTIAL"
+            }
+          }
+        }
+      ],
+      "audits": [
+        {
+          "schemaVersion": "2.0.0",
+          "auditId": "a1",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "auditPurpose": "INITIAL",
+          "sequence": 1,
+          "createdAtMs": 2000,
+          "supersedesAuditId": null,
+          "status": "COMPLETE",
+          "primaryFault": "f1",
+          "faults": [
+            {
+              "faultId": "f1",
+              "code": "MISSED_OPPONENT_DEFENSIVE_RESOURCE",
+              "nodeId": "n1"
+            }
+          ],
+          "coverage": {
+            "required": [
+              "move-quality"
+            ],
+            "assessed": [
+              "move-quality"
+            ]
+          },
+          "grade": null,
+          "objectiveScore": null,
+          "humanPolicy": null
+        }
+      ],
+      "assistance": [
+        {
+          "eventId": "h1",
+          "runId": "run-example",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "tier": "PINPOINT",
+          "authorizedAtMs": 2100,
+          "acknowledgedAtMs": null
+        }
+      ],
+      "challenges": [
+        {
+          "challengeId": "c1",
+          "runId": "run-example",
+          "sourceAuditId": "a1",
+          "faultIds": [
+            "f1"
+          ],
+          "attempts": [
+            {
+              "attemptId": "ca1",
+              "moves": [
+                "e2e4"
+              ],
+              "enteredAtMs": 2200
+            },
+            {
+              "attemptId": "ca2",
+              "moves": [
+                "d2d4"
+              ],
+              "enteredAtMs": 2600
+            }
+          ],
+          "verifications": [
+            {
+              "verificationId": "cv1",
+              "acceptedAttemptId": "ca1",
+              "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completedAtMs": 2500,
+              "remainingFaultIds": [
+                "f1"
+              ]
+            },
+            {
+              "verificationId": "cv2",
+              "acceptedAttemptId": "ca2",
+              "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completedAtMs": 3001,
+              "remainingFaultIds": []
+            }
+          ]
+        }
+      ],
+      "resolution": {
+        "runId": "run-example",
+        "mode": "STANDARD",
+        "initialSubmissionId": "s1",
+        "initialAuditId": "a1",
+        "finalSubmissionId": "s1",
+        "outcome": "ASSISTED_CORRECTION",
+        "verification": {
+          "kind": "CHALLENGES",
+          "challengeIds": [
+            "c1"
+          ]
+        },
+        "resolvedAtMs": 3000,
+        "assistanceEventIds": [
+          "h1"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "RunEvidenceV2",
+    "id": "challenge-entered-before-pinpoint",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "drill": "MIXED",
+      "positionId": "position-example",
+      "submissions": [
+        {
+          "schemaVersion": "2.0.0",
+          "submissionId": "s1",
+          "runId": "run-example",
+          "mode": "STANDARD",
+          "attemptIndex": 1,
+          "initialSubmissionId": "s1",
+          "previousSubmissionId": null,
+          "idempotencyKey": "k1",
+          "snapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submittedAtMs": 1000,
+          "tree": {
+            "schemaVersion": "2.0.0",
+            "treeId": "tree-example",
+            "runId": "run-example",
+            "positionId": "position-example",
+            "mode": "STANDARD",
+            "lifecycle": "SUBMITTED",
+            "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "drill": "MIXED",
+            "nodes": {
+              "root": {
+                "nodeId": "root",
+                "parentId": null,
+                "ply": 0,
+                "mode": "STANDARD",
+                "move": null,
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [
+                  "n1"
+                ],
+                "enteredAtMs": 0,
+                "input": "ROOT"
+              },
+              "n1": {
+                "nodeId": "n1",
+                "parentId": "root",
+                "ply": 1,
+                "mode": "STANDARD",
+                "move": "e2e4",
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [],
+                "enteredAtMs": 1000,
+                "input": "DRAG"
+              }
+            },
+            "candidateIds": [
+              "n1"
+            ],
+            "committedNodeId": "n1",
+            "question": null,
+            "elapsedMs": 0,
+            "history": {
+              "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+              "moves": [],
+              "completeness": "PARTIAL"
+            }
+          }
+        }
+      ],
+      "audits": [
+        {
+          "schemaVersion": "2.0.0",
+          "auditId": "a1",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "auditPurpose": "INITIAL",
+          "sequence": 1,
+          "createdAtMs": 2000,
+          "supersedesAuditId": null,
+          "status": "COMPLETE",
+          "primaryFault": "f1",
+          "faults": [
+            {
+              "faultId": "f1",
+              "code": "MISSED_OPPONENT_DEFENSIVE_RESOURCE",
+              "nodeId": "n1"
+            }
+          ],
+          "coverage": {
+            "required": [
+              "move-quality"
+            ],
+            "assessed": [
+              "move-quality"
+            ]
+          },
+          "grade": null,
+          "objectiveScore": null,
+          "humanPolicy": null
+        }
+      ],
+      "assistance": [
+        {
+          "eventId": "h1",
+          "runId": "run-example",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "tier": "PINPOINT",
+          "authorizedAtMs": 2300,
+          "acknowledgedAtMs": null
+        }
+      ],
+      "challenges": [
+        {
+          "challengeId": "c1",
+          "runId": "run-example",
+          "sourceAuditId": "a1",
+          "faultIds": [
+            "f1"
+          ],
+          "attempts": [
+            {
+              "attemptId": "ca1",
+              "moves": [
+                "e2e4"
+              ],
+              "enteredAtMs": 2200
+            },
+            {
+              "attemptId": "ca2",
+              "moves": [
+                "d2d4"
+              ],
+              "enteredAtMs": 2600
+            }
+          ],
+          "verifications": [
+            {
+              "verificationId": "cv1",
+              "acceptedAttemptId": "ca1",
+              "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completedAtMs": 2500,
+              "remainingFaultIds": [
+                "f1"
+              ]
+            },
+            {
+              "verificationId": "cv2",
+              "acceptedAttemptId": "ca2",
+              "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completedAtMs": 2800,
+              "remainingFaultIds": []
+            }
+          ]
+        }
+      ],
+      "resolution": {
+        "runId": "run-example",
+        "mode": "STANDARD",
+        "initialSubmissionId": "s1",
+        "initialAuditId": "a1",
+        "finalSubmissionId": "s1",
+        "outcome": "ASSISTED_CORRECTION",
+        "verification": {
+          "kind": "CHALLENGES",
+          "challengeIds": [
+            "c1"
+          ]
+        },
+        "resolvedAtMs": 3000,
+        "assistanceEventIds": [
+          "h1"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "RunEvidenceV2",
+    "id": "wrong-manifest-on-failed-reply",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "drill": "MIXED",
+      "positionId": "position-example",
+      "submissions": [
+        {
+          "schemaVersion": "2.0.0",
+          "submissionId": "s1",
+          "runId": "run-example",
+          "mode": "STANDARD",
+          "attemptIndex": 1,
+          "initialSubmissionId": "s1",
+          "previousSubmissionId": null,
+          "idempotencyKey": "k1",
+          "snapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submittedAtMs": 1000,
+          "tree": {
+            "schemaVersion": "2.0.0",
+            "treeId": "tree-example",
+            "runId": "run-example",
+            "positionId": "position-example",
+            "mode": "STANDARD",
+            "lifecycle": "SUBMITTED",
+            "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "drill": "MIXED",
+            "nodes": {
+              "root": {
+                "nodeId": "root",
+                "parentId": null,
+                "ply": 0,
+                "mode": "STANDARD",
+                "move": null,
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [
+                  "n1"
+                ],
+                "enteredAtMs": 0,
+                "input": "ROOT"
+              },
+              "n1": {
+                "nodeId": "n1",
+                "parentId": "root",
+                "ply": 1,
+                "mode": "STANDARD",
+                "move": "e2e4",
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [],
+                "enteredAtMs": 1000,
+                "input": "DRAG"
+              }
+            },
+            "candidateIds": [
+              "n1"
+            ],
+            "committedNodeId": "n1",
+            "question": null,
+            "elapsedMs": 0,
+            "history": {
+              "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+              "moves": [],
+              "completeness": "PARTIAL"
+            }
+          }
+        }
+      ],
+      "audits": [
+        {
+          "schemaVersion": "2.0.0",
+          "auditId": "a1",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "auditPurpose": "INITIAL",
+          "sequence": 1,
+          "createdAtMs": 2000,
+          "supersedesAuditId": null,
+          "status": "COMPLETE",
+          "primaryFault": "f1",
+          "faults": [
+            {
+              "faultId": "f1",
+              "code": "MISSED_OPPONENT_DEFENSIVE_RESOURCE",
+              "nodeId": "n1"
+            }
+          ],
+          "coverage": {
+            "required": [
+              "move-quality"
+            ],
+            "assessed": [
+              "move-quality"
+            ]
+          },
+          "grade": null,
+          "objectiveScore": null,
+          "humanPolicy": null
+        }
+      ],
+      "assistance": [
+        {
+          "eventId": "h1",
+          "runId": "run-example",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "tier": "PINPOINT",
+          "authorizedAtMs": 2100,
+          "acknowledgedAtMs": null
+        }
+      ],
+      "challenges": [
+        {
+          "challengeId": "c1",
+          "runId": "run-example",
+          "sourceAuditId": "a1",
+          "faultIds": [
+            "f1"
+          ],
+          "attempts": [
+            {
+              "attemptId": "ca1",
+              "moves": [
+                "e2e4"
+              ],
+              "enteredAtMs": 2200
+            },
+            {
+              "attemptId": "ca2",
+              "moves": [
+                "d2d4"
+              ],
+              "enteredAtMs": 2600
+            }
+          ],
+          "verifications": [
+            {
+              "verificationId": "cv1",
+              "acceptedAttemptId": "ca1",
+              "evaluatorManifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "completedAtMs": 2500,
+              "remainingFaultIds": [
+                "f1"
+              ]
+            },
+            {
+              "verificationId": "cv2",
+              "acceptedAttemptId": "ca2",
+              "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completedAtMs": 2800,
+              "remainingFaultIds": []
+            }
+          ]
+        }
+      ],
+      "resolution": {
+        "runId": "run-example",
+        "mode": "STANDARD",
+        "initialSubmissionId": "s1",
+        "initialAuditId": "a1",
+        "finalSubmissionId": "s1",
+        "outcome": "ASSISTED_CORRECTION",
+        "verification": {
+          "kind": "CHALLENGES",
+          "challengeIds": [
+            "c1"
+          ]
+        },
+        "resolvedAtMs": 3000,
+        "assistanceEventIds": [
+          "h1"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "RunEvidenceV2",
+    "id": "reprocess-cannot-replace-baseline",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "drill": "MIXED",
+      "positionId": "position-example",
+      "submissions": [
+        {
+          "schemaVersion": "2.0.0",
+          "submissionId": "s1",
+          "runId": "run-example",
+          "mode": "STANDARD",
+          "attemptIndex": 1,
+          "initialSubmissionId": "s1",
+          "previousSubmissionId": null,
+          "idempotencyKey": "k1",
+          "snapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submittedAtMs": 1000,
+          "tree": {
+            "schemaVersion": "2.0.0",
+            "treeId": "tree-example",
+            "runId": "run-example",
+            "positionId": "position-example",
+            "mode": "STANDARD",
+            "lifecycle": "SUBMITTED",
+            "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "drill": "MIXED",
+            "nodes": {
+              "root": {
+                "nodeId": "root",
+                "parentId": null,
+                "ply": 0,
+                "mode": "STANDARD",
+                "move": null,
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [
+                  "n1"
+                ],
+                "enteredAtMs": 0,
+                "input": "ROOT"
+              },
+              "n1": {
+                "nodeId": "n1",
+                "parentId": "root",
+                "ply": 1,
+                "mode": "STANDARD",
+                "move": "e2e4",
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [],
+                "enteredAtMs": 1000,
+                "input": "DRAG"
+              }
+            },
+            "candidateIds": [
+              "n1"
+            ],
+            "committedNodeId": "n1",
+            "question": null,
+            "elapsedMs": 0,
+            "history": {
+              "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+              "moves": [],
+              "completeness": "PARTIAL"
+            }
+          }
+        }
+      ],
+      "audits": [
+        {
+          "schemaVersion": "2.0.0",
+          "auditId": "a1",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "auditPurpose": "INITIAL",
+          "sequence": 1,
+          "createdAtMs": 2000,
+          "supersedesAuditId": null,
+          "status": "COMPLETE",
+          "primaryFault": "f1",
+          "faults": [
+            {
+              "faultId": "f1",
+              "code": "MISSED_OPPONENT_DEFENSIVE_RESOURCE",
+              "nodeId": "n1"
+            }
+          ],
+          "coverage": {
+            "required": [
+              "move-quality"
+            ],
+            "assessed": [
+              "move-quality"
+            ]
+          },
+          "grade": null,
+          "objectiveScore": null,
+          "humanPolicy": null
+        },
+        {
+          "schemaVersion": "2.0.0",
+          "auditId": "a2",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "auditPurpose": "REPROCESS",
+          "sequence": 2,
+          "createdAtMs": 2100,
+          "supersedesAuditId": "a1",
+          "status": "COMPLETE",
+          "primaryFault": null,
+          "faults": [],
+          "coverage": {
+            "required": [
+              "move-quality"
+            ],
+            "assessed": [
+              "move-quality"
+            ]
+          },
+          "grade": null,
+          "objectiveScore": null,
+          "humanPolicy": null
+        }
+      ],
+      "assistance": [
+        {
+          "eventId": "h1",
+          "runId": "run-example",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "tier": "PINPOINT",
+          "authorizedAtMs": 2100,
+          "acknowledgedAtMs": null
+        }
+      ],
+      "challenges": [
+        {
+          "challengeId": "c1",
+          "runId": "run-example",
+          "sourceAuditId": "a1",
+          "faultIds": [
+            "f1"
+          ],
+          "attempts": [
+            {
+              "attemptId": "ca1",
+              "moves": [
+                "e2e4"
+              ],
+              "enteredAtMs": 2200
+            }
+          ],
+          "verifications": [
+            {
+              "verificationId": "cv1",
+              "acceptedAttemptId": "ca1",
+              "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "completedAtMs": 2500,
+              "remainingFaultIds": []
+            }
+          ]
+        }
+      ],
+      "resolution": {
+        "runId": "run-example",
+        "mode": "STANDARD",
+        "initialSubmissionId": "s1",
+        "initialAuditId": "a2",
+        "finalSubmissionId": "s1",
+        "outcome": "ASSISTED_CORRECTION",
+        "verification": {
+          "kind": "CHALLENGES",
+          "challengeIds": [
+            "c1"
+          ]
+        },
+        "resolvedAtMs": 3000,
+        "assistanceEventIds": [
+          "h1"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "RunEvidenceV2",
+    "id": "old-snapshot-cannot-resolve-later-attempt",
+    "valid": false,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "drill": "MIXED",
+      "positionId": "position-example",
+      "submissions": [
+        {
+          "schemaVersion": "2.0.0",
+          "submissionId": "s1",
+          "runId": "run-example",
+          "mode": "STANDARD",
+          "attemptIndex": 1,
+          "initialSubmissionId": "s1",
+          "previousSubmissionId": null,
+          "idempotencyKey": "k1",
+          "snapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submittedAtMs": 1000,
+          "tree": {
+            "schemaVersion": "2.0.0",
+            "treeId": "tree-example",
+            "runId": "run-example",
+            "positionId": "position-example",
+            "mode": "STANDARD",
+            "lifecycle": "SUBMITTED",
+            "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "drill": "MIXED",
+            "nodes": {
+              "root": {
+                "nodeId": "root",
+                "parentId": null,
+                "ply": 0,
+                "mode": "STANDARD",
+                "move": null,
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [
+                  "n1"
+                ],
+                "enteredAtMs": 0,
+                "input": "ROOT"
+              },
+              "n1": {
+                "nodeId": "n1",
+                "parentId": "root",
+                "ply": 1,
+                "mode": "STANDARD",
+                "move": "e2e4",
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [],
+                "enteredAtMs": 1000,
+                "input": "DRAG"
+              }
+            },
+            "candidateIds": [
+              "n1"
+            ],
+            "committedNodeId": "n1",
+            "question": null,
+            "elapsedMs": 0,
+            "history": {
+              "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+              "moves": [],
+              "completeness": "PARTIAL"
+            }
+          }
+        },
+        {
+          "schemaVersion": "2.0.0",
+          "submissionId": "s2",
+          "runId": "run-example",
+          "mode": "STANDARD",
+          "attemptIndex": 2,
+          "initialSubmissionId": "s1",
+          "previousSubmissionId": "s1",
+          "idempotencyKey": "k2",
+          "snapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submittedAtMs": 2400,
+          "tree": {
+            "schemaVersion": "2.0.0",
+            "treeId": "tree-example",
+            "runId": "run-example",
+            "positionId": "position-example",
+            "mode": "STANDARD",
+            "lifecycle": "SUBMITTED",
+            "rootFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "drill": "MIXED",
+            "nodes": {
+              "root": {
+                "nodeId": "root",
+                "parentId": null,
+                "ply": 0,
+                "mode": "STANDARD",
+                "move": null,
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [
+                  "n1"
+                ],
+                "enteredAtMs": 0,
+                "input": "ROOT"
+              },
+              "n1": {
+                "nodeId": "n1",
+                "parentId": "root",
+                "ply": 1,
+                "mode": "STANDARD",
+                "move": "e2e4",
+                "declaredEval": null,
+                "strictlyLegal": true,
+                "strictFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+                "firstCorruptionPly": null,
+                "corruption": null,
+                "children": [],
+                "enteredAtMs": 1000,
+                "input": "DRAG"
+              }
+            },
+            "candidateIds": [
+              "n1"
+            ],
+            "committedNodeId": "n1",
+            "question": null,
+            "elapsedMs": 0,
+            "history": {
+              "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+              "moves": [],
+              "completeness": "PARTIAL"
+            }
+          }
+        }
+      ],
+      "audits": [
+        {
+          "schemaVersion": "2.0.0",
+          "auditId": "a1",
+          "submissionId": "s1",
+          "mode": "STANDARD",
+          "inputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "auditPurpose": "INITIAL",
+          "sequence": 1,
+          "createdAtMs": 2000,
+          "supersedesAuditId": null,
+          "status": "COMPLETE",
+          "primaryFault": null,
+          "faults": [],
+          "coverage": {
+            "required": [
+              "move-quality"
+            ],
+            "assessed": [
+              "move-quality"
+            ]
+          },
+          "grade": null,
+          "objectiveScore": null,
+          "humanPolicy": null
+        }
+      ],
+      "assistance": [],
+      "challenges": [],
+      "resolution": {
+        "runId": "run-example",
+        "mode": "STANDARD",
+        "initialSubmissionId": "s1",
+        "initialAuditId": "a1",
+        "finalSubmissionId": "s1",
+        "outcome": "INITIAL_SUCCESS",
+        "verification": {
+          "kind": "SUBMISSION",
+          "submissionId": "s1",
+          "auditId": "a1"
+        },
+        "resolvedAtMs": 3000,
+        "assistanceEventIds": []
+      }
+    }
+  },
+  {
+    "schema": "AssistanceV2",
+    "id": "pinpoint",
+    "valid": true,
+    "payload": {
+      "eventId": "h1",
+      "runId": "run-example",
+      "submissionId": "s1",
+      "mode": "STANDARD",
+      "tier": "PINPOINT",
+      "authorizedAtMs": 2100,
+      "acknowledgedAtMs": null
+    }
+  },
+  {
+    "schema": "AssistanceV2",
+    "id": "acknowledgement-before-authorization",
+    "valid": false,
+    "payload": {
+      "eventId": "h1",
+      "runId": "run-example",
+      "submissionId": "s1",
+      "mode": "STANDARD",
+      "tier": "PINPOINT",
+      "authorizedAtMs": 2100,
+      "acknowledgedAtMs": 1
+    }
+  },
+  {
+    "schema": "AssistanceV2",
+    "id": "unknown-field",
+    "valid": false,
+    "payload": {
+      "eventId": "h1",
+      "runId": "run-example",
+      "submissionId": "s1",
+      "mode": "STANDARD",
+      "tier": "PINPOINT",
+      "authorizedAtMs": 2100,
+      "acknowledgedAtMs": null,
+      "privateHint": "synthetic"
+    }
+  },
+  {
+    "schema": "ResolutionV2",
+    "id": "assisted-resolution",
+    "valid": true,
+    "payload": {
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "initialSubmissionId": "s1",
+      "initialAuditId": "a1",
+      "finalSubmissionId": "s1",
+      "outcome": "ASSISTED_CORRECTION",
+      "verification": {
+        "kind": "CHALLENGES",
+        "challengeIds": [
+          "c1"
+        ]
+      },
+      "resolvedAtMs": 3000,
+      "assistanceEventIds": [
+        "h1"
+      ]
+    }
+  },
+  {
+    "schema": "ResolutionV2",
+    "id": "initial-success-with-assistance",
+    "valid": false,
+    "payload": {
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "initialSubmissionId": "s1",
+      "initialAuditId": "a1",
+      "finalSubmissionId": "s1",
+      "outcome": "INITIAL_SUCCESS",
+      "verification": {
+        "kind": "SUBMISSION",
+        "submissionId": "s1",
+        "auditId": "a1"
+      },
+      "resolvedAtMs": 3000,
+      "assistanceEventIds": [
+        "h1"
+      ]
+    }
+  },
+  {
+    "schema": "ResolutionV2",
+    "id": "precommit-give-up",
+    "valid": true,
+    "payload": {
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "initialSubmissionId": null,
+      "initialAuditId": null,
+      "finalSubmissionId": null,
+      "outcome": "GIVEN_UP",
+      "verification": {
+        "kind": "GIVE_UP"
+      },
+      "resolvedAtMs": 3000,
+      "assistanceEventIds": []
+    }
+  },
+  {
+    "schema": "ResolutionV2",
+    "id": "unexpected-give-up-field",
+    "valid": false,
+    "payload": {
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "initialSubmissionId": null,
+      "initialAuditId": null,
+      "finalSubmissionId": null,
+      "outcome": "GIVEN_UP",
+      "verification": {
+        "kind": "GIVE_UP",
+        "submissionId": "s1"
+      },
+      "resolvedAtMs": 3000,
+      "assistanceEventIds": []
+    }
+  },
+  {
+    "schema": "RunEvidenceV2",
+    "id": "precommit-give-up",
+    "valid": true,
+    "payload": {
+      "schemaVersion": "2.0.0",
+      "runId": "run-example",
+      "mode": "STANDARD",
+      "drill": "MIXED",
+      "positionId": "position-example",
+      "submissions": [],
+      "audits": [],
+      "assistance": [],
+      "challenges": [],
+      "resolution": {
+        "runId": "run-example",
+        "mode": "STANDARD",
+        "initialSubmissionId": null,
+        "initialAuditId": null,
+        "finalSubmissionId": null,
+        "outcome": "GIVEN_UP",
+        "verification": {
+          "kind": "GIVE_UP"
+        },
+        "resolvedAtMs": 3000,
+        "assistanceEventIds": []
+      }
+    }
+  }
+]

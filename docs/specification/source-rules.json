@@ -1,0 +1,1333 @@
+[
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 32,
+    "sourceRuleId": "COMP3-Q1-WEAKNESSES",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 45,
+    "sourceRuleId": "Q1-M1-PAWN-WEAKNESS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 55,
+    "sourceRuleId": "Q1-M2-SQUARE-COMPLEX",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 65,
+    "sourceRuleId": "Q1-M3-HOOKS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 76,
+    "sourceRuleId": "Q1-M4-KING-SHELTER",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 85,
+    "sourceRuleId": "Q1-M5-CREATING-FIXING",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 139,
+    "sourceRuleId": "COMP3-Q2-WORST-PIECE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 151,
+    "sourceRuleId": "Q2-M1-IDEAL-SQUARES",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 162,
+    "sourceRuleId": "Q2-M2-CREATING-SQUARES-FOR-PIECES",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 172,
+    "sourceRuleId": "Q2-M3-EXCHANGES",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 181,
+    "sourceRuleId": "Q2-M4-POSITIONAL-SACRIFICES",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 190,
+    "sourceRuleId": "Q2-M5-LOOSE-PIECES",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 241,
+    "sourceRuleId": "COMP3-Q3-PROPHYLAXIS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 254,
+    "sourceRuleId": "Q3-M1-LAST-MOVE-INTENT",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 263,
+    "sourceRuleId": "Q3-M2-SHORT-TERM-GOALS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 271,
+    "sourceRuleId": "Q3-M3-LONG-TERM-GOALS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/aagaard_positional_and_strategic_pedagogical_rule_specifications.md",
+    "line": 282,
+    "sourceRuleId": "Q3-M4-COMBINED-PROPHYLAXIS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 25,
+    "sourceRuleId": "DLV_PAT_01_DISTANT_PASSED_PAWN",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 64,
+    "sourceRuleId": "DLV_PAT_02_PROTECTED_PASSED_PAWN",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 103,
+    "sourceRuleId": "DLV_PAT_03_PAWN_MAJORITY_QUALITY",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 140,
+    "sourceRuleId": "DLV_PAT_04_05_KING_ENTRY_CENTRAL_DEFILE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 175,
+    "sourceRuleId": "DLV_PAT_06_BODYCHECK",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 212,
+    "sourceRuleId": "DLV_PAT_07_ISOLATED_PAWN",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 246,
+    "sourceRuleId": "DLV_PAT_08_BREAKTHROUGH",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 284,
+    "sourceRuleId": "DLV_PAT_09_SEPARATED_VS_CONNECTED_PAWNS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 321,
+    "sourceRuleId": "DLV_PAT_10_DOMINANT_KING",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 354,
+    "sourceRuleId": "DLV_PAT_11_RESERVE_TEMPI",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 392,
+    "sourceRuleId": "DLV_PAT_12_OPPOSITION_VARIANTS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 430,
+    "sourceRuleId": "DLV_PAT_13_TRIANGULATION_CORRESPONDING_SQUARES",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 473,
+    "sourceRuleId": "COMP2_FAULT_01_BLOCKED_DIAGONAL_OPPOSITION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 495,
+    "sourceRuleId": "COMP2_FAULT_02_DIRECT_INSTEAD_OF_DISTANT_OPPOSITION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 517,
+    "sourceRuleId": "COMP2_FAULT_03_MISSED_WING_DIAGONAL_OPPOSITION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 539,
+    "sourceRuleId": "COMP2_FAULT_04_OPPOSITION_INSTEAD_OF_BODYCHECK",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 561,
+    "sourceRuleId": "COMP2_FAULT_05_PREMATURE_RESERVE_TEMPO_BURN",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 583,
+    "sourceRuleId": "COMP2_FAULT_06_ALLOWING_G4_COUNTERBREAK",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 605,
+    "sourceRuleId": "COMP2_FAULT_07_MAJORITY_OVEREXTENSION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 627,
+    "sourceRuleId": "COMP2_FAULT_08_MATERIALISTIC_CAPTURE_IN_PAWN_ENDING",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 649,
+    "sourceRuleId": "COMP2_FAULT_09_PREMATURE_SIMPLIFICATION_NO_KING_ENTRY",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 671,
+    "sourceRuleId": "COMP2_FAULT_10_ALLOWING_KEY_SQUARE_PAWN_CAPTURE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 693,
+    "sourceRuleId": "COMP2_FAULT_11_QUEENING_WITH_CHECK_BLINDNESS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/de_la_villa_endgame_pedagogical_fault_specifications.md",
+    "line": 715,
+    "sourceRuleId": "COMP2_FAULT_12_STALEMATE_CRAZY_ROOK_BLINDNESS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 26,
+    "sourceRuleId": "SPEC_01_KEY_SQUARES_AND_ROOK_PAWN",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 88,
+    "sourceRuleId": "SPEC_02_OPPOSITION_OUTFLANKING_RESERVE_TEMPI",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 148,
+    "sourceRuleId": "SPEC_03_CORRESPONDING_SQUARES_MINED_TRIANGULATION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 208,
+    "sourceRuleId": "SPEC_04_SQUARE_FLOATING_SQUARE_RETI",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 267,
+    "sourceRuleId": "SPEC_05_BAHR_DVORETSKY_ROOK_PAWN_COUNTING",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 331,
+    "sourceRuleId": "SPEC_06_ROOK_PAWN_FORTRESSES_STEINITZ_MAIZELIS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 391,
+    "sourceRuleId": "SPEC_07_QUEEN_VS_PAWNS_AND_RACES",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 452,
+    "sourceRuleId": "SPEC_08_KING_BODYCHECK_SHOULDERING_AND_ROUTES",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 511,
+    "sourceRuleId": "SPEC_09_ROOK_VS_PAWNS_CUTOFF_AND_UNDERPROMOTION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 573,
+    "sourceRuleId": "SPEC_10_LUCENA_AND_6TH_RANK_SIDE_CHECKS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 637,
+    "sourceRuleId": "SPEC_11_PHILIDOR_KARSTEDT_AND_FRONTAL_DEFENSE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 701,
+    "sourceRuleId": "SPEC_12_VANCURA_KASPARIAN_AND_6TH_RANK_RACE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_endgame_pedagogical_specifications.md",
+    "line": 763,
+    "sourceRuleId": "SPEC_13_MINOR_PIECE_AND_QUEEN_ROOK_ANCHORS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_pedagogical_rule_specifications.md",
+    "line": 29,
+    "sourceRuleId": "DVORETSKY-COMP2-ASYMMETRIC-ORDERING-001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_pedagogical_rule_specifications.md",
+    "line": 138,
+    "sourceRuleId": "DVORETSKY-COMP2-COMP4-DEFENSIVE-TAXONOMY-002",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/dvoretsky_pedagogical_rule_specifications.md",
+    "line": 286,
+    "sourceRuleId": "DVORETSKY-COMP2-COMP3-EMERGENCY-EXIT-003",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/fischer_calculation_discipline_pedagogical_rule_specifications.md",
+    "line": 35,
+    "sourceRuleId": "FISCHER_COMP4_CLARITY_FORCING_CONVERSION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/fischer_calculation_discipline_pedagogical_rule_specifications.md",
+    "line": 175,
+    "sourceRuleId": "FISCHER_COMP2_PROPHYLACTIC_COUNTERPLAY_REFUTATION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/fischer_calculation_discipline_pedagogical_rule_specifications.md",
+    "line": 250,
+    "sourceRuleId": "FISCHER_COMP3_CAPTURE_CHAIN_ZWISCHENZUG",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/kasparov_and_botvinnik_pedagogical_rule_specifications.md",
+    "line": 55,
+    "sourceRuleId": "COMP_2_TIME_MATERIAL_QUALITY_CALCULUS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/kasparov_and_botvinnik_pedagogical_rule_specifications.md",
+    "line": 120,
+    "sourceRuleId": "COMP_4_CRITICAL_MOMENT_DECAY",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/kasparov_and_botvinnik_pedagogical_rule_specifications.md",
+    "line": 235,
+    "sourceRuleId": "COMP_3_TABIYA_STRUCTURAL_CRITERIA",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/kasparov_and_botvinnik_pedagogical_rule_specifications.md",
+    "line": 338,
+    "sourceRuleId": "COMP_5_DUAL_PLAN_EXECUTION_MECHANICS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+    "line": 21,
+    "sourceRuleId": "MP_CMS_001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+    "line": 59,
+    "sourceRuleId": "MP_CMS_002",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+    "line": 89,
+    "sourceRuleId": "MP_CMS_003",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+    "line": 116,
+    "sourceRuleId": "MP_CMS_004",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+    "line": 159,
+    "sourceRuleId": "MP_PR_001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+    "line": 191,
+    "sourceRuleId": "MP_PR_002",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+    "line": 221,
+    "sourceRuleId": "MP_KPI_001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+    "line": 247,
+    "sourceRuleId": "MP_KPI_002",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/m_ller_pajeken_pedagogicalrulespec_extraction.md",
+    "line": 273,
+    "sourceRuleId": "MP_KPI_003",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications.md",
+    "line": 20,
+    "sourceRuleId": "TAL-HEUR-001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications.md",
+    "line": 91,
+    "sourceRuleId": "TAL-HEUR-002",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications.md",
+    "line": 159,
+    "sourceRuleId": "TAL-HEUR-003",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications.md",
+    "line": 230,
+    "sourceRuleId": "BRON-STRAT-001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications.md",
+    "line": 298,
+    "sourceRuleId": "BRON-STRAT-002",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gelfand_excerpts.md",
+    "line": 23,
+    "sourceRuleId": "GELFAND_RULE_001_ZERO_COUNTERPLAY_MAXIM",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gelfand_excerpts.md",
+    "line": 148,
+    "sourceRuleId": "GELFAND_RULE_002_DUAL_PURPOSE_AND_HALF_TEMPI",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gelfand_excerpts.md",
+    "line": 274,
+    "sourceRuleId": "GELFAND_RULE_003_STATIC_TO_DYNAMIC_INFLECTION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gm_jonathan_tisdall.md",
+    "line": 92,
+    "sourceRuleId": "TISDALL_CH1_001_EXPLORATORY_SINGLE_LINE_PASS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gm_jonathan_tisdall.md",
+    "line": 113,
+    "sourceRuleId": "TISDALL_CH1_002_NON_LINEAR_MOTIF_EXTRACTION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gm_jonathan_tisdall.md",
+    "line": 133,
+    "sourceRuleId": "TISDALL_CH1_003_ASYMMETRIC_BRANCH_ORDERING",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gm_jonathan_tisdall.md",
+    "line": 260,
+    "sourceRuleId": "TISDALL_CH2_001_VISUAL_STRIDE_AND_DELTA_RECONSTRUCTION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gm_jonathan_tisdall.md",
+    "line": 289,
+    "sourceRuleId": "TISDALL_CH2_002_STEPPING_STONE_NODE_SELECTION_CRITERIA",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gm_rb_ramesh.md",
+    "line": 16,
+    "sourceRuleId": "MECH_01_STATIC_DYNAMIC_AUDIT",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gm_rb_ramesh.md",
+    "line": 144,
+    "sourceRuleId": "MECH_02_FAST_ELIMINATION_PRUNING",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gm_rb_ramesh.md",
+    "line": 220,
+    "sourceRuleId": "MECH_03_FIVE_TIER_ELO_CALIBRATION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_gm_rb_ramesh.md",
+    "line": 346,
+    "sourceRuleId": "MECH_04_SOCRATIC_HELPER_QUESTIONS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md",
+    "line": 55,
+    "sourceRuleId": "COMP2_TRAP_01_ROOK_UNDERPROMOTION_STALEMATE_AVOIDANCE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md",
+    "line": 90,
+    "sourceRuleId": "COMP2_TRAP_02_MINOR_PIECE_UNDERPROMOTION",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md",
+    "line": 130,
+    "sourceRuleId": "COMP2_TRAP_03_RAMPANT_ROOK_AND_PSEUDO_STALEMATE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md",
+    "line": 162,
+    "sourceRuleId": "COMP2_EXCEPTION_01_LUCENA_SALVIO_CHECKING_DISTANCE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md",
+    "line": 191,
+    "sourceRuleId": "COMP2_EXCEPTION_02_DOGMATIC_TARRASCH_RULE_FAILURE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md",
+    "line": 237,
+    "sourceRuleId": "COMP4_PED_01_SCHEMATIC_PLAY_VS_CONCRETE_DIVERGENCE",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/pedagogical_rule_specifications_van_perlo_s_endgame_tactics.md",
+    "line": 266,
+    "sourceRuleId": "COMP4_PED_02_CARDINAL_ROOK_RULES_AND_TEMPO_EXCEPTIONS",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 28,
+    "sourceRuleId": "SHANKLAND_GMT1_CONVERSION_COMP2_COMP3",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 51,
+    "sourceRuleId": "CONV_S1_R1",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 56,
+    "sourceRuleId": "CONV_S1_R2",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 61,
+    "sourceRuleId": "CONV_S1_R3",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 82,
+    "sourceRuleId": "CONV_S2_R1",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 87,
+    "sourceRuleId": "CONV_S2_R2",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 92,
+    "sourceRuleId": "CONV_S2_R3",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 116,
+    "sourceRuleId": "CONV_S3_R1",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 121,
+    "sourceRuleId": "CONV_S3_R2",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 126,
+    "sourceRuleId": "CONV_S3_R3",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_calculation_pedagogical_rule_specs.md",
+    "line": 150,
+    "sourceRuleId": "SHANKLAND_GMT1_6_DOMAIN_BENCHMARKS_COMP4_COMP5",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_pedagogical_rule_specifications.md",
+    "line": 21,
+    "sourceRuleId": "PRS-SHANKLAND-01A",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_pedagogical_rule_specifications.md",
+    "line": 148,
+    "sourceRuleId": "PRS-SHANKLAND-01B",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_pedagogical_rule_specifications.md",
+    "line": 278,
+    "sourceRuleId": "PRS-SHANKLAND-01C",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_pedagogical_rule_specifications.md",
+    "line": 429,
+    "sourceRuleId": "PRS-SHANKLAND-01D",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_pedagogical_rule_specifications.md",
+    "line": 579,
+    "sourceRuleId": "PRS-SHANKLAND-01E",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_pedagogical_rule_specifications.md",
+    "line": 736,
+    "sourceRuleId": "PRS-SHANKLAND-02A",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_pedagogical_rule_specifications.md",
+    "line": 928,
+    "sourceRuleId": "PRS-SHANKLAND-02B",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shankland_pedagogical_rule_specifications.md",
+    "line": 1041,
+    "sourceRuleId": "PRS-SHANKLAND-02C",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shereshevsky_endgame_strategy_analysis_and_pedagogicalrulespec_json.md",
+    "line": 39,
+    "sourceRuleId": "RULE-DNH-001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shereshevsky_endgame_strategy_analysis_and_pedagogicalrulespec_json.md",
+    "line": 84,
+    "sourceRuleId": "RULE-2WK-001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shereshevsky_endgame_strategy_analysis_and_pedagogicalrulespec_json.md",
+    "line": 136,
+    "sourceRuleId": "RULE-BLK-001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shereshevsky_endgame_strategy_analysis_and_pedagogicalrulespec_json.md",
+    "line": 187,
+    "sourceRuleId": "RULE-HKS-001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  },
+  {
+    "source": "books-extractors/shereshevsky_endgame_strategy_analysis_and_pedagogicalrulespec_json.md",
+    "line": 231,
+    "sourceRuleId": "RULE-OEM-001",
+    "disposition": "EXTRACTION_CANDIDATE_REQUIRES_GROUNDING",
+    "tasks": [
+      "T-010",
+      "T-011",
+      "T-019"
+    ]
+  }
+]

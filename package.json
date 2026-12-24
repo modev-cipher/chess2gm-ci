@@ -1,0 +1,51 @@
+{
+  "name": "chess2gm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/web",
+    "apps/mobile",
+    "packages/contracts"
+  ],
+  "engines": {
+    "node": ">=24.22.0 <25",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.19.1",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "local": "node scripts/local.mjs",
+    "local:stop": "node scripts/local.mjs --stop",
+    "local:reset": "node scripts/local.mjs --reset",
+    "dev:api": "cargo run -p chess2gm-api",
+    "dev:web": "npm run dev --workspace @chess2gm/web",
+    "generate:contracts": "cargo run --locked -p chess2gm-contracts --features codegen --bin export-contracts",
+    "check:contracts": "node scripts/check-generated.mjs",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "build:web": "npm run generate:contracts && npm run build:wasm && npm run build --workspace @chess2gm/web",
+    "build:mobile-ui": "npm run build:web",
+    "check:boundaries": "node --test tests/boundaries.test.mjs",
+    "check:contrast": "node scripts/contrast.mjs",
+    "build:notices": "node scripts/build-notices.mjs",
+    "check:notices": "node scripts/build-notices.mjs --check",
+    "check:types": "npm run build:wasm && tsc -p apps/web/tsconfig.json && tsc -p packages/contracts/tsconfig.json",
+    "lint:rust": "cargo clippy --locked --workspace --exclude chess2gm-mobile --all-targets --features chess2gm-domain/pgn -- -D warnings",
+    "test:rust": "cargo test --locked --workspace --exclude chess2gm-mobile --features chess2gm-domain/pgn",
+    "test:contracts": "node --test tests/contracts.test.mjs",
+    "test:web:unit": "node --test tests/contrast.test.mjs tests/notices.test.mjs tests/web-capture.test.mjs tests/web-tree-session.test.mjs tests/web-review.test.mjs tests/web-home.test.mjs tests/web-home-progress.test.mjs tests/web-reconcile-security.test.mjs apps/web/src/components/materialState.test.mjs apps/web/src/features/archive/archiveHelpers.test.mjs apps/web/src/features/session/receiptModel.test.mjs apps/web/src/features/session/useWorkbenchShortcuts.test.mjs apps/web/src/features/study/studyPrefs.test.mjs apps/web/src/lib/playerHandle.test.mjs apps/web/src/lib/pieceIdentity.test.mjs apps/web/src/lib/milestones.test.mjs apps/web/src/lib/quietCells.test.mjs apps/web/src/dev/demoPositions.test.mjs",
+    "test:postgres": "python3 scripts/test-postgres.py",
+    "test:core-wasm": "npm run build:wasm && node --test scripts/test-core-wasm.mjs",
+    "verify:core": "cargo fmt -p chess2gm-api -p chess2gm-domain -p chess2gm-contracts -- --check && npm run lint:rust && npm run test:rust && npm run check:contracts && tsc -p packages/contracts/tsconfig.json && npm run test:contracts && npm run test:core-wasm && npm --prefix docs run verify",
+    "test:web": "playwright test",
+    "test:e2e:live": "python3 scripts/test-e2e-live.py",
+    "verify": "npm run format:check && npm run check:contrast && npm run check:notices && npm run check:boundaries && npm run check:contracts && npm run check:types && npm run test:contracts && npm run test:web:unit && npm run lint:rust && npm run test:rust && npm run test:core-wasm && npm run build:web && npm run test:web",
+    "verify:docs": "npm --prefix docs ci --ignore-scripts && npm --prefix docs run verify",
+    "format:check": "cargo fmt --all -- --check && prettier --check apps/web/src apps/web/vite.config.ts packages/contracts/src/index.ts scripts tests playwright.config.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "prettier": "3.9.10",
+    "typescript": "7.0.2"
+  }
+}

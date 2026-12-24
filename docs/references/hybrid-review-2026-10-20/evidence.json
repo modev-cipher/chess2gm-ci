@@ -1,0 +1,66 @@
+{
+  "scope": "RESEARCH_ONLY; independent chess2gm architecture assessment, not application implementation",
+  "observedOn": "2026-10-20",
+  "host": {
+    "os": "Linux-7.2.9-100.fc43.x86_64-x86_64-with-glibc2.42",
+    "cpu": "Intel Core i7-12700H",
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "node": "v22.23.2"
+  },
+  "commands": [
+    {
+      "command": "cargo run --release --manifest-path /tmp/chess2gm-hybrid-review-20261020/probe/Cargo.toml -j 2",
+      "result": "initial compile failed: used comment rather than esca Node.comment_after; corrected after source inspection"
+    },
+    {
+      "command": "cargo run --locked --release --manifest-path /tmp/chess2gm-hybrid-review-20261020/probe/Cargo.toml -j 2 > /tmp/chess2gm-hybrid-review-20261020/probe-result.json",
+      "exitCode": 0,
+      "result": "perft counts and all source assertions passed; timings describe one warm native run"
+    },
+    {
+      "command": "cargo check --locked --manifest-path /tmp/chess2gm-hybrid-review-20261020/probe/Cargo.toml --features backend -j 2 > /tmp/chess2gm-hybrid-review-20261020/backend-check.txt 2>&1",
+      "exitCode": 0,
+      "result": "dependency compilation including axum 0.8.9, tokio 1.54.0 and sqlx 0.9.0; no HTTP/DB service exercised"
+    }
+  ],
+  "method": {
+    "optimization": "Cargo release defaults; no target-cpu=native or pext feature",
+    "perft": "bulk count at leaf depth; one timed sample per position, asserts known node counts; not a cross-library comparison",
+    "microbench": "100 warmup calls then 10000 click / 1000 short-PGN samples, Instant nanoseconds including timer overhead; black_box inputs/results",
+    "environmentControls": "CPU frequency, thermal and background workload were not controlled; no confidence interval or device generalization"
+  },
+  "parserAssertions": [
+    "nested RAV",
+    "NAG preserved",
+    "clock comment text retained",
+    "two-game iteration",
+    "SetUp/FEN promotion",
+    "illegal SAN error",
+    "unterminated variation error",
+    "unterminated comment error"
+  ],
+  "notRun": [
+    "WASM build, binary/download size and JS boundary latency",
+    "Android/iOS application or devices",
+    "broad PGN/differential/fuzz corpus",
+    "Stockfish or Maia execution or model downloads",
+    "battery/whole-client memory or sustained sessions",
+    "actual Google AI Studio container/project",
+    "React/Vite/Tailwind app build or proposed Node 24.22.0/Rust 1.99.1 toolchains",
+    "PostgreSQL connectivity/queries/migrations/restore",
+    "real HTTP jobs, cancellation/recovery and production load"
+  ],
+  "researchArtifacts": {
+    "backend-check.txt": "42ffc6e395fa44895f0516633aeaafca911fb3d95ad580670f8242b43729fcfe",
+    "esca-Cargo.toml.txt": "1d7594b50a2f74cfa224b7f00b9ef688dc894fecd6919f32638f077de17e198f",
+    "node-lts.json": "3dfae65b1996a09e6a7e8427e4c88585cedb1f534dfcb9430dd69d4c8cd28719",
+    "pgn_parser-Cargo.toml.txt": "3d2e3d9208d6fcb161c1fb9f7a17055e395989cde6c8de1720eb3339112d8846",
+    "pgnparse-Cargo.toml.txt": "7aa1612b816e48cbc617ad453b52ad2e32bc3c08d0556bcffc4d5bfb508c260c",
+    "probe/Cargo.lock": "cd9f5a32fec1a9b8c5b3976741af4c25d0de2e1c0b4bba9893730fee29ace8f0",
+    "probe/Cargo.toml": "eaf4f60d123f11adf675ff35a74df7abdf1b7a743028db7f398d9d18ea7e9ddc",
+    "probe/src/main.rs": "23f5614decd8aa5ced55db31f8e77189ae43fd17d61db5957bf75c80870725b7",
+    "probe-result.json": "75523b96fc3f42680d9fbf4636a5995b425fdbbaf4e299d7f9489211884f6b0d",
+    "registry.json": "1ff32c2c4995b1e1c1800d60af88c1d4c46df4ec4ed418c35743aaf02fad36d8",
+    "rust-stable.json": "df984a0400ccda255e57d00e865b0c1ece2bf758896798a639e98fac34531e6d"
+  }
+}

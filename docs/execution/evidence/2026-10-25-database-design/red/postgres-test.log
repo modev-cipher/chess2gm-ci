@@ -1,0 +1,48 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test completed_work_is_immutable_even_during_its_active_lease ... FAILED
+test drafts_cannot_cross_run_conflicts_or_move_identity ... FAILED
+test queue_cleanup_skips_locked_exhausted_jobs ... FAILED
+
+failures:
+
+---- completed_work_is_immutable_even_during_its_active_lease stdout ----
+
+thread 'completed_work_is_immutable_even_during_its_active_lease' (584592) panicked at apps/api/tests/database_design.rs:64:5:
+A completed result cannot be rewritten by the current lease
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- drafts_cannot_cross_run_conflicts_or_move_identity stdout ----
+
+thread 'drafts_cannot_cross_run_conflicts_or_move_identity' (584597) panicked at apps/api/tests/database_design.rs:39:5:
+A conflict must belong to the same run
+
+---- queue_cleanup_skips_locked_exhausted_jobs stdout ----
+
+thread 'queue_cleanup_skips_locked_exhausted_jobs' (584620) panicked at apps/api/tests/database_design.rs:87:5:
+Exhaustion cleanup must not block another worker: Err(Database(PgDatabaseError { severity: Error, code: "57014", message: "canceling statement due to statement timeout", detail: None, hint: None, position: None, where: Some("while locking tuple (0,8) in relation \"audit_jobs\"\nSQL statement \"UPDATE c2gm.audit_jobs SET state='FAILED',lease_owner=NULL,lease_until=NULL\n   WHERE state='RUNNING' AND lease_until<=clock_timestamp() AND attempts>=max_attempts\"\nPL/pgSQL function c2gm.claim_job(c2gm.entity_id,integer) line 5 at SQL statement"), schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("postgres.c"), line: Some(3444), routine: Some("ProcessInterrupts") }))
+
+
+failures:
+    completed_work_is_immutable_even_during_its_active_lease
+    drafts_cannot_cross_run_conflicts_or_move_identity
+    queue_cleanup_skips_locked_exhausted_jobs
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+
+   Compiling chess2gm-api v0.1.0 (/home/medo/torkiv-labs/chess2gm/apps/api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.17s
+     Running unittests src/lib.rs (target/debug/deps/chess2gm_api-81e49c6e1bb3aeda)
+     Running unittests src/main.rs (target/debug/deps/chess2gm_api-4bdb8946a5dfea90)
+     Running tests/database_design.rs (target/debug/deps/database_design-9c56de583672c1de)
+error: test failed, to rerun pass `-p chess2gm-api --test database_design`

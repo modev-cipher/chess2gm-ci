@@ -1,0 +1,208 @@
+{
+  "revisionDate": "2026-11-13",
+  "contractVersion": "2.0.0",
+  "contractReleaseStatus": "DRAFT",
+  "scope": "Core/logic only; current owner instructions override local plans. Selected design is not runtime acceptance.",
+  "records": [
+    {
+      "id": "D-01",
+      "classification": "PRODUCT_CONFIRMED",
+      "status": "CONFIRMED",
+      "decisionOrGate": "Product scope, modes, immutable first attempt and receipt-last behavior",
+      "canonical": "docs/PRODUCT_DECISIONS.md",
+      "tasks": ["T-002", "T-007", "T-012", "T-016"]
+    },
+    {
+      "id": "D-02",
+      "classification": "PRODUCT_CONFIRMED",
+      "status": "CONFIRMED",
+      "decisionOrGate": "Independent Axum/Tokio/SQLx/PostgreSQL system and server-default audits",
+      "canonical": "docs/PRODUCT_DECISIONS.md",
+      "tasks": ["T-001", "T-007"]
+    },
+    {
+      "id": "D-03",
+      "classification": "DESIGN_SELECTED",
+      "status": "SELECTED_DRAFT",
+      "decisionOrGate": "PostgreSQL durable admission, atomic intent, leases and fencing",
+      "canonical": "docs/BACKEND_CORE_BLUEPRINT.md",
+      "tasks": ["T-002", "T-007"]
+    },
+    {
+      "id": "D-04",
+      "classification": "DESIGN_SELECTED",
+      "status": "SELECTED_DRAFT",
+      "decisionOrGate": "V2 draft capture/wire contract; immutable V1 evidence and explicit future conversion",
+      "canonical": "docs/CONTRACTS_AND_SCHEMAS.md",
+      "tasks": ["T-002"]
+    },
+    {
+      "id": "D-05",
+      "classification": "DESIGN_SELECTED",
+      "status": "SELECTED_DRAFT",
+      "decisionOrGate": "One frozen run context/evaluator and canonical original-config audit baselines",
+      "canonical": "docs/BACKEND_CORE_BLUEPRINT.md",
+      "tasks": ["T-002", "T-007", "T-016"]
+    },
+    {
+      "id": "D-06",
+      "classification": "DESIGN_SELECTED",
+      "status": "SELECTED_DRAFT",
+      "decisionOrGate": "Original correctness, current-snapshot resolution, conservative assistance and precommit give-up",
+      "canonical": "docs/STATE_MACHINES.md",
+      "tasks": ["T-012", "T-013", "T-019"]
+    },
+    {
+      "id": "D-07",
+      "classification": "DESIGN_SELECTED",
+      "status": "SELECTED_DRAFT",
+      "decisionOrGate": "Exact rules history, separate model context, automatic versus claimable draw policy",
+      "canonical": "docs/ENGINE_AND_AUDIT_SPEC.md",
+      "tasks": ["T-007", "T-008", "T-019"]
+    },
+    {
+      "id": "D-08",
+      "classification": "DESIGN_SELECTED",
+      "status": "SELECTED_DRAFT",
+      "decisionOrGate": "Authored rubrics, verified alternatives, explicit assessment applicability and distinct human plausibility",
+      "canonical": "docs/GRADING_AND_TELEMETRY.md",
+      "tasks": ["T-009", "T-010", "T-011", "T-015"]
+    },
+    {
+      "id": "D-09",
+      "classification": "DESIGN_SELECTED",
+      "status": "SELECTED_DRAFT",
+      "decisionOrGate": "Active principal ownership, untrusted imported evidence, erasure markers and privileged maintenance",
+      "canonical": "docs/DATA_MODEL_AND_PERSISTENCE.md",
+      "tasks": ["T-002", "T-021", "T-023"]
+    },
+    {
+      "id": "D-10",
+      "classification": "DESIGN_SELECTED",
+      "status": "SELECTED_DRAFT",
+      "decisionOrGate": "Relational evidence ownership, bounded versioned JSON, additive schema evolution and stable-principal account claims",
+      "canonical": "docs/DATABASE_DESIGN_REVIEW.md",
+      "tasks": ["T-002", "T-007", "T-014", "T-017", "T-019", "T-021", "T-023"]
+    },
+    {
+      "id": "D-11",
+      "classification": "DESIGN_SELECTED",
+      "status": "SELECTED_DRAFT",
+      "decisionOrGate": "Stale-command preconditions, replay-safe command results, exact work input and stage-bound challenge/disclosure ordering",
+      "canonical": "docs/CORE_EXECUTION_REVIEW.md",
+      "tasks": ["T-002", "T-007", "T-008", "T-009", "T-011", "T-012", "T-013"]
+    },
+    {
+      "id": "D-12",
+      "classification": "PRODUCT_CONFIRMED",
+      "status": "CONFIRMED",
+      "decisionOrGate": "Learning loop: optional goals informing selection, difficulty-aware progress, retention/transfer/maintenance reviews, required-variation credit, suggested-only difficulty, sample-size honesty, one-click drills and realistic mixed content; parameters provisional",
+      "canonical": "docs/PRODUCT_DECISIONS.md",
+      "tasks": ["T-011", "T-015", "T-016", "T-017", "T-019"]
+    },
+    {
+      "id": "D-13",
+      "classification": "PRODUCT_CONFIRMED",
+      "status": "CONFIRMED",
+      "decisionOrGate": "Six-skill platform with deep analysis central and balanced by personalization; two-outcome grading; blind self-check before any verdict in deep analysis; instruction routed by prior knowledge; play-out against tablebase or engine; dashboard order with own baseline, reliable numbers only and a held-out benchmark bank; no cognitive cause inferred from games; parameters provisional",
+      "canonical": "docs/PRODUCT_DECISIONS.md",
+      "tasks": ["T-011", "T-012", "T-015", "T-016", "T-017", "T-019", "T-025", "T-029", "T-034"]
+    },
+    {
+      "id": "D-14",
+      "classification": "PRODUCT_CONFIRMED",
+      "status": "CONFIRMED",
+      "decisionOrGate": "Immediate explanatory feedback for fluency and lesson items with timing as a per-exercise setting; positional understanding assessed toward mastery through keyed judgement items exempt from the proving-line rule; play-out stop-and-retry in practice and uninterrupted in assessment; allocation safeguards, optional benchmark baseline and display rules; research experiments opt-in only; between-group experiments deferred; no research requirement blocks a launch",
+      "canonical": "docs/PRODUCT_DECISIONS.md",
+      "tasks": ["T-026", "T-028", "T-032", "T-034", "T-035", "T-036"]
+    },
+    {
+      "id": "D-15",
+      "classification": "PRODUCT_CONFIRMED",
+      "status": "CONFIRMED",
+      "decisionOrGate": "The first public release covers all six skills, each meeting the release floor (taught, practised on unseen positions, assessed against a verified truth source, reviewed, measured); deep analysis remains central; specialised drills including clocked decision blocks follow the first public release",
+      "canonical": "docs/PRODUCT_DECISIONS.md",
+      "tasks": ["T-024", "T-031"]
+    },
+    {
+      "id": "D-16",
+      "classification": "PRODUCT_CONFIRMED",
+      "status": "CONFIRMED",
+      "decisionOrGate": "A minimal optional account (sign-in, claim of guest history, export and erasure) ships before the first public release; cross-device sync of offline records follows it; guest practice without an account stays available",
+      "canonical": "docs/PRODUCT_DECISIONS.md",
+      "tasks": ["T-021", "T-024", "T-037"]
+    },
+    {
+      "id": "P-01",
+      "classification": "OPERATIONAL_PROPOSAL",
+      "status": "PROPOSED",
+      "decisionOrGate": "Guest 30-day fixture/example lifetime is not an approved public retention policy",
+      "canonical": "docs/OPEN_QUESTIONS.md",
+      "tasks": ["T-002", "T-021", "T-023"]
+    },
+    {
+      "id": "P-02",
+      "classification": "OPERATIONAL_PROPOSAL",
+      "status": "PROPOSED",
+      "decisionOrGate": "Exercise model (bounded capture, play-out interaction, truth source and review policy per exercise) and deep analysis across skills are working designs pending validation, not decisions",
+      "canonical": "docs/EXERCISE_MODEL.md",
+      "tasks": ["T-011", "T-012", "T-019", "T-025", "T-026", "T-028"]
+    },
+    {
+      "id": "G-01",
+      "classification": "IMPLEMENTATION_GATE",
+      "status": "OPEN",
+      "decisionOrGate": "Complete typed audit/review migration, public authorization transport and controllers",
+      "canonical": "docs/execution/tasks/T-002.md",
+      "tasks": ["T-002", "T-007", "T-012", "T-013"]
+    },
+    {
+      "id": "G-02",
+      "classification": "IMPLEMENTATION_GATE",
+      "status": "OPEN",
+      "decisionOrGate": "Real coverage planner, worker supervision, process recovery and bounded acceptance under load",
+      "canonical": "docs/execution/tasks/T-007.md",
+      "tasks": ["T-007", "T-008", "T-023"]
+    },
+    {
+      "id": "G-03",
+      "classification": "EXTERNAL_EVIDENCE_GATE",
+      "status": "OPEN",
+      "decisionOrGate": "Exact objective engine/network and human model/runtime artifacts, semantics and rights",
+      "canonical": "docs/OPEN_QUESTIONS.md",
+      "tasks": ["T-008", "T-009"]
+    },
+    {
+      "id": "G-04",
+      "classification": "EXTERNAL_EVIDENCE_GATE",
+      "status": "OPEN",
+      "decisionOrGate": "Representative usable positions, detector positives/negatives and calibrated exercise grading",
+      "canonical": "docs/OPEN_QUESTIONS.md",
+      "tasks": ["T-010", "T-011", "T-015", "T-019"]
+    },
+    {
+      "id": "G-05",
+      "classification": "OWNER_POLICY_GATE",
+      "status": "OPEN",
+      "decisionOrGate": "Public retention/backup periods, service spending and acceptable artifact obligations before launch",
+      "canonical": "docs/SECURITY_PRIVACY_AND_RIGHTS.md",
+      "tasks": ["T-009", "T-021", "T-023"]
+    },
+    {
+      "id": "G-06",
+      "classification": "IMPLEMENTATION_GATE",
+      "status": "OPEN",
+      "decisionOrGate": "Least-privilege deployment, purge/export/sync, restore rehearsal and actual operational acceptance",
+      "canonical": "docs/DEPLOYMENT_AND_OPERATIONS.md",
+      "tasks": ["T-021", "T-023", "T-024"]
+    },
+    {
+      "id": "G-07",
+      "classification": "EXTERNAL_EVIDENCE_GATE",
+      "status": "OPEN",
+      "decisionOrGate": "Per-skill estimates, judged game situation types and benchmark tests launch in cautious states and are upgraded only by their checks; none is shown as validated or described as playing strength before then",
+      "canonical": "docs/MEASUREMENT_AND_PROGRESS.md",
+      "tasks": ["T-015", "T-016", "T-017", "T-032", "T-033", "T-034"]
+    }
+  ]
+}

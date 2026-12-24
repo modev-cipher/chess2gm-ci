@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-board="walnut">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Blind self-check · chess2gm design study</title>
+    <link rel="stylesheet" href="../../css/tokens.css" />
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="study.css" />
+    <link rel="stylesheet" href="self-check.css" />
+  </head>
+  <body class="alignment">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="shell"></div>
+    <main id="main" class="page" tabindex="-1">
+      <header class="study-heading">
+        <div>
+          <p class="study-label">Design study · scripted position</p>
+          <h1>Blind self-check</h1>
+          <p class="lede">
+            The handoff after the first submission in deep analysis.
+          </p>
+        </div>
+        <a class="text-action" href="./">Back to Progress</a>
+      </header>
+      <div class="check-layout">
+        <section class="fixed-stage" aria-labelledby="board-title">
+          <div
+            class="check-board"
+            id="board"
+            role="img"
+            aria-label="White king b6, white pawn c6, black rook d5, black king a1. White to move."
+          ></div>
+          <h2 id="board-title">Start position · White to move</h2>
+          <p class="result-note">The pieces stay fixed while you review.</p>
+        </section>
+        <section
+          class="check-notebook"
+          id="notebook"
+          aria-label="Analysis notebook"
+        ></section>
+      </div>
+      <footer class="study-footer">
+        <a href="?case=queen">Restart with line A</a>
+        <a href="?case=rook">Restart with line B</a>
+        <a href="?case=recovery">Restart with an interrupted check</a>
+        <a href="?case=queen&amp;mode=strict">Try Strict OTB</a>
+      </footer>
+    </main>
+    <script type="module" src="self-check.js"></script>
+  </body>
+</html>

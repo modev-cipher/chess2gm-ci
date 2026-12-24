@@ -1,0 +1,95 @@
+name: CC0 puzzle evaluation
+
+# A branch push is the trigger because workflow_dispatch only works once this file is on the default branch.
+on:
+  push:
+    branches:
+      - "eval/cc0-**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    name: Evaluate 300 puzzles with Stockfish 19
+    if: github.repository == 'modev-cipher/chess2gm-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      PUZZLE_URL: https://database.lichess.org/lichess_db_puzzle.csv.zst
+      STOCKFISH_ARCHIVE_URL: https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz
+      STOCKFISH_ARCHIVE_SHA256: 9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f
+      STOCKFISH_BIN_NAME: stockfish-linux-x86-64-universal
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Run evaluator unit tests
+        run: python3 tests/eval-cc0-puzzles.test.py
+
+      - name: Download and verify Stockfish 19 and NNUE
+        run: |
+          set -euo pipefail
+          bin_sha256="$(jq -er '.binary.sha256' apps/api/engine.lock.json)"
+          nnue_name="$(jq -er '.network.name' apps/api/engine.lock.json)"
+          nnue_sha256="$(jq -er '.network.sha256' apps/api/engine.lock.json)"
+          sf_dir="$PWD/.local-tools/stockfish-19"
+          archive="$RUNNER_TEMP/stockfish.tar.gz"
+          extract="$RUNNER_TEMP/stockfish"
+          mkdir -p "$sf_dir" "$extract"
+
+          curl -fsSL --retry 3 --retry-all-errors -o "$archive" "$STOCKFISH_ARCHIVE_URL"
+          printf '%s  %s\n' "$STOCKFISH_ARCHIVE_SHA256" "$archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$extract"
+          found_bin="$(find "$extract" -type f -name "$STOCKFISH_BIN_NAME" -print -quit)"
+          test -n "$found_bin"
+          install -m 0755 "$found_bin" "$sf_dir/$STOCKFISH_BIN_NAME"
+          curl -fsSL --retry 3 --retry-all-errors -o "$sf_dir/$nnue_name" \
+            "https://tests.stockfishchess.org/api/nn/$nnue_name"
+          printf '%s  %s\n' "$bin_sha256" "$sf_dir/$STOCKFISH_BIN_NAME" "$nnue_sha256" "$sf_dir/$nnue_name" | sha256sum -c -
+          echo "CHESS2GM_ENGINE_PATH=$sf_dir/$STOCKFISH_BIN_NAME" >> "$GITHUB_ENV"
+
+      - name: Download the Lichess CC0 puzzle export
+        run: |
+          set -euo pipefail
+          mkdir -p .local-tools test-results/cc0-eval
+          curl -fsSL --retry 3 --retry-all-errors -D "$RUNNER_TEMP/headers.txt" \
+            -o .local-tools/lichess_db_puzzle.csv.zst "$PUZZLE_URL"
+          {
+            echo "url: $PUZZLE_URL"
+            echo "downloaded-utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            grep -iE '^(last-modified|content-length|etag):' "$RUNNER_TEMP/headers.txt" | tr -d '\r'
+            echo "sha256: $(sha256sum .local-tools/lichess_db_puzzle.csv.zst | cut -d' ' -f1)"
+          } | tee test-results/cc0-eval/source.txt
+
+      - name: Smoke-test the real engine on 6 puzzles
+        run: |
+          python3 scripts/eval-cc0-puzzles.py \
+            --input .local-tools/lichess_db_puzzle.csv.zst \
+            --out-dir test-results/cc0-smoke \
+            --sample 6 --seed 42 --depth 20 --multipv 4
+
+      - name: Evaluate 300 puzzles
+        timeout-minutes: 320
+        run: |
+          python3 scripts/eval-cc0-puzzles.py \
+            --input .local-tools/lichess_db_puzzle.csv.zst \
+            --out-dir test-results/cc0-eval \
+            --sample 300 --seed 42 --depth 20 --multipv 4 --ply-timeout 120 \
+            --download-date "$(date -u +%Y-%m-%d)"
+
+      - name: Keep results, including a partial checkpoint
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: cc0-eval
+          path: test-results/cc0-eval
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,25 @@
+{
+  "engine": "Stockfish",
+  "version": "19",
+  "target": "linux-x86-64-universal",
+  "binary": {
+    "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "bytes": 103153472
+  },
+  "network": {
+    "name": "nn-1a298aa575a0.nnue",
+    "sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+    "bytes": 98511183
+  },
+  "uci": {
+    "UCI_Chess960": false,
+    "UCI_ShowWDL": false
+  },
+  "budget": {
+    "timeMs": 5000,
+    "nodes": 100000,
+    "threads": 1,
+    "hashMiB": 16,
+    "multiPv": 1
+  }
+}

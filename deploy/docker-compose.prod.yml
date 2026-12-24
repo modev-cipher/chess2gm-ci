@@ -1,0 +1,71 @@
+services:
+  api:
+    image: ${CHESS2GM_API_IMAGE:-chess2gm-api:prod}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    restart: unless-stopped
+    stop_grace_period: 30s
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - ${CHESS2GM_ENV_FILE:-/etc/chess2gm/chess2gm.env}
+    environment:
+      CHESS2GM_ENV: production
+      CHESS2GM_BIND: 0.0.0.0:3001
+    # Bind host exposure strictly to loopback so deploy.sh can poll /api/health/ready.
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      # Mount both stockfish and its sibling pinned NNUE file read-only.
+      - ${CHESS2GM_ENGINE_DIR:-/usr/local/lib/chess2gm}:/usr/local/lib/chess2gm:ro
+    networks:
+      - chess2gm_internal
+
+  caddy:
+    image: caddy:2-alpine@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev,size=32m
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      api:
+        condition: service_started
+    environment:
+      CHESS2GM_SITE_ADDRESS: ${CHESS2GM_SITE_ADDRESS:-chess2gm.torkiv.com}
+      CHESS2GM_API_UPSTREAM: ${CHESS2GM_API_UPSTREAM:-api:3001}
+      API_ORIGIN: ${API_ORIGIN:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../apps/web/dist:/srv/chess2gm:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      chess2gm_internal:
+        ipv4_address: 172.28.0.10
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  chess2gm_internal:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

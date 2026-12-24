@@ -1,0 +1,53 @@
+# By default Caddy ignores client-supplied X-Forwarded-For and sets it to the TCP peer IP.
+# Only enable `servers { trusted_proxies static ... }` when an upstream load balancer or CDN
+# actually sits in front of Caddy, e.g.:
+# {
+# 	servers {
+# 		import /etc/caddy/cloudflare-proxies.caddy
+# 	}
+# }
+
+{$CHESS2GM_SITE_ADDRESS:chess2gm.torkiv.com} {
+	encode zstd gzip
+
+	# Modern browsers enforce style-src-elem 'self' (blocking <style> injection) while
+	# style-src-attr 'unsafe-inline' allows React coordinate/progress style={{ ... }} props.
+	# Older browsers fall back to style-src instead of breaking board rendering.
+	# defer replaces (never duplicates) upstream headers such as X-Content-Type-Options on /api/*.
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' {$API_ORIGIN:}; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Cross-Origin-Opener-Policy "same-origin-allow-popups"
+		-Server
+		defer
+	}
+
+	handle /metrics* {
+		respond 404
+	}
+
+	@api path /api/* /webhooks/polar
+	handle @api {
+		header ?Cache-Control "no-store"
+		reverse_proxy {$CHESS2GM_API_UPSTREAM:127.0.0.1:3001}
+	}
+
+	handle {
+		root * /srv/chess2gm
+
+		# route runs try_files before Cache-Control headers so rewritten paths
+		# (SPA deep links like /settings, /about, /archive, and missing /assets/*)
+		# receive no-cache, while only existing /assets/* files receive immutable.
+		route {
+			try_files {path} /index.html
+			header Cache-Control "no-cache"
+			@immutable path /assets/*
+			header @immutable Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
+	}
+}

@@ -1,0 +1,92 @@
+{
+  "date": "2026-10-24",
+  "scope": "Core/logic corrections and next-implementer handoff; existing implementation preserved",
+  "frontendMobileUiUx": "Out of current correction scope; earlier changes preserved; current checks not run",
+  "implementationRemoved": false,
+  "backendFeatureExpansionAfterScopeClarification": false,
+  "status": "CORE_SPECIFICATIONS_CORRECTED_AND_SCOPED_CHECKS_PASSED; T-002/T-007 acceptance incomplete",
+  "checks": [
+    {
+      "command": "npm --prefix docs ci --ignore-scripts && npm --prefix docs run verify",
+      "exitCode": 0,
+      "coreContractTests": 10,
+      "legacyFixtures": 25,
+      "legacyCompleteExamples": 10,
+      "preservedCorpusHashes": 67,
+      "documents": 66,
+      "relativeLinks": 677
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint:rust",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run test:rust",
+      "exitCode": 0,
+      "nativeBehaviorTests": 12,
+      "explicitDatabaseTestsIgnored": 2
+    },
+    {
+      "command": "npm run check:contracts",
+      "exitCode": 0
+    },
+    {
+      "command": "npm exec -- tsc -p packages/contracts/tsconfig.json",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run test:postgres",
+      "exitCode": 0,
+      "postgresVersion": "18.6",
+      "explicitTests": 2,
+      "migrations": 6,
+      "scope": "Migration/repository transaction, ownership, concurrent transport/draft handling, original audit baseline, lease reclaim/cancel, assisted resolution, challenge coverage, timed-block barrier and credential invalidation; injected audits, not engine truth",
+      "log": "2026-10-24-backend-storage-test.log"
+    }
+  ],
+  "snapshotCorpusCases": 17,
+  "evidenceLimits": [
+    "No full training HTTP/controller or engine/model integration claim",
+    "No full Rust migration of audit/worker/review contracts",
+    "No complete dead-position theorem prover or calibrated detector/rubric evidence",
+    "No production deployment, least-privilege-role/restore/load or artifact-rights acceptance",
+    "No current frontend/mobile/UI/UX validation"
+  ],
+  "sourceHashes": {
+    "PLAN.md": "d339704d009c2e344414dc8d1adba45fe79509d5596f557165b75052a45f9452",
+    "ARCHITECTURE.md": "0406e27081c342a0ff571fa5620935017216ca459243c99ba30ba8d37844238b",
+    "README.md": "8855b4f4ce430eab64232d58f1c012763e9b9d592edaea4465cff18006d91af7",
+    "Cargo.toml": "1b43f5e2a37f9cbd3f6347f38aacab6598ff59144f713e226c08298f391d421d",
+    "Cargo.lock": "13bf06a47b9afb8e97eb856840af7ea0cbee7a78db13ad02308d06f65d1a737e",
+    "apps/api/Cargo.toml": "56a9129aa058da75ec7b02807f62be9ed8830bb13ec1a9c5000911b094ab9b0a",
+    "apps/api/build.rs": "fd22ec9f2a1de535641a5f9cf0ae12b2d91500a6ee79f399d5a8c5adfd168680",
+    "apps/api/src/lib.rs": "0a525d33e60f1da89cff24baf338fecd1e22913e3fb65f4e8b6bf0a9c07c9ac9",
+    "apps/api/src/storage.rs": "4729e303bbab8840037f0fb992f5e738c078e5f274074136cb5100d99256d34f",
+    "apps/api/tests/storage.rs": "68a6a8bff8f0d23c35c58a28e5815fc187445f42848dde0d70be8148b75d4ab2",
+    "packages/contracts/rust/lib.rs": "95158768a49652a177330cd997787d397b7b240c40bbaf331519cd367a457fd1",
+    "packages/contracts/rust/canonical.rs": "998a4a886fa175e9cbffa6e2f2a208ee287d5b3c19b33a675aa1dec5bd7a1423",
+    "packages/contracts/rust/training.rs": "f8df19d876f92a3f959ac05ba80db85569bfe42cccad057872162a94f0155fcf",
+    "packages/contracts/fixtures/snapshots-v2.json": "c7c4738f5e53be91db9a0b54350297a61d0ee3318229415580d4391aefea516a",
+    "packages/chess-domain/src/lib.rs": "339d7369296d39d4de4385c5b8a50340c5735f2fbf7301969a7c851865cf1b46",
+    "packages/chess-domain/src/rules.rs": "d230f49104dcc8454ed9d3e307b84ac5b82f521e7ccf4bfdf4836958e8000994",
+    "packages/chess-domain/src/pgn.rs": "ccd05c6f5b067248580b09a1ff20d548d2c1f77d37c7ecc5084a229e0161f008",
+    "docs/BACKEND_CORE_BLUEPRINT.md": "488ef0e6ba235604fd6ca600e6a10614fbdf05754c811f4692a3a963faa0084b",
+    "docs/CONTRACTS_AND_SCHEMAS.md": "de3f4ef304ca154988683548b6c954e99d6b799af137ebb3e59f732eb6d09d43",
+    "docs/DATA_MODEL_AND_PERSISTENCE.md": "f650314e3d47b304fb4354b5d8650673d826ff6105c79ac16640b0cadfbbf7ec",
+    "docs/STATE_MACHINES.md": "1cb7f4607473a8ae75f658a8bc1d22fd6dab30c99194c3525ce870b18849c44d",
+    "docs/GRADING_AND_TELEMETRY.md": "276856a6c135e1aa4467daf33a13ab2331b41606dbb2d1c21030240157b81862",
+    "docs/specification/backend-core.ts": "3349f5497ed540ef79118809d931d687ce9824561996d65c78745df6c8212087",
+    "docs/specification/snapshot-wire.ts": "89d2892190aac5dc50606d2387e364e19a4ae080b1a6d0cd26890585536adc6b",
+    "docs/verification/backend-core.test.cjs": "d8cab49b49e72052edbc47fe56562587b113cc9e9b218c3b9dd76a78800aec81",
+    "apps/api/migrations/0001_backend_core.sql": "c5c5f4d23693a13085d202307a07dd8a5f36c8ef8958ea8ef6dbf916c0ae3c33",
+    "apps/api/migrations/0002_core_transitions.sql": "f888cc571a045e6e109226c1551b02c67a42689973b99bbfbaa5fe2911e23683",
+    "apps/api/migrations/0003_acceptance_integrity.sql": "b3e935d7a284b5f612b8a3abc89586a545a8ba1b8d40af9ea7f09de36fab01c8",
+    "apps/api/migrations/0004_context_and_disclosure.sql": "0d978ac281af9a445adca637579df005bc18273abe004118e5fe39c3e96d588a",
+    "apps/api/migrations/0005_worker_bounds.sql": "82186955fe3d25c0b4a4480f2163f1305a7c3ee32aba467cb92244f43d7867ae",
+    "apps/api/migrations/0006_erasure_and_work_guards.sql": "e0df65f0348634d17b9f6443f9dc0c8ad0ba9e562750af2f3c996877b66083da"
+  }
+}

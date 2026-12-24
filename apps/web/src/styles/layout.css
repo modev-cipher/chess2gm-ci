@@ -1,0 +1,1041 @@
+/* The frame every page stands in: one head line, then a table (board and panel) or a sheet (wide and narrow column).
+   Panels, rows, tiles and menus are the only surfaces. Corners are concentric: panel 20, what lies in it 12, a tile 10. */
+
+/* ---------- Page head ---------- */
+.co-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  min-height: 44px;
+  margin-bottom: 14px;
+}
+
+.co-h1 {
+  font-size: var(--fs-2xl);
+  line-height: 44px;
+  letter-spacing: -0.025em;
+}
+
+.co-sub {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.co-sub a {
+  color: var(--ink-2);
+  text-underline-offset: 3px;
+}
+
+.co-tool {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.co-head .c-views {
+  margin-left: 12px;
+  padding-bottom: 2px;
+}
+
+.co-head .c-views button {
+  min-height: 40px;
+}
+
+/* ---------- Table: the board, and what you can do with it ---------- */
+:root {
+  /* As tall as the window allows, so board and first panel are seen together without scrolling. */
+  --tb: clamp(320px, min(100dvh - 190px, 54vw), 680px);
+}
+
+.tb {
+  display: grid;
+  grid-template-columns: var(--tb) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+}
+
+.tb-stage {
+  position: sticky;
+  top: 84px;
+  min-width: 0;
+}
+
+.tb-board {
+  position: relative;
+}
+
+.tb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  min-height: var(--tb);
+}
+
+/* The first panel is at least as tall as the board, with its action on the board's lower edge. */
+.tb-side > .pn:first-child:last-child,
+.tb-side > .pn:first-child:has(> .pn-f) {
+  flex: 1 0 auto;
+}
+
+.tb-cap {
+  margin-top: 10px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.tb-play {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: none;
+  cursor: pointer;
+}
+
+.tb-play span {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 14cqi, 92px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--play);
+  color: var(--play-ink);
+  box-shadow: var(--play-shadow);
+  transition:
+    background-color var(--t-move) var(--ease),
+    scale var(--t-move) var(--ease);
+}
+
+.tb-play svg {
+  width: 38%;
+  height: 38%;
+  margin-left: 6%;
+}
+
+.tb-play:hover span {
+  background: var(--action);
+  color: var(--on-action);
+  scale: 1.06;
+}
+
+.tb-play:active span {
+  scale: 0.97;
+}
+
+.tb-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 4px 0 20px;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+/* ---------- Sheet: read on the left, act on the right ---------- */
+.sh {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 348px;
+  align-items: start;
+  gap: var(--gap);
+}
+
+.sh-main,
+.sh-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.sh-side {
+  position: sticky;
+  top: 84px;
+}
+
+/* ---------- Panel ---------- */
+.pn {
+  container: pn / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--r-pn);
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--seam);
+  --ink-3: var(--quiet);
+}
+
+.pn-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  min-height: 60px;
+  padding: 12px 20px 8px;
+}
+
+.pn-h h2 {
+  min-width: 0;
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+}
+
+.pn-aside {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.pn-aside > .b.quiet {
+  margin-right: -15px;
+}
+
+.pn-b {
+  flex: 1 1 auto;
+  padding: 0 20px 20px;
+}
+
+.pn-b:has(+ .pn-f) {
+  padding-bottom: 12px;
+}
+
+.pn-f {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--hairline);
+}
+
+.pn-h + .pn-f {
+  margin-top: auto;
+}
+
+.pn-note {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.pn-b > * + .pn-note {
+  margin-top: 12px;
+}
+
+/* ---------- Rows: every list in the app ---------- */
+.rws {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin-inline: -10px;
+}
+
+.rws + .rws {
+  margin-top: 2px;
+}
+
+.rw-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rw-b {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: calc(var(--tile) + 14px);
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--r-in);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color var(--t-answer) var(--ease);
+}
+
+:is(a, button).rw-b {
+  cursor: pointer;
+}
+
+:is(a, button).rw-b:hover {
+  background: var(--c-track);
+}
+
+.rw-b:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.rw-b:not(:has(> .rw-lead)) {
+  min-height: 54px;
+}
+
+.rw-lead {
+  flex: none;
+  width: var(--tile);
+}
+
+.rw-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.rw-txt b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.rw-txt small {
+  display: block;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.rw-txt small svg {
+  width: 13px;
+  height: 13px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.rw-val {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 20px;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.rw-act {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding-right: 10px;
+}
+
+.rw-hint {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--ink-3);
+  transition:
+    background-color var(--t-answer) var(--ease),
+    color var(--t-answer) var(--ease),
+    translate var(--t-move) var(--ease);
+}
+
+.rw-hint svg {
+  width: 15px;
+  height: 15px;
+}
+
+.rw-hint[data-hint="play"] {
+  background: var(--c-tonal);
+  color: var(--ink-2);
+}
+
+.rw-hint[data-hint="play"] svg {
+  width: 13px;
+  height: 13px;
+  margin-left: 1px;
+}
+
+.rw-b:hover .rw-hint[data-hint="open"] {
+  color: var(--ink);
+  translate: 3px 0;
+}
+
+:is(.rw-b:hover, .is-picked .rw-b) .rw-hint[data-hint="play"] {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.rw[data-open] .rw-hint[data-hint="open"] {
+  translate: 0 0;
+}
+
+.rw-hint svg {
+  transition: rotate var(--t-move) var(--ease);
+}
+
+.rw[data-open] .rw-hint[data-hint="open"] svg {
+  rotate: 90deg;
+}
+
+.rw.is-picked > .rw-line > .rw-b {
+  background: var(--accent-wash);
+}
+
+.rw-more {
+  padding: 6px 10px 18px;
+}
+
+.rws-more {
+  padding: 8px 0 4px;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+/* ---------- Tiles: what a row starts with, all one size ---------- */
+:root {
+  --tile: 60px;
+}
+
+.tile,
+.sc {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: var(--r-tile);
+  overflow: hidden;
+}
+
+.tile {
+  background: var(--c-track);
+  color: var(--ink-2);
+}
+
+.tile svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tile.is-num {
+  font: 400 var(--fs-lg) / 1 var(--serif);
+}
+
+.tile.is-num[data-next] {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.tile.is-num[data-done] {
+  background: var(--you-wash);
+  color: var(--you-ink);
+}
+
+.tile.is-side[data-side="w"] {
+  background: var(--sq-d);
+}
+
+.tile.is-side[data-side="b"] {
+  background: var(--sq-l);
+}
+
+.tile.is-side img {
+  width: 86%;
+  height: 86%;
+}
+
+.won {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--you-ink);
+}
+
+.won svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tile[data-tone="up"] {
+  background: color-mix(in srgb, var(--up) 16%, transparent);
+  color: var(--up-text);
+}
+
+.tile[data-tone="coach"] {
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+/* A close-up of a real board: the whole board is drawn and the tile looks at part of it. */
+.sc {
+  position: relative;
+  display: block;
+}
+
+.sc > .bd {
+  position: absolute;
+  top: calc(var(--sc-y) / var(--sc-n) * -100%);
+  left: calc(var(--sc-x) / var(--sc-n) * -100%);
+  width: calc(800% / var(--sc-n));
+  height: calc(800% / var(--sc-n));
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.sc > .bd .bd-in {
+  box-shadow: none;
+}
+
+.sc .co {
+  display: none;
+}
+
+.bd-check {
+  position: absolute;
+  top: calc(var(--r) * 12.5%);
+  left: calc(var(--f) * 12.5%);
+  width: 12.5%;
+  height: 12.5%;
+  background: radial-gradient(circle, var(--check) 18%, transparent 72%);
+}
+
+/* Pieces that leave the table fade where they stood, and new ones come up in place. */
+.pc.is-gone img {
+  opacity: 0;
+}
+
+.tb-board .pc img {
+  transition:
+    opacity 260ms linear,
+    scale 260ms var(--ease);
+}
+
+@starting-style {
+  /* Not on arrival: those pieces were already on the table. */
+  .tb-board[data-moved] .pc:not(.is-gone) img {
+    opacity: 0;
+    scale: 0.7;
+  }
+
+  .pc.is-gone img {
+    opacity: 1;
+  }
+}
+
+/* ---------- Mode, shown in full ---------- */
+.c-modes {
+  display: grid;
+  gap: 8px;
+}
+
+.c-modes p {
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* ---------- Menu ---------- */
+.mn-root {
+  position: relative;
+}
+
+.mn-b {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-in);
+  background: none;
+  color: var(--ink);
+  font: 500 var(--fs-sm) / 1 var(--sans);
+  cursor: pointer;
+  transition: background-color var(--t-answer) var(--ease);
+}
+
+.mn-b:is(:hover, [aria-expanded="true"]) {
+  background: var(--c-track);
+}
+
+.mn-b > svg {
+  width: 11px;
+  height: 11px;
+  color: var(--ink-3);
+  transition: rotate var(--t-move) var(--ease);
+}
+
+.mn-b[aria-expanded="true"] > svg {
+  rotate: 180deg;
+}
+
+.mn {
+  --from: calc(100% - 48px) 0;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  gap: 2px;
+  width: min(328px, calc(100vw - 24px));
+  max-height: calc(var(--mn-room) - 6px);
+  padding: 6px;
+  border-radius: 18px;
+  overflow-y: auto;
+  background: var(--elevated);
+  box-shadow: var(--c-pop-shadow);
+  --ink-3: var(--quiet);
+}
+
+.mn button {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-in);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mn button:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--c-track);
+}
+
+.mn button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mn b {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.mn small {
+  display: block;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.mn button > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.mn p {
+  padding: 8px 12px 6px;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+/* ---------- What some rows open up to show ---------- */
+.dr-lesson {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-left: calc(var(--tile) + 24px);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.dr-lesson h3 {
+  margin-bottom: 2px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tb-inline {
+  display: none;
+}
+
+.pn-sub {
+  margin: 20px 0 8px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.pn-b > .c-choice {
+  margin-top: 4px;
+}
+
+.pn-b > .co-connect {
+  margin-bottom: 14px;
+}
+
+.sum-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sum-go .b {
+  flex: 1 1 auto;
+}
+
+.sum-done {
+  --crest-y: 96px;
+  position: relative;
+}
+
+/* ---------- Session summary ---------- */
+.sum-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 20px;
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.sum-facts dt {
+  color: var(--ink-3);
+}
+
+.sum-facts dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* ---------- Plan ---------- */
+.pl-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 400 var(--fs-2xl) / 1.1 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.pl-price small {
+  font: 400 var(--fs-sm) var(--sans);
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+
+.pl-buy {
+  display: grid;
+  gap: 12px;
+}
+
+.pl-buy + .pl-buy {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+/* ---------- Archive ---------- */
+.ar-day {
+  display: none;
+}
+
+.ar-key {
+  display: inline-block;
+  width: 16px;
+  height: 4px;
+  margin-right: 7px;
+  border-radius: 2px;
+  background: var(--you-arrow);
+  vertical-align: 3px;
+}
+
+.ar-key ~ .ar-key {
+  margin-left: 18px;
+}
+
+.ar-key[data-kind="coach"] {
+  background: var(--coach-arrow);
+}
+
+/* ---------- Games ---------- */
+.sb-games .sh-main {
+  --act: 94px;
+}
+
+/* A row that opens and a row with a button end in the same column, so results line up. */
+.sb-games .sh-main .rw-hint {
+  justify-items: end;
+  width: calc(var(--act) - 10px);
+}
+
+.sb-games .sh-main .rw-act {
+  justify-content: flex-end;
+  width: calc(var(--act) + 4px);
+  margin-left: -8px;
+}
+
+.gm-vs {
+  color: var(--ink-3);
+}
+
+.gm-res {
+  min-width: 42px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.gm-res[data-res="Won"] {
+  color: var(--up-text);
+}
+
+.gm-res[data-res="Lost"] {
+  color: var(--down-text);
+}
+
+.gm-rating {
+  font: 400 var(--fs-lg) / 1 var(--serif);
+  color: var(--ink);
+}
+
+.gm-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gm-sync {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: var(--fs-sm);
+}
+
+.gm-sync b {
+  display: block;
+  font-weight: 500;
+}
+
+.gm-sync small {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.gm-add {
+  margin: 4px 0 16px;
+}
+
+.gm-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.gm-foot span {
+  flex: 1 1 auto;
+}
+
+/* ---------- Smaller windows ---------- */
+@media (max-height: 720px) {
+  :root {
+    --tile: 44px;
+  }
+
+  .rw-b {
+    min-height: 54px;
+    padding-block: 5px;
+  }
+
+  .pn-h {
+    min-height: 50px;
+    padding-block: 10px 6px;
+  }
+
+  /* A short window: mode and start share a line, so starting never needs a scroll. */
+  @container pn (min-width: 440px) {
+    .pn-f:has(> .c-modes + .c-start) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-block: 14px 12px;
+    }
+
+    .pn-f > .c-modes + .c-start {
+      align-self: start;
+      min-height: 44px;
+    }
+  }
+}
+
+/* Six drills and the mode they start in, together on a small laptop window. */
+@media (max-height: 640px) {
+  :root {
+    --tile: 40px;
+  }
+
+  .rw-b {
+    min-height: 48px;
+    padding-block: 3px;
+  }
+
+  .rws {
+    gap: 0;
+  }
+
+  .pn-b:has(+ .pn-f) {
+    padding-bottom: 8px;
+  }
+
+  .pn-f:has(> .c-modes:only-child) {
+    padding-block: 10px;
+  }
+
+  .pn-f > .c-modes:only-child p {
+    display: none;
+  }
+}
+
+@container scr (max-width: 980px) {
+  .sh {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .gm-vs {
+    display: none;
+  }
+}
+
+@container scr (max-width: 819px) {
+  .tb,
+  .sh {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tb-side {
+    min-height: 0;
+  }
+
+  .tb-stage,
+  .sh-side {
+    position: static;
+  }
+
+  .tb-inline {
+    display: block;
+    width: min(100%, 420px);
+  }
+
+  .dr-lesson {
+    padding-left: 10px;
+  }
+
+  .tb-stage {
+    width: min(100%, 520px);
+    margin-inline: auto;
+  }
+
+  .tb-stage[data-phone="last"] {
+    order: 1;
+  }
+
+  /* Where it adds nothing to the list, the board would only push the choices down. */
+  .tb-stage[data-phone="hidden"] {
+    display: none;
+  }
+
+  /* What to do next comes before what already happened. */
+  .sh-side,
+  .sh[data-lead="main"] .sh-main {
+    display: contents;
+  }
+
+  .sh-side > :first-child {
+    order: -1;
+  }
+
+  .sh[data-lead="main"] .sh-main > :first-child {
+    order: -2;
+  }
+
+  .co-head:has(.co-tool) .co-sub {
+    order: 1;
+    width: 100%;
+  }
+
+  .co-head .c-views {
+    order: 2;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .co-head .c-views button {
+    min-height: 44px;
+  }
+}
+
+@container scr (max-width: 480px) {
+  .tb,
+  .sh {
+    --tile: 48px;
+  }
+
+  .pn-h {
+    padding-inline: 16px;
+  }
+
+  .pn-b,
+  .pn-f {
+    padding-inline: 16px;
+  }
+
+  .rws {
+    margin-inline: -8px;
+  }
+
+  .rw-b {
+    gap: 12px;
+    padding-inline: 8px;
+  }
+
+  .rw-val {
+    gap: 12px;
+  }
+
+  .sb-games .sh-main .rw-hint {
+    width: 20px;
+  }
+
+  .sb-games .sh-main .rw-act {
+    width: auto;
+    padding-right: 8px;
+  }
+
+  .mn-l {
+    display: none;
+  }
+
+  /* The day moves under the outcome, so the words keep their width. */
+  .ar-day {
+    display: inline;
+  }
+
+  .ar-list .rw-val {
+    display: none;
+  }
+}

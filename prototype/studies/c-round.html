@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study C · Board in the Round</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Azeret+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board-base.css">
+<style>
+:root {
+  --bg: #d9dad3;
+  --bg-2: #e4e5df;
+  --panel: #eeefe9;
+  --ink: #1b1d1a;
+  --ink-2: #4f534c;
+  --ink-3: #82877e;
+  --line: #c4c6be;
+  --accent: #1f6f5c;
+  --accent-wash: #d3e4dc;
+  --sq-l: #eeeee3;
+  --sq-d: #8ca592;
+  --arrow: rgba(31, 111, 92, .7);
+  --ui: 'Albert Sans', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Azeret Mono', ui-monospace, monospace;
+  --coord-font: var(--ui);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--ui); -webkit-font-smoothing: antialiased; min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr; }
+button { font: inherit; color: inherit; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 12px 22px; }
+.mark { font-weight: 800; letter-spacing: -.04em; font-size: 19px; }
+.top .r { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--ink-2); }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 22px; height: 4px; border-radius: 2px; background: var(--line); }
+.dots i.done { background: var(--ink); }
+.dots i.now { background: var(--accent); }
+.time { font: 600 14px var(--mono); color: var(--ink); }
+.ribbon { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 16px 14px; flex-wrap: wrap; }
+.tok { display: inline-flex; align-items: baseline; gap: 3px; padding: 6px 10px; border-radius: 8px; font-size: 18px; font-weight: 600; background: var(--bg-2); }
+.tok .n { font: 500 12px var(--mono); color: var(--ink-3); }
+.tok.b { background: transparent; }
+.tok.cur { background: var(--ink); color: var(--panel); }
+.tok.cur .n { color: #9da39a; }
+.ribbon .lbl { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); margin-right: 10px; }
+.ribbon .side { font-size: 13px; color: var(--accent); font-weight: 600; margin-left: 12px; }
+main {
+  --side: clamp(220px, 19vw, 300px);
+  --board-size: min(calc(100dvh - 190px), calc(100vw - 2 * var(--side) - 120px));
+  display: grid; grid-template-columns: var(--side) auto var(--side); gap: 32px; justify-content: center; align-items: start; padding: 0 24px 24px;
+}
+.col h3 { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); margin: 6px 0 12px; }
+.cand { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; padding: 14px; border-radius: 14px; margin-bottom: 8px; background: transparent; border: 1px solid var(--line); cursor: pointer; }
+.cand.on { background: var(--panel); border-color: var(--panel); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 24px -14px rgba(0,0,0,.3); }
+.cand .k { font: 600 12px var(--mono); color: var(--ink-3); padding-top: 4px; }
+.cand.on .k { color: var(--accent); }
+.cand .first { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.cand .ev { font: 600 16px var(--mono); padding-top: 3px; }
+.cand .rest { grid-column: 2 / 4; font-size: 13px; color: var(--ink-2); }
+.cand .rest .n { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+.newc { width: 100%; padding: 12px; border-radius: 14px; border: 1px dashed var(--line); background: none; color: var(--ink-3); font-size: 13px; cursor: pointer; }
+.board-wrap { display: grid; gap: 14px; justify-items: center; }
+.bd { border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 24px 48px -24px rgba(0,0,0,.45); }
+.bd-grid { border-radius: 10px; }
+.bd-sq.trace::after { content: ''; position: absolute; inset: 0; background: rgba(31, 111, 92, .22); }
+.clock-btn { display: flex; align-items: center; gap: 16px; }
+.clock-btn button { height: 52px; min-width: 220px; border-radius: 14px; border: 0; background: var(--ink); color: var(--panel); font-weight: 700; font-size: 16px; cursor: pointer; box-shadow: 0 4px 0 #000; }
+.clock-btn span { font-size: 13px; color: var(--ink-2); }
+.panel { background: var(--panel); border-radius: 16px; padding: 16px; display: grid; gap: 14px; }
+.ev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ev-grid button { height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); font: 600 16px var(--mono); cursor: pointer; }
+.ev-grid button small { display: block; font: 500 10px var(--ui); color: var(--ink-3); margin-top: -2px; }
+.ev-grid button:hover { border-color: var(--accent); }
+.tool { display: flex; justify-content: space-between; padding: 10px 2px; border-top: 1px solid var(--line); font-size: 14px; cursor: pointer; }
+.tool kbd { font: 11px var(--mono); color: var(--ink-3); }
+@media (max-width: 1000px) {
+  main { grid-template-columns: 1fr; --board-size: min(100vw, 60dvh); padding: 0 0 24px; gap: 16px; }
+  .col.left { order: 2; padding: 0 14px; display: flex; gap: 8px; overflow-x: auto; }
+  .col.left h3, .newc { display: none; }
+  .cand { min-width: 220px; margin: 0; }
+  .board-wrap { order: 1; }
+  .bd, .bd-grid { border-radius: 0; }
+  .col.right { order: 3; padding: 0 14px; }
+  .ribbon { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 4px 14px 10px; }
+  .ribbon .lbl { display: none; }
+  .tok { font-size: 15px; padding: 5px 8px; flex: none; }
+  .dots i { width: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><span class="mark">chess2gm</span><span class="r"><span class="dots"><i class="done"></i><i class="now"></i><i></i><i></i></span><span>Standard</span><span class="time">07:42</span></span></header>
+<div class="ribbon" id="ribbon"></div>
+<main>
+  <section class="col left">
+    <h3>Candidates</h3>
+    <div id="cands"></div>
+    <button class="newc">+ New candidate from the start position</button>
+  </section>
+  <section class="board-wrap">
+    <div id="board"></div>
+    <div class="clock-btn"><span>Commit A · 13.Rxd7</span><button>Commit analysis</button></div>
+  </section>
+  <section class="col right">
+    <h3>At this point</h3>
+    <div class="panel">
+      <div class="ev-grid">
+        <button>+−<small>winning</small></button><button>±<small>better</small></button><button>=<small>equal</small></button>
+        <button>∓<small>better</small></button><button>−+<small>winning</small></button><button>∞<small>unclear</small></button>
+      </div>
+      <div>
+        <div class="tool"><span>Branch from here</span><kbd>B</kbd></div>
+        <div class="tool"><span>Checkpoint</span><kbd>C</kbd></div>
+        <div class="tool"><span>Delete this move</span><kbd>Del</kbd></div>
+        <div class="tool"><span>Note</span><kbd>N</kbd></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { renderBoard, STUDY, lineTokens, figurine, EVAL_GLYPH } from './shared.js';
+renderBoard(document.getElementById('board'), STUDY.fen, { marks: { b5: 'trace', d7: 'trace' }, arrows: [{ from: 'b5', to: 'd7' }] });
+const c0 = STUDY.candidates[0];
+document.getElementById('ribbon').innerHTML = `<span class="lbl">Line A</span>` + lineTokens(c0).map((t, i) => `<span class="tok ${t.color}${i === c0.moves.length - 1 ? ' cur' : ''}">${t.color === 'w' || i === 0 ? `<span class="n">${t.num}${t.color === 'w' ? '.' : '…'}</span>` : ''}${figurine(t.san, t.color)}</span>`).join('') + `<span class="side">White to move</span>`;
+document.getElementById('cands').innerHTML = STUDY.candidates.map(c => {
+  const [first, ...rest] = lineTokens(c);
+  return `<div class="cand${c.current ? ' on' : ''}"><span class="k">${c.id}</span><span class="first">${figurine(first.san, 'w')}</span><span class="ev">${c.eval ? EVAL_GLYPH[c.eval] : '·'}</span><span class="rest">${rest.map(t => `${t.color === 'w' ? `<span class="n">${t.num}.</span> ` : ''}${figurine(t.san, t.color)}`).join(' ') || '<span class="n">no continuation yet</span>'}</span></div>`;
+}).join('');
+</script>
+</body>
+</html>

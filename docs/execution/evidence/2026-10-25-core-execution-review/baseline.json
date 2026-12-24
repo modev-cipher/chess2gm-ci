@@ -1,0 +1,20 @@
+{
+  "scope": "Pre-review source hashes; no Git repository",
+  "sha256": {
+    "apps/api/migrations/0001_backend_core.sql": "c5c5f4d23693a13085d202307a07dd8a5f36c8ef8958ea8ef6dbf916c0ae3c33",
+    "apps/api/migrations/0002_core_transitions.sql": "f888cc571a045e6e109226c1551b02c67a42689973b99bbfbaa5fe2911e23683",
+    "apps/api/migrations/0003_acceptance_integrity.sql": "b3e935d7a284b5f612b8a3abc89586a545a8ba1b8d40af9ea7f09de36fab01c8",
+    "apps/api/migrations/0004_context_and_disclosure.sql": "0d978ac281af9a445adca637579df005bc18273abe004118e5fe39c3e96d588a",
+    "apps/api/migrations/0005_worker_bounds.sql": "82186955fe3d25c0b4a4480f2163f1305a7c3ee32aba467cb92244f43d7867ae",
+    "apps/api/migrations/0006_erasure_and_work_guards.sql": "e0df65f0348634d17b9f6443f9dc0c8ad0ba9e562750af2f3c996877b66083da",
+    "apps/api/migrations/0007_final_core_consistency.sql": "cd0ec54aa283153a3b5b5b8b07b11a054d50047c0935f5bc37a02976ec3cb5a7",
+    "apps/api/migrations/0008_database_design_guards.sql": "1d2e5f359e17daf55fd024821e35a6be1fefe12a70b23703543953581b4ec891",
+    "apps/api/src/storage.rs": "909e1d59fce9d10f00c460f8c76bd3f720a1336d9a663cdd017fc764c0cef374",
+    "apps/api/src/lib.rs": "0a525d33e60f1da89cff24baf338fecd1e22913e3fb65f4e8b6bf0a9c07c9ac9",
+    "apps/api/src/main.rs": "9ee3f34d5a79457ebbdb4784ed96505faa2b90f003c16e14a3f8ee8bc26c1e42",
+    "docs/specification/contracts.ts": "c091cd5cfcff73ffbd3647c8a321e9a2bdb1f2b2bb11bf71cca67cc7d87fd9e2",
+    "docs/specification/backend-core.ts": "6f469a62a9deea2e2649d7829be3072d647934ce7539a4268da959b86a247ca5",
+    "docs/verification/backend-core.test.cjs": "d50913d02d1d5116b361c47731e4de260c8c046e1eb993dc20b83b029653b7bd",
+    "packages/contracts/fixtures/snapshots-v2.json": "c7c4738f5e53be91db9a0b54350297a61d0ee3318229415580d4391aefea516a"
+  }
+}

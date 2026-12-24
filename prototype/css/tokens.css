@@ -1,0 +1,141 @@
+/* chess2gm prototype — design tokens.
+   Direction: "The Lit Board". A quiet room, one lamp, the board in the light.
+   Voices: --you (lamp amber) = the player's own analysis; --coach (chalk blue) = the discovery voice;
+   neutral ink = system facts. Colour is never the only carrier: symbols, labels and position also encode meaning.
+   The three modes read as light: Guided is fully lit, Standard dimmer, Strict OTB dark with the board held in your head. */
+
+:root {
+  color-scheme: dark;
+  /* Room and surfaces */
+  --desk: #0d1015;
+  --lamp: #1a1f28;
+  --sheet: #151920;
+  --sheet-hi: #1c212a;
+  --line: #262c36;
+  --line-2: #646d7d;
+  /* Ink */
+  --ink: #e4e0d8;
+  --ink-2: #aeb0b5;
+  --ink-3: #8b9099;
+  --on-ink: #14120d;
+  /* Voices */
+  --you: #f0c36a;
+  --you-ink: #f0c36a;
+  --on-you: #1a1406;
+  --you-wash: rgba(240, 195, 106, 0.12);
+  --you-wash-2: rgba(240, 195, 106, 0.22);
+  --coach: #94b8de;
+  --coach-fill: #94b8de;
+  --on-coach: #0b1520;
+  --coach-wash: rgba(148, 184, 222, 0.12);
+  --ok: #8fc79a;
+  --ok-wash: rgba(143, 199, 154, 0.16);
+  --warn: #e7a35c;
+  --error: #ee8a7b;
+  --error-wash: rgba(238, 138, 123, 0.14);
+  /* Board: walnut under the lamp */
+  --sq-l: #e3d0ae;
+  --sq-d: #a87f58;
+  --frame-a: #4b3727;
+  --frame-b: #33251a;
+  --frame-line: rgba(0, 0, 0, 0.35);
+  --frame-ink: rgba(236, 214, 176, 0.66);
+  --mark-trace: rgba(240, 195, 106, 0.38);
+  --mark-select: rgba(240, 195, 106, 0.55);
+  --mark-last: rgba(240, 195, 106, 0.3);
+  --mark-prev: rgba(148, 184, 222, 0.3);
+  --mark-coach: #4f8fd6;
+  --mark-coach-wash: rgba(79, 143, 214, 0.3);
+  --mark-ok: #5fae72;
+  --mark-ok-wash: rgba(95, 174, 114, 0.3);
+  --mark-miss: #e0705f;
+  --arrow-you: rgba(244, 190, 80, 0.9);
+  --arrow-them: rgba(226, 229, 234, 0.75);
+  --arrow-coach: rgba(79, 143, 214, 0.9);
+  --arrow-best: rgba(95, 174, 114, 0.9);
+  --arrow-you-solid: #f4be50;
+  --arrow-you-ink: #1a1406;
+  --arrow-them-solid: #e8eaee;
+  --arrow-them-ink: #17130a;
+  --board-shadow: 0 34px 70px -28px rgba(0, 0, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --glow: rgba(240, 195, 106, 0.07);
+  --trace: rgba(28, 33, 42, 0.8);
+  --trace-edge: #2c3340;
+  --float-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(228, 224, 216, 0.06);
+  --scrim: rgba(5, 7, 10, 0.6);
+  --drafting-grid: linear-gradient(color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px) 0 0 / 16px 16px;
+  /* Type */
+  --ui: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Rhythm: one gutter, one header-row height, four radii */
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 14px;
+  --r-4: 18px;
+  --gap: 20px;
+  --head: 40px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-med: 180ms;
+  --focus: 0 0 0 2px var(--desk), 0 0 0 4px var(--you);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --desk: #e6e3dc;
+  --lamp: #f4f2ed;
+  --sheet: #f7f5f1;
+  --sheet-hi: #fffefb;
+  --line: #d5d0c6;
+  --line-2: #857f73;
+  --ink: #1b1a17;
+  --ink-2: #57544d;
+  --ink-3: #5e5a52;
+  --on-ink: #fbf8f1;
+  --you: #e2a63a;
+  --you-ink: #7a4f04;
+  --on-you: #1a1406;
+  --you-wash: rgba(226, 166, 58, 0.14);
+  --you-wash-2: rgba(226, 166, 58, 0.26);
+  --coach: #2f5f92;
+  --coach-fill: #2f5f92;
+  --on-coach: #f7f5f1;
+  --coach-wash: rgba(47, 95, 146, 0.09);
+  --ok: #2b703d;
+  --ok-wash: rgba(43, 112, 61, 0.12);
+  --warn: #8c5210;
+  --error: #a83c2c;
+  --error-wash: rgba(168, 60, 44, 0.1);
+  --frame-a: #5a4230;
+  --frame-b: #3f2e21;
+  --mark-trace: rgba(226, 166, 58, 0.42);
+  --mark-select: rgba(226, 166, 58, 0.55);
+  --mark-coach: #2f6fd0;
+  --mark-coach-wash: rgba(47, 111, 208, 0.26);
+  --mark-ok: #2f8a48;
+  --mark-miss: #b54432;
+  --arrow-you: rgba(214, 150, 36, 0.92);
+  --arrow-them: rgba(44, 52, 64, 0.72);
+  --arrow-them-solid: #3a4350;
+  --arrow-them-ink: #ffffff;
+  --board-shadow: 0 30px 60px -30px rgba(60, 40, 20, 0.55), 0 2px 5px rgba(60, 40, 20, 0.2);
+  --glow: rgba(255, 255, 255, 0.7);
+  --trace: rgba(255, 254, 251, 0.85);
+  --trace-edge: #ddd8ce;
+  --float-shadow: 0 24px 48px -24px rgba(60, 40, 20, 0.45), 0 0 0 1px rgba(27, 26, 23, 0.06);
+  --scrim: rgba(27, 26, 23, 0.36);
+  --focus: 0 0 0 2px var(--desk), 0 0 0 4px var(--ink);
+}
+
+/* Board colours. Walnut is the default; diagram is a flatter, lower-contrast option. */
+:root[data-board='diagram'] { --sq-l: #d9d6cc; --sq-d: #8f988a; }
+:root[data-board='slate'] { --sq-l: #dfe2dc; --sq-d: #7d8d99; --frame-a: #3b4450; --frame-b: #29313a; --frame-ink: rgba(214, 222, 230, 0.6); }
+:root[data-board='green'] { --sq-l: #ebecd3; --sq-d: #7b9a5e; --frame-a: #3c4a32; --frame-b: #2a3423; --frame-ink: rgba(225, 232, 205, 0.6); }
+
+/* Board types: textured surfaces override the flat colour. --sq-l/--sq-d stay as the mean tones for coordinates and marks. */
+:root[data-board-type='wood'] { --board-tex: url('../assets/boards/wood.svg'); --sq-l: #e0c393; --sq-d: #98683d; --frame-a: #5b3b22; --frame-b: #3d2715; }
+:root[data-board-type='ebony'] { --board-tex: url('../assets/boards/ebony.svg'); --sq-l: #b99b79; --sq-d: #57402e; --frame-a: #2f2219; --frame-b: #1e1610; }
+
+/* Data-viz: you / coach / neutral */
+:root { --viz-you: #c4861f; --viz-coach: #5b93e8; --viz-neutral: #6f747d; --viz-grid: #232832; }
+:root[data-theme='light'] { --viz-you: #a8681a; --viz-coach: #2f6fd0; --viz-neutral: #8d8a82; --viz-grid: #d8d3c9; }
