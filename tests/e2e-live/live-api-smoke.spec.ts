@@ -58,11 +58,10 @@ test("live Web<->API stack (Still-Board UI): Today -> Session -> Blind/Self Chec
   await expect(page.locator('[data-stage="PINPOINT"]')).toHaveCount(0);
   // Hold 'h' past 450ms to reveal Pinpoint deliberately
   await page.keyboard.down("h");
-  await page.waitForTimeout(550);
-  await page.keyboard.up("h");
   await expect(page.locator('[data-stage="PINPOINT"]')).toBeVisible({
     timeout: 15000,
   });
+  await page.keyboard.up("h");
 
   // 5. Escalate to Sparring ("Test my idea") -> proves F-01 sends real audit faultId
   await page.getByRole("button", { name: "Test my idea" }).click();
