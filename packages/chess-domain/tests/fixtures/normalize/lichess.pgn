@@ -1,0 +1,15 @@
+[Event "Synthetic setup fixture"]
+[Site "https://lichess.org/AbCdEf12"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "k7/8/8/3pP3/8/8/8/4K3 w - d6 0 1"]
+[White "FixtureWhite"]
+[Black "FixtureBlack"]
+[WhiteElo "-"]
+[BlackElo "1901"]
+[UTCDate "2026.11.19"]
+[UTCTime "09:20:00"]
+[TimeControl "-"]
+[Result "*"]
+
+1. exd6 Kb7 *

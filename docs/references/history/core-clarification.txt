@@ -1,0 +1,272 @@
+### Part 1: Did Your Local AI Agent Understand the Idea Correctly?
+
+**Yes — your local agent’s core understanding is ~90% spot-on, and it actually caught a critical boundary mistake that we need to keep fixed.**
+
+Here is an objective evaluation of what your agent nailed, where it corrected us, and the **three nuances** you need to clarify so it does not oversimplify the product:
+
+#### 1. What Your Local Agent Nailed (and Fixed)
+
+* **Separating the "Research Factory" from the "Shipped Product":** Your agent realized that the **Book OCR/Grounding Pipeline** and the **YouTube `[%clk]` Transcript Pipeline** were the tools *we used during research* to extract the 20 book files and 30 video files—they are **not** features for the end user. Instead, the rules we extracted from those books and videos are compiled directly into the app's exercise selection, tree auditing, and Socratic coaching logic. That is 100% the right boundary.
+
+
+* **The 6-Step Core Pedagogical Loop:** Its summary of the core user loop is dead-on:
+1. **Zero-Prompt-Bias Entry:** The player is never told *"White to play and win"*—they must diagnose whether the position demands an attack, defense, quiet improvement, or rejecting an attractive trap.
+
+
+2. **Static-Board Spatial Tree Building:** The visual board stays locked at the root position while the user records multi-branch variations and backtracks/transfers motifs across branches.
+
+
+3. **Full Process Commitment:** Submitting candidate moves, opponent replies, terminal evaluations, and the chosen game move.
+
+
+4. **Process-Over-Outcome Auditing:** Grading candidate completeness, missed opponent resources, working-memory board drift, premature stopping, and leaf-evaluation errors—recognizing *"Right Move, Wrong Process"* vs. *"Wrong Move, Smart Process"*.
+
+
+5. **Progressive Socratic Discovery:** Guiding the player to find where their line broke down rather than dumping raw engine lines.
+
+
+6. **Closed-Loop Personalization:** Mining the player's own games and tracking longitudinal cognitive telemetry to prescribe future training.
+
+
+
+
+
+#### 2. The 3 Nuances to Clarify to Your Agent (Where It Narrowed Slightly Too Much)
+
+Your agent asked: *"Does this capture the central idea you agreed with him, or have I narrowed it too much around calculation training?"*
+
+You should clarify three things that are **part of the core product**, not optional decorations:
+
+1. **It Trains "Calculation + Practical Decision-Making" Across All 3 Phases (Middlegame Tactics, Strategic Crossroads, and Deep Endgames):**
+It is not just a tactical combination calculator. A player moving from `1500 -> 1800 -> CM -> FM -> IM -> GM` must also calculate **quiet positional/prophylactic decisions** (Aagaard's 4 Decision Types, Seirawan's *"Calculating Squares"* where material doesn't change but an outpost is won, Shankland's 5 Irreversible Pawn Checks) and **exact endgame counting** (8–14 ply pawn races, opposition/triangulation, and Dvoretsky/De la Villa/Van Perlo theoretical tabiya anchors).
+
+
+2. **The HCI Input Mechanics & Visual/Acoustic Ergonomics Are Core to the Cognitive Science (Not Mere "Visual Styling"):**
+In static-board calculation, if the UI is clunky, **extraneous cognitive load** destroys the fragile mental image inside the user's **Visuospatial Sketchpad (VSSP)**. Therefore:
+
+
+* **Dual-Mode Spatial-Motor Input** (`Mental-Origin Ghost Dragging` + `Target-First Auto-Resolving Radial Tap`),
+
+
+* **`ShadowMailbox64` Relaxed OTB Legality** (accepting illegal imagined moves in blind mode without mid-calculation error popups so the UI doesn't tip off the user),
+
+
+* **Tisdall Stepping-Stone Checkpoints** at Ply 4,
+
+
+* **The Zero-Scroll 6-Band Mobile Layout** (with the 2D Horizontal Tree Scrubber), and
+
+
+* **Quiet Luxury Ergonomics** (`#141413` Warm Obsidian, `3.4:1` square contrast to eliminate the Hermann Grid optical illusion, and bimodal wood acoustics)
+are **core functional requirements** of `Comp 1`, not cosmetic polish.
+
+
+
+
+3. **The 5-Component Composable Architecture (`Stockfish WASM` + `Maia-3` Client-Side) Is the Core Engine:**
+Pairing **Stockfish** (objective truth) with **Maia-3 (`maia3-js` Chessformer)** (human move probabilities across 600–2600 Elo) inside client-side Web Workers is what makes the app capable of distinguishing a "computer-only line" from a "human blind spot / tempting blunder" at near-zero server cost. (Voice input and B2B2C Coach Homework Studio can be phased later, as the agent suggested).
+
+
+
+---
+
+### Part 2: Deep Validation & Complete Explanation of Our Reconciled Product Idea
+
+Because we iterated across 5 Deep Research phases, 20 foundational chess books, and 30 master video lectures, several early assumptions were overwritten or refined along the way. Below is the **single, unified, up-to-date blueprint** of what `chess2gm` (**The GM Calculation Workbench**) is and how every piece works together.
+
+---
+
+#### 1. What We Changed & Overwrote Along the Way (The Evolution Audit)
+
+To make sure no outdated idea sneaks back in, here are the major corrections we locked in during our research:
+
+* **Dropped — Generic RAG over Podcasts/Books:** We do not put copyrighted book prose or podcast transcripts into a vector database for an LLM to chat with. Instead, we extracted **deterministic symbolic rules, mathematical counting formulas, fault taxonomies, and Socratic questioning protocols** from the 20 books and 30 videos and wired them directly into our code.
+
+
+* **Overwritten — Kotov’s Linear Tree $\rightarrow$ Exploratory Probe + Retroactive Motif Loop:** Kotov’s 1971 rule (*"list all candidates upfront and examine each branch once without ever looking back"*) was proven cognitively unnatural by Tisdall, Hendriks, Aagaard, Dvoretsky, and Leitão. Our app allows an initial **Single-Line Exploratory Probe** (testing the first intuitive/forcing line), enforces candidate expansion when a line stalls or when **Ramesh's Obvious-Move Quarantine** triggers, and actively rewards **Retroactive Move-Order Inversion** (discovering a tactical motif like `25.Nxg7!` at Ply 3 of Branch A and testing `24.Nxg7!` at Ply 1 of the root, or applying the Shankland Rule).
+
+
+* **Overwritten — Strict `chess.js` Rejection $\rightarrow$ `ShadowMailbox64` Relaxed OTB State:** In a real OTB tournament game, if you are calculating 5 plies deep in your head and forget that your Bishop is pinned or try to move a Knight from a square it already vacated at Ply 1, no referee taps you on the shoulder mid-thought to say *"Illegal move!"* If our app rejected the move at Ply 5 via `chess.js`, it would tip off the user and ruin the training. Therefore, in advanced mode (`Level 3: Grandmaster Blind`), `Comp 1` switches to **`ShadowMailbox64`** (a relaxed 64-square array) that silently records illegal imagined moves, flags the exact corruption ply (`RETAINED_IMAGE_FAULT`, `PHANTOM_PIN_FAULT`, `UNPINNED_DEFENDER_ERROR`, `VACATED_FLIGHT_SQUARE_ERROR`), and lets the user finish their tree—while `Comp 2` gates Stockfish/Maia worker calls strictly on legal ancestor nodes so the engines never crash.
+
+
+* **Overwritten — Binary Grading & Negative Penalties $\rightarrow$ Yusupov Multi-Point DAG Grader:** Standard apps grade only Move 1. Early drafts proposed a `-1.0` negative penalty. Auditing Yusupov’s 9 books proved there are **never negative point deductions** (minimum score is `0`). Instead, each position carries $1\text{--}4\star$ ($1\text{--}4$ points) distributed across the variation tree: obvious sacrificial root moves often carry `0 points` with points deferred to the Ply 3–7 punchline; points split across accepting vs. declining a sacrifice; refuting tempting false candidates in 1–3 plies earns Ramesh's `+0.5 pt` fast-elimination bonus; and playing the right tactical idea in an inaccurate move order earns **`1 Consolation Point`**.
+
+
+* **Overwritten — `Maia-1` / `Maia-2` $\rightarrow$ `Maia-3` (`maia3-js` Chessformer):** We standardized on **Maia-3** (the ICLR 2026 unified positional-attention transformer covering `600–2600` Elo continuously and conditioning on up to 8 prior moves) running in the browser via `onnxruntime-web`.
+
+
+* **Overwritten — Dogmatic / Psychological AI Feedback $\rightarrow$ Hendriks & Ramesh Guardrails:** Based on Willy Hendriks's empirical research (*Move First, Think Later*), our Socratic Coach (`Comp 3`) is strictly forbidden from lecturing users with static checklists, Barnum statements, or fake psychological diagnoses (*"you were greedy/afraid"*), and our Telemetry (`Comp 5`) suppresses "bad form / slump" alerts when results fall within normal binomial variance ($\pm 0.97$ points per 9 games or $<50$ game samples).
+
+
+
+---
+
+#### 2. The Complete Product Vision: How `chess2gm` Works End-to-End
+
+##### A. The Visual & Sensory Environment ("Quiet Luxury" for 45-Minute Deep Focus)
+
+* **Anti-Bloat Editorial Study:** Inspired by Anthropic Claude, Linear, and `torkiv.com`. No social feeds, no cartoon mascots, no neon streaks. Every workflow is indexed with tabular monospace numerals (`01 / Daily Workbench`, `02 / Personal Blunder Queue`, `03 / Cognitive Telemetry`, `04 / Sparring Ledger`).
+
+
+* **Visual Ergonomics:** Staring at a high-contrast `#FFFFFF`/`#000000` chessboard for 45 minutes causes astigmatic halation and triggers the **Hermann Grid Illusion** (phantom gray smudges at square intersections that interfere with visualizing diagonal/file trajectories). We use **Warm Obsidian (`#141413`)** in dark mode and **Archival Parchment (`#F5F4ED`)** in light mode, with chessboard squares calibrated to an exact **`3.4:1` luminance contrast ratio** (`#DFDBD0` light / `#787062` dark) so the grid recedes calmly and piece silhouettes command salience.
+
+
+* **Bi-Modal Acoustic Physics:** Synthesized via Web Audio API:
+
+
+* Entering a *mental* move on the static board fires a muted, low-pass filtered wooden tap (`180 Hz` body + `1.8 kHz` tap, `35ms` decay) + `8ms` light haptic tick.
+
+
+* Executing a *real* physical move on the board during Socratic Sparring fires a weighted rosewood thud (`125 Hz` body + `2.6 kHz` click, `65ms` decay) + `15ms` medium haptic impact.
+
+
+
+
+
+##### B. Solving the Static-Board Input Problem (`Comp 1` HCI Mechanics)
+
+How does a player input a 6-ply branching tree on a static board without typing notation and without getting confused when pieces have mentally moved to new squares?
+
+1. **Dual-Mode Spatial-Motor Engine (Active Simultaneously):**
+* **Mode A (`Mental-Origin Ghost Dragging`):** The visual board stays frozen at `rootFen`, while the hit-test layer tracks the active node's hidden mental state. On Ply 1, dragging a piece snaps it back to its origin in `160ms` (`cubic-bezier(0.16, 1, 0.3, 1)`). On Plies 2–8, pressing and dragging from the square where a piece sits *in your mind* (even if that square is visually empty on `rootFen`, or visually occupied by an enemy piece captured 2 plies ago) locks all `rootFen` sprites and drags a translucent terracotta **Memory Silhouette** (`55%` opacity in `Level 1/2`; invisible in `Level 3`) to the target square.
+
+
+* **Mode B (`Target-First Auto-Resolving Radial Tap`):** Deep in a variation (Plies 4–6), players think *"Knight to d6"* (destination first) faster than they reconstruct the origin coordinate. Simply tapping destination square `d6` queries legal movers to `d6` in `mentalFen`: in ~78% of midgame plies, only **one** friendly piece can legally reach `d6`, so the engine commits `2.Nd6` instantly on a single tap (**Zero-Menu Auto-Resolution**). In the remaining ~22% of ambiguous cases, a compact **Micro-Radial Halo** blooms directly around `d6` (`[♘ from f5]` | `[♕ from d1]`) for a `15px` micro-glide selection.
+
+
+
+
+2. **Gesture Branching & In-Place Evaluation Arc:**
+* Pulling down `24px` on any move pill (or `Alt+Drag` on desktop) forks an alternative branch from that ply.
+
+
+* Long-pressing (`220ms`) or double-tapping the final square blooms a 5-segment **Evaluation Arc** (`[-+ | -/+ | = | +/- | +-]`) around the thumb/cursor, stamps the leaf evaluation, and rewinds the mental pointer to the nearest unresolved branch point.
+
+
+
+
+3. **Tisdall Stepping-Stone Checkpoint Lock (Curing Visualization Blur at Ply 4):**
+* Based on GM Jonathan Tisdall's *Stepping-Stone Diagrams* and IM David Pruess's *Propositional Delta Tracking*, when a branch reaches Ply 4 (or right after a capture flurry / pawn-structure change), `Comp 1` pauses deeper input, hides the written move list (preventing "lazy reading"), and prompts a fast **3-Step Delta Commit** on the static board: tap where moved pieces now stand, tap off captured pieces, and confirm altered pawn files. Once verified, that node becomes a crystal-clear "Home Base" to calculate Plies 5–8.
+
+
+
+
+4. **Mobile Portrait Zero-Scroll 6-Band Layout (`390x844px`):**
+* Keeps the full-width `390x390px` board permanently visible in the top half while housing multi-branch trees in the bottom `370px` via a **2D Horizontal Tree Scrubber (`60px` height)** where swiping vertically up/down on a forked move pill (`[1...Bxf5 ⑂2]`) flips between sibling sub-branches like a mechanical odometer.
+
+
+
+
+
+##### C. The 5-Stage Daily Calculation Workbench Flow (45-Minute Session)
+
+Each daily session presents 4 deep positions (~10 minutes each) or a **Studer/Yusupov 6-Position Mixed Block** under a single 45-minute aggregate clock (training practical time allocation so you don't burn 25 minutes on Position 1):
+
+* **Stage 01 — Unlabeled Triage & Candidate/Backup Declaration:**
+No prompt tells you whether a tactic exists. You run a **5-Second Board Triage** (checking what the opponent's last move vacated/attacked, scanning Type-1 and Type-2 `LPDO` loose pieces in both camps, and checking royal alignments), classify the decision via **Aagaard's Decision Router** (`Automatic`, `Simple`, `Critical`, `Strategic`), optionally register a solid **Dvoretsky `"Plan B"` backup move**, or start an exploratory probe.
+
+
+* **Stage 02 — Tactile Multi-Branch Tree Construction:**
+You build your variation tree on the static board. If you try to commit a high-Maia-prior "obvious move" ($P_{\text{Maia3}} \ge 0.45$) in under 10 seconds with only 1 branch, **Ramesh's Obvious-Move Quarantine** interrupts once to ask you to scan `CCTP` (`Checks, Captures, Threats, Pawn Breaks`) for alternative candidates first.
+
+
+* **Stage 03 — Hybrid Symbolic & Multi-Point Audit Reveal (`Comp 2`):**
+Clicking `[Commit Tree ↵]` dispatches your `VariationTreeDAG` to `Comp 2`:
+
+
+* **Stockfish 18 WASM** computes objective multi-PV evaluations and WDL probabilities.
+
+
+* **Maia-3 (`maia3-js`)** computes human move probabilities at your rating and at Master (`2200`) rating.
+
+
+* **The 50+ Rule Symbolic Detector & 13 Endgame Tabiya Engine** classifies the exact cognitive fault (`RETAINED_IMAGE_FAULT`, `ODD_PLY_OWN_MOVE_TERMINATION`, `PESSIMISTIC_FEAR_PRUNING`, `MOVE_ORDER_INVERSION_FAULT`, `MISSED_OPPONENT_DEFENSIVE_RESOURCE`, `IRREVERSIBLE_PAWN_IMPULSE_FAULT`, `ENDGAME_TEMPO_OR_BAHR_MISCOUNT`, etc.).
+
+
+* **Yusupov Multi-Point DAG Grader** awards $0\text{ to }4\star$ points across your main line and required defensive sub-branches, plus **Studer's Process Badge** (e.g., rewarding *"Wrong Solution, Smart Process"* when you spotted the right candidates and threats but missed a leaf-node detail).
+
+
+
+
+* **Stage 04 — Ramesh 3-Attempt Self-Correction & Socratic Refutation Sparring (`Comp 3`):**
+Instead of showing you the answer when a branch fails, `Comp 3` runs **Ramesh's 3-Stage Progressive Intervention Protocol**:
+
+
+* *Attempt 1 (Self-Check Mandate):* Prompts you to review opponent replies in your submitted line on your own.
+
+
+* *Attempts 2–3 (Unassisted Refutation Hunt):* Tells you the variation has a flaw without revealing the ply, asking you to locate the exact moment it breaks down (optionally turning on **Leitão's Hybrid Blind Evaluation Bar**, which shows only the eval swing without showing engine moves).
+
+
+* *Attempt 4 / Sparring Pinpoint:* Unlocks the visual board, animates smoothly from `rootFen` to `horizonBreakdownPly - 1`, plays the opponent's refutation move on the board with a `125 Hz` wooden thud, and delivers a `<= 280`-character Socratic question voiced by one of **4 Titled Personas** (`Naroditsky/Shankland` surgical geometry, `Toth/Ramesh` anti-impulsiveness/passivity, `Seirawan/Aagaard` structural/3-Questions, or `Dvoretsky/Kavutskiy` defensive resources/quiescence). You play on the board to prove the refutation or find the retroactive fix.
+
+
+
+
+* **Stage 05 — Kahneman Peak-End Session Dossier (`Comp 5`):**
+Ends the session by replaying the **deepest, most accurate variation you visualized during the entire workout** (**Peak Calculation Replay Card**) alongside your updated **Effective Horizon Ply**, **Heisman Tactical Rating**, and **Unsafe-Move Decay Curve**.
+
+
+
+##### D. Specialized Drill Modes & Personal Game Redemption
+
+Because all 5 components are modular Lego blocks, the workbench also serves focused modes extracted from our book and video research:
+
+1. **Zero-Auth Personal Game Blunder Scanner & Redemption Studio (`Comp 4` + `Comp 1..5`):** Enter your Chess.com or Lichess username (no password/OAuth required) to stream your last 50 games with `[%clk]` timestamps. `Comp 4` extracts critical positions where you spent $>8\%$ of your clock and blundered or fell for a Maia-3 human lure. Before unlocking the engine in post-game review, **Hendriks's Pre-Engine Candidate Logging Gate** requires you to enter the variations and threats you actually considered during the game so `Comp 2` audits your specific human thought process.
+
+
+2. **Volokitin's 3 Zero-Prompt-Bias Modes (*Perfect Your Chess*):**
+* *Make the Next Move:* 1-ply commitment across mixed quiet prophylaxis and forcing blows.
+
+
+* *Find the Win:* Deep forcing visualization (5–13+ plies) featuring quiet clincher moves (`Rd1!!`, `Kh8!!`) inside forcing chains.
+
+
+* *Answer a Question:* Binary (`"Does 28.gxf5 work: Yes or No?"`) or Comparative (`"Which is stronger: 19.Bxh5 or 19.Bxg6?"`) dilemmas protected by a **2-Step Anti-Guessing Guardrail** (after clicking `Yes/No` or `A/B`, you must play the justifying refutation or follow-up move on the board).
+
+
+
+
+3. **Dvoretsky Opponent Resource Hunt & Fischer/Gelfand Clarity Conversion Modes:**
+* *Resource Hunt:* Presents a tempting attack ($P_{\text{Maia3}} \ge 0.40$) and challenges you to prove whether it works or fails by finding the opponent's hidden low-probability defense ($P_{\text{Maia3}} < 0.12$: intermediate check, stalemate sanctuary, fortress, counter-sacrifice, unpinning move, or Shankland's `20...Bf4!` outpost-attacker elimination).
+
+
+* *Clarity Conversion:* Presents a winning position ($+1.75\text{ to }+4.00\text{ cp}$) where two moves win, training you to reject the high-fragility tactical mess ($m_{\text{messy}}$) in favor of the crystal-clear forcing simplification ($m_{\text{clean}}$) that reduces opponent counterplay to zero.
+
+
+
+
+4. **Kraai 3-6-9 Classical Checkpoint Mode:** A 9-minute deep-tank mode that automatically snapshots your provisional move and variation tree at **Minute 3**, **Minute 6**, and **Minute 9**, diagnosing whether you suffer from *3-Minute Superficiality* or *9-Minute Ghost-Chasing Self-Sabotage* (talking yourself out of the best move you already found at Minute 3 or 6).
+
+
+
+---
+
+### Part 3: Ready-to-Send Reply to Your Local AI Agent
+
+Copy and paste this exact message to your local agent so it locks in the confirmed vision and knows how to prioritize the core vs. phased extensions:
+
+```text
+Your boundary correction is 100% right: the book grounding pipeline and the YouTube [%clk] transcript pipeline were the research methodologies we used to extract the pedagogical rules in `books-extractors/` and `youtube-extractors/`. They are NOT end-user features of the app.
+
+Your 6-step summary of the core training loop is also spot-on. To answer your question ("have I narrowed it too much around calculation training?"), keep these 3 points locked in as part of the core product definition:
+
+1. It trains "Calculation + Practical Decision-Making" across Middlegame Tactics, Strategic Crossroads, and Endgames:
+   Because the first step is an unlabeled position (no "play and win" prompt), the user must first triage what the position demands (using Aagaard's 4 Decision Types, Ramesh's Static-vs-Dynamic audit, and 5-second LPDO/alignment triage). A position might require a deep forcing combination, a 2-4 ply prophylactic/outpost-conquering sequence ("calculating squares" where material stays equal), a zero-counterplay simplification (Fischer/Gelfand clarity conversion), or exact 8-14 ply endgame tempo/tabiya counting (Dvoretsky/De la Villa/Van Perlo rules).
+
+2. The Static-Board HCI Mechanics & Visual Ergonomics are core to the cognitive science, not optional styling:
+   In static-board calculation, fighting the UI creates extraneous cognitive load that collapses the user's Visuospatial Sketchpad. Therefore, the following are core Phase 1 mechanics of `Comp 1`:
+   - Dual-Mode Spatial-Motor Input on the static root board (`Mental-Origin Ghost Dragging` + `Target-First Auto-Resolving Radial Tap` with elastic snap-back, gesture branching, and radial evaluation tagging).
+   - `ShadowMailbox64` Relaxed OTB Legality in advanced blind mode (recording illegal imagined moves like Retained Image / Phantom Pin / Unpinned Defender errors without tipping off the user mid-calculation, while gating Stockfish/Maia worker calls strictly on legal ancestor FENs so the engines never crash).
+   - Tisdall Stepping-Stone Checkpoints at Ply 4 (3-step delta commit of moved pieces, removed pieces, and changed pawn files).
+   - The Zero-Scroll 6-Band Mobile Portrait Layout (`390x844px`) with the 2D Horizontal Tree Scrubber.
+   - Quiet Luxury visual ergonomics (`#141413` Warm Obsidian / `#F5F4ED` Archival Parchment, `3.4:1` board square contrast to suppress the Hermann Grid illusion, and Web Audio synthesized `180 Hz` mental taps vs. `125 Hz` physical move thuds).
+
+3. Phase Separation (What is Core Phase 1 vs. Phase 2/3 Extensions):
+   - Phase 1 (Core Workbench): The 5 composable components (`Comp 1` Static Board/Tree + `ShadowMailbox64`, `Comp 2` Client-side Web Worker Stockfish 18 WASM + `maia3-js` Chessformer + Symbolic Fault Detectors + Yusupov Multi-Point Grader, `Comp 3` Ramesh 3-Attempt Socratic Sparring + 4 Personas + <=280-char Zero-Leakage filter, `Comp 4` Public Chess.com/Lichess username PGN blunder miner + offline seed corpus, and `Comp 5` Local-first Dexie.js telemetry + Value-First Onboarding Diagnostic + Peak-End Session Dossier).
+   - Phase 2 (Specialized Drill Modes & Voice): Volokitin's 3 Drill Modes (including the 2-step anti-guessing guardrail for "Answer a Question"), Kraai's 3-6-9 Classical Checkpoint mode, Leitão's Blind Evaluation Bar mode, and Web Speech API Voice-to-Tree dictation.
+   - Phase 3 (Cloud Sync & B2B2C): Passkey/Postgres cloud sync and the Coach Homework & Review Studio.
+
+With that alignment confirmed, let's proceed with validating and organizing the implementation specs around this exact scope.
+
+```

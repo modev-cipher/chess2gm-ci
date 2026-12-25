@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-board="diagram">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trace · specimen</title>
+<script>
+  try {
+    const q = new URLSearchParams(location.search).get('theme');
+    const t = q || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/workbench.css">
+<link rel="stylesheet" href="css/screens.css">
+<style>
+.spec { max-width: 1280px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 96px; }
+.spec-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.spec h1 { margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.015em; }
+.spec h2 { margin: 0 0 6px; font-size: 20px; }
+.spec section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+.spec .lede { margin: 8px 0 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.map { width: 100%; border-collapse: collapse; font-size: 15px; }
+.map th { text-align: left; font-size: 13px; color: var(--ink-3); font-weight: 600; padding: 0 12px 8px 0; border-bottom: 1px solid var(--line); }
+.map td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+.map td:first-child { color: var(--ink); font-weight: 600; width: 42%; }
+.sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+.sw-c { border: 1px solid var(--line); border-radius: var(--r-3); overflow: hidden; background: var(--sheet); }
+.sw-c i { display: block; height: 56px; border-bottom: 1px solid var(--line); }
+.sw-c div { padding: 8px 10px; display: grid; gap: 2px; font-size: 13px; }
+.sw-c code { font: 500 12px var(--mono); color: var(--ink-3); }
+.type-big { font-size: 40px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; margin: 16px 0 8px; }
+.type-row { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+.type-row span { font-size: 13px; color: var(--ink-3); }
+.glyphs { font: 500 28px var(--mono); letter-spacing: 0.08em; }
+.il-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.il-grid figure { margin: 0; display: grid; gap: 10px; }
+.il-grid .spot { width: 100%; }
+.il-grid figcaption { font-size: 14px; color: var(--ink-2); }
+.il-grid figcaption b { display: block; color: var(--ink); }
+.hero-fig { margin: 20px 0 0; padding: 28px; border-radius: var(--r-4); background: var(--drafting-grid), var(--sheet); border: 1px solid var(--line); }
+.hero-fig .il { max-width: 440px; margin: 0 auto; }
+.comp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px; align-items: start; }
+.comp > div { display: grid; gap: 14px; align-content: start; }
+.board-spec { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 20px; }
+.board-spec .mini { width: 280px; }
+.rules { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 900px) { .two, .comp, .board-spec { grid-template-columns: minmax(0, 1fr); } .il-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .il-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="chrome">
+<main class="spec" id="spec"></main>
+<script type="module">
+import { MARK_SVG, miniBoard, fig } from './js/util.js';
+import { heroTrace, eyeBreak, scoresheet, filedStack, fewMarks, outOfRegister, blankSheet } from './js/illustrations.js';
+
+const theme = document.documentElement.dataset.theme;
+const other = theme === 'dark' ? 'light' : 'dark';
+const tokens = ['desk', 'sheet', 'sheet-hi', 'line', 'line-2', 'ink', 'ink-2', 'ink-3', 'you', 'coach-fill', 'coach', 'sq-l', 'sq-d', 'mark-last'];
+const notes = {
+  desk: 'The desk: page background', sheet: 'The vellum sheet: cards and panels', 'sheet-hi': 'A sheet laid on top: dialogs, raised controls',
+  line: 'Hairline rules', 'line-2': 'Control borders (3:1)', ink: 'Graphite: primary text', 'ink-2': 'Secondary text', 'ink-3': 'Labels, meta',
+  you: 'Drafting blue: your thinking', 'coach-fill': 'Review ochre: coach fills', coach: 'Coach text', 'sq-l': 'Diagram light square',
+  'sq-d': 'Diagram dark square', 'mark-last': 'Last-move marker (board only)',
+};
+const cs = getComputedStyle(document.documentElement);
+// A specimen board that never appears in a session.
+const FEN = 'r3k2r/pp3ppp/2n1b3/3p4/3P4/2N1B3/PP3PPP/R3K2R w KQkq - 0 1';
+
+document.getElementById('spec').innerHTML = `
+  <div class="spec-bar"><a class="wordmark" href="index.html">${MARK_SVG}<span>chess<b>2</b>gm</span></a>
+    <a class="btn sm" href="studies/e-trace.html?theme=${other}">Show ${other === 'dark' ? 'Night' : 'Day'}</a></div>
+  <section>
+    <div class="eyebrow">Design direction · ${theme === 'dark' ? 'Night' : 'Day'}</div>
+    <h1>Trace</h1>
+    <p class="lede">The position is the fixed base drawing. Your thinking is sketched on translucent sheets laid over it, the way architects sketch on tracing paper over a plan that never moves. Earlier sheets recede, nothing filed is erased, and the coach marks up the trace only after you submit.</p>
+    <div class="hero-fig il-draw">${heroTrace()}</div>
+  </section>
+  <section class="two">
+    <div><h2>Why it fits</h2>
+      <table class="map"><thead><tr><th>Drafting</th><th>chess2gm</th></tr></thead><tbody>
+        <tr><td>The base plan never moves</td><td>The root position stays fixed during analysis</td></tr>
+        <tr><td>One trace sheet per idea</td><td>One sheet per candidate; going deeper lays another sheet</td></tr>
+        <tr><td>Older sheets show faintly underneath</td><td>Earlier moves in a line fade; the current move is clearest</td></tr>
+        <tr><td>A filed drawing is never erased</td><td>Attempt 1 is immutable; each retry is a new sheet on top</td></tr>
+        <tr><td>The reviewer marks up afterwards</td><td>The coach speaks in ochre, only after submission</td></tr>
+        <tr><td>The title block</td><td>The session bar: position, mode, clock</td></tr>
+      </tbody></table></div>
+    <div><h2>Easy on the eyes</h2>
+      <ul class="rules">
+        <li>No pure white or black. Primary text sits near 12:1, not 21:1.</li>
+        <li>The board stays close to the page's luminance, so the eye does not re-adapt between board and panel.</li>
+        <li>Large areas are low-chroma; colour is kept to small marks with a fixed meaning.</li>
+        <li>Matte, flat surfaces. One floating layer may cast a shadow.</li>
+        <li>Day and Night get equal care; System follows the room.</li>
+        <li>Motion is a sheet sliding into place, never a loop, and stops under reduced motion.</li>
+      </ul></div>
+  </section>
+  <section>
+    <h2>Palette</h2><p class="muted">Values from <code class="mono">css/tokens.css</code>, checked by <code class="mono">scripts/contrast.mjs</code>.</p>
+    <div class="sw-grid">${tokens.map((t) => `<div class="sw-c"><i style="background:var(--${t})"></i><div><b>--${t}</b><span class="muted">${notes[t]}</span><code>${cs.getPropertyValue('--' + t).trim()}</code></div></div>`).join('')}</div>
+  </section>
+  <section class="two">
+    <div><h2>Type</h2><p class="muted">Atkinson Hyperlegible Next and Mono (Braille Institute, SIL OFL).</p>
+      <p class="type-big">Find White’s best move</p>
+      <div class="type-row"><span>Notation</span><p class="mono" style="margin:0;font-size:20px">12.${fig('Nf3')} ${fig('Rd6')}+ 13.${fig('Kb5')} ±</p></div>
+      <div class="type-row"><span>Look-alikes</span><p class="glyphs" style="margin:0">l 1 I · b 6 · O 0 · Bb1 Rf1</p></div>
+      <div class="type-row"><span>Body 15/1.55</span><p style="margin:0">Play your ideas on the board. The pieces won’t move — each line stays in your head, and its moves are written down here.</p></div>
+      <div class="type-row"><span>Label 13</span><p class="eyebrow" style="margin:0">In your head · 3 moves deep</p></div></div>
+    <div><h2>Board: the printed plate</h2><p class="muted">Diagram tones, a hairline frame and registration marks. Walnut, Slate, Green and wood stay in Settings.</p>
+      <div class="board-spec">${miniBoard(FEN, { label: 'Specimen position', last: ['c3', 'e4'] })}
+        <ul class="rules"><li>Day squares: ${cs.getPropertyValue('--sq-l').trim()} / ${cs.getPropertyValue('--sq-d').trim()}</li><li>Your arrows: drafting blue, solid</li><li>Replies: graphite, dashed</li><li>Coach marks: ochre, after submission only</li></ul></div></div>
+  </section>
+  <section>
+    <h2>Components</h2>
+    <div class="comp">
+      <div>
+        <div class="row"><button class="plunger">Submit · play A c7</button><button class="btn">Self-check</button><button class="btn quiet">Leave</button></div>
+        <div class="row"><span class="chip you"><span class="dot"></span>Standard</span><span class="chip coach">Coach</span><span class="chip">Review</span></div>
+        <div class="wb-top-r" style="justify-self:start;width:max-content"><button class="chip you wb-mode"><span class="dot"></span>Standard</button><span class="wb-clock mono">06:12</span><button class="iconbtn" aria-label="Pause"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="4" width="3.2" height="12" rx="1"/><rect x="11.8" y="4" width="3.2" height="12" rx="1"/></svg></button></div>
+        <p class="muted small" style="margin:0">The session bar is a title block: ruled cells, one fact each.</p>
+      </div>
+      <div>
+        <div class="task head" data-depth="3"><div class="task-k"><span class="turn-tok b"></span>In your head</div><h2>After 2.${fig('Kb5')} <span>· Black to move</span></h2><p>Play Black’s reply on the board, or step back with ←. <span class="muted">3 moves deep. Each move lays another sheet; its edges show below.</span></p></div>
+        <div class="coachp"><div class="coach-h"><span class="coach-mark" aria-hidden="true"></span><div><div class="eyebrow coach">Self-check</div><h3>Something in your analysis doesn’t hold.</h3></div></div><p class="q">Look again at the replies you gave Black. No square or move is named here.</p></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Illustrations</h2><p class="muted">Technical drawings on drafting paper. Graphite lines, one trace sheet, accents only with their meaning. Never a training position, never near the board during analysis.</p>
+    <div class="il-grid">
+      <figure><div class="spot">${eyeBreak()}</div><figcaption><b>Eye break</b>Look about 6 m away for 20 s. Receipt, after 20 minutes.</figcaption></figure>
+      <figure><div class="spot">${scoresheet()}</div><figcaption><b>No games yet</b>A blank scoresheet with a trace waiting. Games, before an import.</figcaption></figure>
+      <figure><div class="spot">${filedStack()}</div><figcaption><b>Session filed</b>Four sheets in, the top one stamped in ochre. Summary, all done.</figcaption></figure>
+      <figure><div class="spot">${fewMarks()}</div><figcaption><b>Not enough yet</b>A few marks and a bracket. Progress, below the sample threshold.</figcaption></figure>
+      <figure><div class="spot">${outOfRegister()}</div><figcaption><b>Out of register</b>The connection dropped; the drawing is kept. Service errors.</figcaption></figure>
+      <figure><div class="spot">${blankSheet()}</div><figcaption><b>Blank sheet</b>Nothing drawn yet. Empty summary.</figcaption></figure>
+    </div>
+  </section>`;
+</script>
+</body>
+</html>

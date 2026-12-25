@@ -1,0 +1,17 @@
+/* The ground colour, before the app's own styles arrive. Same values as --ground in src/styles/tokens.css. */
+html {
+  background: #070b14;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  background: #eceef3;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) {
+    background: #eceef3;
+    color-scheme: light;
+  }
+}

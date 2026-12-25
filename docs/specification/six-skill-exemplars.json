@@ -1,0 +1,1960 @@
+[
+  {
+    "id": "exemplar-01",
+    "exercise": {
+      "itemId": "exemplar-01-item",
+      "exerciseVersionId": "exemplar-01-v1",
+      "positionId": "exemplar-01-position",
+      "positionKey": "q3k3/8/8/3N4/8/8/8/6K1 w - -",
+      "skill": "TACTICS",
+      "theme": "knight-fork",
+      "depth": "FLUENCY",
+      "truthSourceType": "PREPARED_SOLUTION",
+      "defaultReviewPolicy": "IMMEDIATE",
+      "interaction": "SINGLE",
+      "answerKind": "MOVE_AND_REPLY",
+      "pool": "TRAINING",
+      "difficultyBand": 2,
+      "reviewForm": "SAME_THEME",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "NEXT_MOVE",
+      "prompt": {
+        "question": "Find the fork and enter the reply you expect.",
+        "closedAnswer": null,
+        "reasons": [],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "IMMEDIATE",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-01-tree",
+      "runId": "exemplar-01-run",
+      "positionId": "exemplar-01-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "d5c7",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "q3k3/2N5/8/8/8/8/8/6K1 b - - 1 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n2"
+          ],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        },
+        "n2": {
+          "nodeId": "n2",
+          "parentId": "n1",
+          "ply": 2,
+          "mode": "STANDARD",
+          "move": "e8d7",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "q7/2Nk4/8/8/8/8/8/6K1 w - - 2 2",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 2000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "q3k3/8/8/3N4/8/8/8/6K1 w - - 0 1",
+        "moves": [],
+        "completeness": "PARTIAL"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "TREE"
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-01-submission",
+      "decision": "FULL",
+      "justification": "FULL",
+      "truthSourceType": "PREPARED_SOLUTION",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "IMMEDIATE",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-01-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "ABSENT"
+        },
+        {
+          "family": "JUSTIFICATION",
+          "status": "ABSENT"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "PREPARED_SOLUTION",
+      "move": "d5c7",
+      "keyReply": "e8d7",
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "The knight attacks the king on e8 and the queen on a8."
+    }
+  },
+  {
+    "id": "exemplar-02",
+    "exercise": {
+      "itemId": "exemplar-02-item",
+      "exerciseVersionId": "exemplar-02-v1",
+      "positionId": "exemplar-02-position",
+      "positionKey": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+      "skill": "TACTICS",
+      "theme": "tempting-sacrifice",
+      "depth": "DECISION",
+      "truthSourceType": "ACCEPT_SET",
+      "defaultReviewPolicy": "IMMEDIATE",
+      "interaction": "SINGLE",
+      "answerKind": "ONE_PLY",
+      "pool": "TRAINING",
+      "difficultyBand": 2,
+      "reviewForm": "SAME_THEME",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "NEXT_MOVE",
+      "prompt": {
+        "question": "Choose a move that improves your position.",
+        "closedAnswer": null,
+        "reasons": [],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "IMMEDIATE",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-02-tree",
+      "runId": "exemplar-02-run",
+      "positionId": "exemplar-02-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "e1g1",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "e2e4",
+          "e7e5",
+          "f1c4",
+          "b8c6",
+          "g1f3",
+          "g8f6"
+        ],
+        "completeness": "COMPLETE"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "TREE"
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-02-submission",
+      "decision": "FULL",
+      "justification": null,
+      "truthSourceType": "ACCEPT_SET",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "IMMEDIATE",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-02-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "ABSENT"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "ACCEPT_SET",
+      "members": [
+        {
+          "move": "e1g1",
+          "level": "FULL",
+          "reasonId": null
+        }
+      ],
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "Castling develops the rook and protects the king."
+    }
+  },
+  {
+    "id": "exemplar-03",
+    "exercise": {
+      "itemId": "exemplar-03-item",
+      "exerciseVersionId": "exemplar-03-v1",
+      "positionId": "exemplar-03-position",
+      "positionKey": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -",
+      "skill": "CALCULATION",
+      "theme": "compare-continuations",
+      "depth": "DEEP_ANALYSIS",
+      "truthSourceType": "RUBRIC",
+      "defaultReviewPolicy": "STAGED",
+      "interaction": "SINGLE",
+      "answerKind": "TREE",
+      "pool": "TRAINING",
+      "difficultyBand": 3,
+      "reviewForm": "SAME_THEME",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "MIXED",
+      "prompt": {
+        "question": null,
+        "closedAnswer": null,
+        "reasons": [],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "STAGED",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-03-tree",
+      "runId": "exemplar-03-run",
+      "positionId": "exemplar-03-position",
+      "mode": "STRICT_OTB",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+      "drill": "MIXED",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STRICT_OTB",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1",
+            "n4"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STRICT_OTB",
+          "move": "c1g5",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n2"
+          ],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        },
+        "n2": {
+          "nodeId": "n2",
+          "parentId": "n1",
+          "ply": 2,
+          "mode": "STRICT_OTB",
+          "move": "f8e7",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n3"
+          ],
+          "enteredAtMs": 2000,
+          "input": "DRAG"
+        },
+        "n3": {
+          "nodeId": "n3",
+          "parentId": "n2",
+          "ply": 3,
+          "mode": "STRICT_OTB",
+          "move": "e2e3",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 3000,
+          "input": "DRAG"
+        },
+        "n4": {
+          "nodeId": "n4",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STRICT_OTB",
+          "move": "g1f3",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n5"
+          ],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        },
+        "n5": {
+          "nodeId": "n5",
+          "parentId": "n4",
+          "ply": 2,
+          "mode": "STRICT_OTB",
+          "move": "f8e7",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 5",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 2000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6"
+        ],
+        "completeness": "COMPLETE"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1",
+        "n4"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "TREE"
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-03-submission",
+      "decision": "FULL",
+      "justification": "FULL",
+      "truthSourceType": "RUBRIC",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "STAGED",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-03-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "ABSENT"
+        },
+        {
+          "family": "JUSTIFICATION",
+          "status": "ABSENT"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "RUBRIC",
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "Synthetic authored continuation for the calculation example.",
+      "rubric": {
+        "rubricId": "exemplar-03-rubric",
+        "version": "1",
+        "positionId": "exemplar-03-position",
+        "trainingSide": "w",
+        "goal": "MIXED",
+        "drawClaimPolicy": "OPTIMAL_CLAIM",
+        "maxBasePoints": 1,
+        "items": [
+          {
+            "itemId": "continuation",
+            "points": 1,
+            "required": true,
+            "applicability": "ASSESSED",
+            "transpositionPolicy": "EXACT_HISTORY",
+            "alternatives": [
+              {
+                "moves": [
+                  "c1g5",
+                  "f8e7",
+                  "e2e3"
+                ],
+                "verificationDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "sourceId": "six-skill-synthetic",
+          "rights": "SYNTHETIC",
+          "locator": "T-025-01 contract fixture"
+        }
+      }
+    }
+  },
+  {
+    "id": "exemplar-04",
+    "exercise": {
+      "itemId": "exemplar-04-item",
+      "exerciseVersionId": "exemplar-04-v1",
+      "positionId": "exemplar-04-position",
+      "positionKey": "8/8/4k3/8/4P3/4K3/8/8 w - -",
+      "skill": "CALCULATION",
+      "theme": "king-and-pawn",
+      "depth": "DEEP_ANALYSIS",
+      "truthSourceType": "TABLEBASE",
+      "defaultReviewPolicy": "STAGED",
+      "interaction": "SINGLE",
+      "answerKind": "TREE",
+      "pool": "TRAINING",
+      "difficultyBand": 3,
+      "reviewForm": "SAME_THEME",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "MIXED",
+      "prompt": {
+        "question": "Calculate the pawn ending and show an opposing king move.",
+        "closedAnswer": null,
+        "reasons": [],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "STAGED",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-04-tree",
+      "runId": "exemplar-04-run",
+      "positionId": "exemplar-04-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "8/8/4k3/8/4P3/4K3/8/8 w - - 0 1",
+      "drill": "MIXED",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "8/8/4k3/8/4P3/4K3/8/8 w - - 0 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "e3d3",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "8/8/4k3/8/4P3/3K4/8/8 b - - 1 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n2"
+          ],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        },
+        "n2": {
+          "nodeId": "n2",
+          "parentId": "n1",
+          "ply": 2,
+          "mode": "STANDARD",
+          "move": "e6d6",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "8/8/3k4/8/4P3/3K4/8/8 w - - 2 2",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n3"
+          ],
+          "enteredAtMs": 2000,
+          "input": "DRAG"
+        },
+        "n3": {
+          "nodeId": "n3",
+          "parentId": "n2",
+          "ply": 3,
+          "mode": "STANDARD",
+          "move": "e4e5",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "8/8/3k4/4P3/8/3K4/8/8 b - - 0 2",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 3000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "8/8/4k3/8/4P3/4K3/8/8 w - - 0 1",
+        "moves": [],
+        "completeness": "PARTIAL"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "TREE"
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-04-submission",
+      "decision": "NOT_ASSESSED",
+      "justification": "NOT_ASSESSED",
+      "truthSourceType": "TABLEBASE",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "STAGED",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-04-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "family": "JUSTIFICATION",
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "TABLEBASE",
+      "moves": [
+        "e3d3"
+      ],
+      "tableManifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "Synthetic tablebase document for the contract fixture."
+    }
+  },
+  {
+    "id": "exemplar-05",
+    "exercise": {
+      "itemId": "exemplar-05-item",
+      "exerciseVersionId": "exemplar-05-v1",
+      "positionId": "exemplar-05-position",
+      "positionKey": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq -",
+      "skill": "POSITIONAL",
+      "theme": "piece-activity",
+      "depth": "DECISION",
+      "truthSourceType": "ACCEPT_SET",
+      "defaultReviewPolicy": "IMMEDIATE",
+      "interaction": "SINGLE",
+      "answerKind": "ONE_PLY",
+      "pool": "TRAINING",
+      "difficultyBand": 2,
+      "reviewForm": "SAME_THEME",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "NEXT_MOVE",
+      "prompt": {
+        "question": "Improve your least active piece.",
+        "closedAnswer": null,
+        "reasons": [
+          {
+            "id": "develop-bishop",
+            "text": "Develop the bishop outside the pawn chain."
+          },
+          {
+            "id": "take-space",
+            "text": "Gain space on the queenside."
+          }
+        ],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "IMMEDIATE",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-05-tree",
+      "runId": "exemplar-05-run",
+      "positionId": "exemplar-05-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "c1f4",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 3 3",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d2d4",
+          "d7d5",
+          "g1f3",
+          "g8f6"
+        ],
+        "completeness": "COMPLETE"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "TREE"
+      },
+      "reasonChoiceId": "develop-bishop",
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-05-submission",
+      "decision": "FULL",
+      "justification": "FULL",
+      "truthSourceType": "ACCEPT_SET",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "IMMEDIATE",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-05-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "ABSENT"
+        },
+        {
+          "family": "JUSTIFICATION",
+          "status": "ABSENT"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "ACCEPT_SET",
+      "members": [
+        {
+          "move": "c1f4",
+          "level": "FULL",
+          "reasonId": "develop-bishop"
+        }
+      ],
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "The bishop develops before the e-pawn blocks its path."
+    }
+  },
+  {
+    "id": "exemplar-06",
+    "exercise": {
+      "itemId": "exemplar-06-item",
+      "exerciseVersionId": "exemplar-06-v1",
+      "positionId": "exemplar-06-position",
+      "positionKey": "4k3/8/8/8/8/8/8/3QK3 w - -",
+      "skill": "POSITIONAL",
+      "theme": "position-assessment",
+      "depth": "DECISION",
+      "truthSourceType": "KEYED_ANSWER",
+      "defaultReviewPolicy": "IMMEDIATE",
+      "interaction": "SINGLE",
+      "answerKind": "CLOSED_ANSWER",
+      "pool": "TRAINING",
+      "difficultyBand": 2,
+      "reviewForm": "SAME_THEME",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "QUESTION",
+      "prompt": {
+        "question": "Which side is clearly better?",
+        "closedAnswer": {
+          "type": "BAND",
+          "options": []
+        },
+        "reasons": [],
+        "freeTextReason": true
+      }
+    },
+    "runContext": {
+      "purpose": "LESSON_ATTEMPT",
+      "effectiveReviewPolicy": "IMMEDIATE",
+      "countsTowardMastery": false
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-06-tree",
+      "runId": "exemplar-06-run",
+      "positionId": "exemplar-06-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
+      "drill": "QUESTION",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        }
+      },
+      "history": {
+        "startFen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
+        "moves": [],
+        "completeness": "PARTIAL"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [],
+      "committedNodeId": null,
+      "question": null,
+      "response": {
+        "kind": "CLOSED_ANSWER",
+        "answer": {
+          "type": "BAND",
+          "band": "WHITE_BETTER"
+        }
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": "White has a queen and a king against a bare king."
+    },
+    "outcome": {
+      "submissionId": "exemplar-06-submission",
+      "decision": "FULL",
+      "justification": null,
+      "truthSourceType": "KEYED_ANSWER",
+      "runContext": {
+        "purpose": "LESSON_ATTEMPT",
+        "effectiveReviewPolicy": "IMMEDIATE",
+        "countsTowardMastery": false
+      },
+      "exerciseVersionId": "exemplar-06-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "ABSENT"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "KEYED_ANSWER",
+      "answer": {
+        "type": "BAND",
+        "band": "WHITE_BETTER"
+      },
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "White can force checkmate with the queen."
+    }
+  },
+  {
+    "id": "exemplar-07",
+    "exercise": {
+      "itemId": "exemplar-07-item",
+      "exerciseVersionId": "exemplar-07-v1",
+      "positionId": "exemplar-07-position",
+      "positionKey": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -",
+      "skill": "STRATEGY",
+      "theme": "queen-gambit-structure",
+      "depth": "DECISION",
+      "truthSourceType": "ACCEPT_SET",
+      "defaultReviewPolicy": "IMMEDIATE",
+      "interaction": "SINGLE",
+      "answerKind": "ONE_PLY",
+      "pool": "TRAINING",
+      "difficultyBand": 2,
+      "reviewForm": "SAME_THEME",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "NEXT_MOVE",
+      "prompt": {
+        "question": "Choose the first move of your plan.",
+        "closedAnswer": null,
+        "reasons": [
+          {
+            "id": "develop-and-pin",
+            "text": "Develop the bishop and pin the knight."
+          },
+          {
+            "id": "fix-center",
+            "text": "Fix the pawn structure immediately."
+          }
+        ],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "IMMEDIATE",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-07-tree",
+      "runId": "exemplar-07-run",
+      "positionId": "exemplar-07-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "c1g5",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6"
+        ],
+        "completeness": "COMPLETE"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "TREE"
+      },
+      "reasonChoiceId": "develop-and-pin",
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-07-submission",
+      "decision": "FULL",
+      "justification": "FULL",
+      "truthSourceType": "ACCEPT_SET",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "IMMEDIATE",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-07-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "ABSENT"
+        },
+        {
+          "family": "JUSTIFICATION",
+          "status": "ABSENT"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "ACCEPT_SET",
+      "members": [
+        {
+          "move": "c1g5",
+          "level": "FULL",
+          "reasonId": "develop-and-pin"
+        }
+      ],
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "The move develops the bishop and pins the knight to the queen."
+    }
+  },
+  {
+    "id": "exemplar-08",
+    "exercise": {
+      "itemId": "exemplar-08-item",
+      "exerciseVersionId": "exemplar-08-v1",
+      "positionId": "exemplar-08-position",
+      "positionKey": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq -",
+      "skill": "STRATEGY",
+      "theme": "queen-gambit-structure",
+      "depth": "DEEP_ANALYSIS",
+      "truthSourceType": "ACCEPT_SET",
+      "defaultReviewPolicy": "DEFERRED",
+      "interaction": "PLAY_OUT",
+      "answerKind": "MOVE_SEQUENCE",
+      "pool": "BENCHMARK",
+      "difficultyBand": 3,
+      "reviewForm": "SAME_THEME",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "PLAY_OUT",
+      "prompt": {
+        "question": "Play this structure and keep a sound position as you develop your pieces.",
+        "closedAnswer": null,
+        "reasons": [],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "BENCHMARK",
+      "effectiveReviewPolicy": "DEFERRED",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-08-tree",
+      "runId": "exemplar-08-run",
+      "positionId": "exemplar-08-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+      "drill": "PLAY_OUT",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "e2e3",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 0 4",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n2"
+          ],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        },
+        "n2": {
+          "nodeId": "n2",
+          "parentId": "n1",
+          "ply": 2,
+          "mode": "STANDARD",
+          "move": "b8d7",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "r1bqkb1r/pppn1ppp/4pn2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R w KQkq - 1 5",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n3"
+          ],
+          "enteredAtMs": 2000,
+          "input": "DRAG"
+        },
+        "n3": {
+          "nodeId": "n3",
+          "parentId": "n2",
+          "ply": 3,
+          "mode": "STANDARD",
+          "move": "f1d3",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "r1bqkb1r/pppn1ppp/4pn2/3p4/2PP4/3BPN2/PP3PPP/RNBQK2R b KQkq - 2 5",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n4"
+          ],
+          "enteredAtMs": 3000,
+          "input": "DRAG"
+        },
+        "n4": {
+          "nodeId": "n4",
+          "parentId": "n3",
+          "ply": 4,
+          "mode": "STANDARD",
+          "move": "f8d6",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "r1bqk2r/pppn1ppp/3bpn2/3p4/2PP4/3BPN2/PP3PPP/RNBQK2R w KQkq - 3 6",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 4000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "g1f3",
+          "g8f6"
+        ],
+        "completeness": "COMPLETE"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "MOVE_SEQUENCE",
+        "marks": [
+          {
+            "nodeId": "n1",
+            "by": "PLAYER",
+            "mark": null
+          },
+          {
+            "nodeId": "n2",
+            "by": "OPPONENT",
+            "mark": null
+          },
+          {
+            "nodeId": "n3",
+            "by": "PLAYER",
+            "mark": null
+          },
+          {
+            "nodeId": "n4",
+            "by": "OPPONENT",
+            "mark": null
+          }
+        ]
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-08-submission",
+      "decision": "NOT_ASSESSED",
+      "justification": null,
+      "truthSourceType": "ACCEPT_SET",
+      "runContext": {
+        "purpose": "BENCHMARK",
+        "effectiveReviewPolicy": "DEFERRED",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-08-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "ACCEPT_SET",
+      "members": [
+        {
+          "move": "e2e3",
+          "level": "FULL",
+          "reasonId": null
+        }
+      ],
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "A start move for the engine-banded strategy fixture."
+    }
+  },
+  {
+    "id": "exemplar-09",
+    "exercise": {
+      "itemId": "exemplar-09-item",
+      "exerciseVersionId": "exemplar-09-v1",
+      "positionId": "exemplar-09-position",
+      "positionKey": "1K6/1P4k1/8/8/8/8/r7/2R5 w - -",
+      "skill": "ENDGAME",
+      "theme": "lucena",
+      "depth": "DEEP_ANALYSIS",
+      "truthSourceType": "TABLEBASE",
+      "defaultReviewPolicy": "IMMEDIATE",
+      "interaction": "PLAY_OUT",
+      "answerKind": "MOVE_SEQUENCE",
+      "pool": "TRAINING",
+      "difficultyBand": 3,
+      "reviewForm": "EXACT_POSITION",
+      "mustKnow": true,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "PLAY_OUT",
+      "prompt": {
+        "question": "Protect the pawn and convert this rook ending to a win.",
+        "closedAnswer": null,
+        "reasons": [],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "IMMEDIATE",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-09-tree",
+      "runId": "exemplar-09-run",
+      "positionId": "exemplar-09-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "1K6/1P4k1/8/8/8/8/r7/2R5 w - - 0 1",
+      "drill": "PLAY_OUT",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "1K6/1P4k1/8/8/8/8/r7/2R5 w - - 0 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "c1c4",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "1K6/1P4k1/8/8/2R5/8/r7/8 b - - 1 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n2"
+          ],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        },
+        "n2": {
+          "nodeId": "n2",
+          "parentId": "n1",
+          "ply": 2,
+          "mode": "STANDARD",
+          "move": "g7f6",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "1K6/1P6/5k2/8/2R5/8/r7/8 w - - 2 2",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n3"
+          ],
+          "enteredAtMs": 2000,
+          "input": "DRAG"
+        },
+        "n3": {
+          "nodeId": "n3",
+          "parentId": "n2",
+          "ply": 3,
+          "mode": "STANDARD",
+          "move": "b8c7",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "8/1PK5/5k2/8/2R5/8/r7/8 b - - 3 2",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n4"
+          ],
+          "enteredAtMs": 3000,
+          "input": "DRAG"
+        },
+        "n4": {
+          "nodeId": "n4",
+          "parentId": "n3",
+          "ply": 4,
+          "mode": "STANDARD",
+          "move": "a2b2",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "8/1PK5/5k2/8/2R5/8/1r6/8 w - - 4 3",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 4000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "1K6/1P4k1/8/8/8/8/r7/2R5 w - - 0 1",
+        "moves": [],
+        "completeness": "PARTIAL"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "MOVE_SEQUENCE",
+        "marks": [
+          {
+            "nodeId": "n1",
+            "by": "PLAYER",
+            "mark": null
+          },
+          {
+            "nodeId": "n2",
+            "by": "OPPONENT",
+            "mark": null
+          },
+          {
+            "nodeId": "n3",
+            "by": "PLAYER",
+            "mark": null
+          },
+          {
+            "nodeId": "n4",
+            "by": "OPPONENT",
+            "mark": null
+          }
+        ]
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-09-submission",
+      "decision": "NOT_ASSESSED",
+      "justification": null,
+      "truthSourceType": "TABLEBASE",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "IMMEDIATE",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-09-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "TABLEBASE",
+      "moves": [
+        "c1c4"
+      ],
+      "tableManifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "Synthetic tablebase document for the contract fixture."
+    }
+  },
+  {
+    "id": "exemplar-10",
+    "exercise": {
+      "itemId": "exemplar-10-item",
+      "exerciseVersionId": "exemplar-10-v1",
+      "positionId": "exemplar-10-position",
+      "positionKey": "5k1K/7P/8/8/8/8/8/8 b - -",
+      "skill": "ENDGAME",
+      "theme": "rook-pawn-draw",
+      "depth": "FLUENCY",
+      "truthSourceType": "TABLEBASE",
+      "defaultReviewPolicy": "IMMEDIATE",
+      "interaction": "SINGLE",
+      "answerKind": "ONE_PLY",
+      "pool": "TRAINING",
+      "difficultyBand": 2,
+      "reviewForm": "EXACT_POSITION",
+      "mustKnow": true,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "NEXT_MOVE",
+      "prompt": {
+        "question": "Find the move that immediately holds a draw.",
+        "closedAnswer": null,
+        "reasons": [],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "IMMEDIATE",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-10-tree",
+      "runId": "exemplar-10-run",
+      "positionId": "exemplar-10-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "5k1K/7P/8/8/8/8/8/8 b - - 0 1",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "5k1K/7P/8/8/8/8/8/8 b - - 0 1",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "f8f7",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "7K/5k1P/8/8/8/8/8/8 w - - 1 2",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "5k1K/7P/8/8/8/8/8/8 b - - 0 1",
+        "moves": [],
+        "completeness": "PARTIAL"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "TREE"
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-10-submission",
+      "decision": "FULL",
+      "justification": null,
+      "truthSourceType": "TABLEBASE",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "IMMEDIATE",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-10-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "ABSENT"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "TABLEBASE",
+      "moves": [
+        "f8f7"
+      ],
+      "tableManifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "Synthetic tablebase document for the contract fixture."
+    }
+  },
+  {
+    "id": "exemplar-11",
+    "exercise": {
+      "itemId": "exemplar-11-item",
+      "exerciseVersionId": "exemplar-11-v1",
+      "positionId": "exemplar-11-position",
+      "positionKey": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -",
+      "skill": "OPENING",
+      "theme": "repertoire-recall",
+      "depth": "FLUENCY",
+      "truthSourceType": "REPERTOIRE",
+      "defaultReviewPolicy": "IMMEDIATE",
+      "interaction": "SINGLE",
+      "answerKind": "ONE_PLY",
+      "pool": "TRAINING",
+      "difficultyBand": 2,
+      "reviewForm": "EXACT_POSITION",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "NEXT_MOVE",
+      "prompt": {
+        "question": "Recall your repertoire move.",
+        "closedAnswer": null,
+        "reasons": [],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "IMMEDIATE",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-11-tree",
+      "runId": "exemplar-11-run",
+      "positionId": "exemplar-11-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "f1b5",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6"
+        ],
+        "completeness": "COMPLETE"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "TREE"
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-11-submission",
+      "decision": "FULL",
+      "justification": null,
+      "truthSourceType": "REPERTOIRE",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "IMMEDIATE",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-11-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "ABSENT"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "REPERTOIRE",
+      "move": "f1b5",
+      "repertoireVersionId": "synthetic-repertoire-v1",
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "This synthetic repertoire enters the Ruy López."
+    }
+  },
+  {
+    "id": "exemplar-12",
+    "exercise": {
+      "itemId": "exemplar-12-item",
+      "exerciseVersionId": "exemplar-12-v1",
+      "positionId": "exemplar-12-position",
+      "positionKey": "rnbqkbnr/pppp2pp/8/4pp2/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -",
+      "skill": "OPENING",
+      "theme": "opening-deviation",
+      "depth": "DECISION",
+      "truthSourceType": "ACCEPT_SET",
+      "defaultReviewPolicy": "IMMEDIATE",
+      "interaction": "SINGLE",
+      "answerKind": "ONE_PLY",
+      "pool": "TRAINING",
+      "difficultyBand": 2,
+      "reviewForm": "SAME_THEME",
+      "mustKnow": false,
+      "source": {
+        "sourceId": "six-skill-synthetic",
+        "rightsTag": "SYNTHETIC",
+        "locator": "T-025-01 contract fixture"
+      },
+      "drill": "NEXT_MOVE",
+      "prompt": {
+        "question": "Choose your response to the first deviation.",
+        "closedAnswer": null,
+        "reasons": [],
+        "freeTextReason": false
+      }
+    },
+    "runContext": {
+      "purpose": "PRACTICE",
+      "effectiveReviewPolicy": "IMMEDIATE",
+      "countsTowardMastery": true
+    },
+    "snapshot": {
+      "schemaVersion": "2.1.0",
+      "treeId": "exemplar-12-tree",
+      "runId": "exemplar-12-run",
+      "positionId": "exemplar-12-position",
+      "mode": "STANDARD",
+      "lifecycle": "SUBMITTED",
+      "rootFen": "rnbqkbnr/pppp2pp/8/4pp2/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "drill": "NEXT_MOVE",
+      "nodes": {
+        "root": {
+          "nodeId": "root",
+          "parentId": null,
+          "ply": 0,
+          "mode": "STANDARD",
+          "move": null,
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkbnr/pppp2pp/8/4pp2/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [
+            "n1"
+          ],
+          "enteredAtMs": 0,
+          "input": "ROOT"
+        },
+        "n1": {
+          "nodeId": "n1",
+          "parentId": "root",
+          "ply": 1,
+          "mode": "STANDARD",
+          "move": "f3e5",
+          "declaredEval": null,
+          "strictlyLegal": true,
+          "strictFen": "rnbqkbnr/pppp2pp/8/4Np2/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+          "firstCorruptionPly": null,
+          "corruption": null,
+          "children": [],
+          "enteredAtMs": 1000,
+          "input": "DRAG"
+        }
+      },
+      "history": {
+        "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "moves": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "f7f5"
+        ],
+        "completeness": "COMPLETE"
+      },
+      "elapsedMs": 10000,
+      "candidateIds": [
+        "n1"
+      ],
+      "committedNodeId": "n1",
+      "question": null,
+      "response": {
+        "kind": "TREE"
+      },
+      "reasonChoiceId": null,
+      "freeTextReason": null
+    },
+    "outcome": {
+      "submissionId": "exemplar-12-submission",
+      "decision": "FULL",
+      "justification": null,
+      "truthSourceType": "ACCEPT_SET",
+      "runContext": {
+        "purpose": "PRACTICE",
+        "effectiveReviewPolicy": "IMMEDIATE",
+        "countsTowardMastery": true
+      },
+      "exerciseVersionId": "exemplar-12-v1",
+      "settingsVersionId": "shape-only-settings",
+      "evaluatorManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "faultFamilies": [
+        {
+          "family": "DECISION",
+          "status": "ABSENT"
+        }
+      ]
+    },
+    "truth": {
+      "kind": "ACCEPT_SET",
+      "members": [
+        {
+          "move": "f3e5",
+          "level": "FULL",
+          "reasonId": null
+        }
+      ],
+      "verification": {
+        "verificationId": "shape-only",
+        "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depth": null,
+        "marginCp": null,
+        "readings": []
+      },
+      "explanation": "The knight takes the central pawn in the fixture key."
+    }
+  }
+]

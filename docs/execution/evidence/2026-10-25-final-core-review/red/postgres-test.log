@@ -1,0 +1,52 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test readiness_queries_real_postgres ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s
+
+
+running 2 tests
+test final_review_closes_draft_context_and_precommit_giveup_gaps ... FAILED
+test final_review_separates_assessment_work_from_objective_scores ... FAILED
+
+failures:
+
+---- final_review_closes_draft_context_and_precommit_giveup_gaps stdout ----
+
+thread 'final_review_closes_draft_context_and_precommit_giveup_gaps' (524223) panicked at apps/api/tests/review_regressions.rs:30:5:
+assertion failed: matches!(repo.save_draft("review-owner", "review-bad-draft", 0,
+    &changed.to_string()).await,
+    Err(StorageError::Invalid("RUN_CONTEXT_MISMATCH")))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- final_review_separates_assessment_work_from_objective_scores stdout ----
+
+thread 'final_review_separates_assessment_work_from_objective_scores' (524227) panicked at apps/api/tests/review_regressions.rs:57:9:
+Work kind RUBRIC must not require a fabricated chess score
+
+
+failures:
+    final_review_closes_draft_context_and_precommit_giveup_gaps
+    final_review_separates_assessment_work_from_objective_scores
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+   Compiling chess2gm-contracts v0.1.0 (/home/medo/torkiv-labs/chess2gm/packages/contracts)
+   Compiling chess2gm-domain v0.1.0 (/home/medo/torkiv-labs/chess2gm/packages/chess-domain)
+   Compiling chess2gm-api v0.1.0 (/home/medo/torkiv-labs/chess2gm/apps/api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.76s
+     Running unittests src/lib.rs (target/debug/deps/chess2gm_api-81e49c6e1bb3aeda)
+     Running unittests src/main.rs (target/debug/deps/chess2gm_api-4bdb8946a5dfea90)
+     Running tests/health.rs (target/debug/deps/health-ff8bee225bb7ea7a)
+     Running tests/review_regressions.rs (target/debug/deps/review_regressions-dad2804605f43ad0)
+error: test failed, to rerun pass `-p chess2gm-api --test review_regressions`

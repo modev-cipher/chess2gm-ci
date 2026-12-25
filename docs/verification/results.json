@@ -1,0 +1,151 @@
+{
+  "checkedOn": "2026-12-25",
+  "toolchain": {
+    "node": "v24.24.0",
+    "typescript": "5.7.3",
+    "zod": "3.24.4",
+    "chess": "1.4.0"
+  },
+  "scope": "DOCUMENTATION_CONTRACT_AND_SYNTHETIC_FIXTURES_ONLY",
+  "documents": 135,
+  "relativeLinks": 1696,
+  "referenceHashes": 67,
+  "fixtures": [
+    {
+      "id": "F-01",
+      "purpose": "Legal branching-prefix replay",
+      "status": "PASS"
+    },
+    {
+      "id": "F-02",
+      "purpose": "Ghost origin after a previously moved knight",
+      "status": "PASS"
+    },
+    {
+      "id": "F-03",
+      "purpose": "Pinned rook exposes own king",
+      "status": "PASS"
+    },
+    {
+      "id": "F-04",
+      "purpose": "Blocked rook ray",
+      "status": "PASS"
+    },
+    {
+      "id": "F-05",
+      "purpose": "Move fails to evade existing check",
+      "status": "PASS"
+    },
+    {
+      "id": "F-06",
+      "purpose": "Castling moves king and rook",
+      "status": "PASS"
+    },
+    {
+      "id": "F-07",
+      "purpose": "En passant removes the captured pawn",
+      "status": "PASS"
+    },
+    {
+      "id": "F-08",
+      "purpose": "Queen promotion identity",
+      "status": "PASS"
+    },
+    {
+      "id": "F-09",
+      "purpose": "Underpromotion identity without a claim it is optimal",
+      "status": "PASS"
+    },
+    {
+      "id": "F-10",
+      "purpose": "Legal terminal checkmate",
+      "status": "PASS"
+    },
+    {
+      "id": "F-11",
+      "purpose": "Legal terminal stalemate",
+      "status": "PASS"
+    },
+    {
+      "id": "F-12",
+      "purpose": "Mate and centipawn scores remain distinct",
+      "status": "PASS"
+    },
+    {
+      "id": "F-13",
+      "purpose": "Empty draft is valid before candidates",
+      "status": "PASS"
+    },
+    {
+      "id": "F-14",
+      "purpose": "Submitted tree requires a commitment",
+      "status": "PASS"
+    },
+    {
+      "id": "F-15",
+      "purpose": "Tree graph excludes cycles",
+      "status": "PASS"
+    },
+    {
+      "id": "F-16",
+      "purpose": "Tree references must resolve",
+      "status": "PASS"
+    },
+    {
+      "id": "F-17",
+      "purpose": "All nodes share the submission mode",
+      "status": "PASS"
+    },
+    {
+      "id": "F-18",
+      "purpose": "Mode-dependent illegal move recording",
+      "status": "PASS"
+    },
+    {
+      "id": "F-19",
+      "purpose": "Self-check payload contains no chess findings",
+      "status": "PASS"
+    },
+    {
+      "id": "F-20",
+      "purpose": "Strict fast single-candidate submission is accepted",
+      "status": "PASS"
+    },
+    {
+      "id": "F-21",
+      "purpose": "Strict forbids destination-only input",
+      "status": "PASS"
+    },
+    {
+      "id": "F-22",
+      "purpose": "Attempt-1 snapshot cannot silently change",
+      "status": "PASS"
+    },
+    {
+      "id": "F-23",
+      "purpose": "Independent repair preserves initial fault",
+      "status": "PASS"
+    },
+    {
+      "id": "F-24",
+      "purpose": "Help cannot be relabeled unassisted",
+      "status": "PASS"
+    },
+    {
+      "id": "F-25",
+      "purpose": "Envelope, score bounds and receipt gates",
+      "status": "PASS"
+    }
+  ],
+  "examples": 10,
+  "checkM6": {
+    "status": "PASS",
+    "exemplars": 12,
+    "invalidVariants": 28
+  },
+  "requirements": 45,
+  "applicationImplementationStarted": true,
+  "applicationChecksRunByThisCommand": false,
+  "engineChecksRunByThisCommand": false,
+  "deviceChecksRunByThisCommand": false
+}

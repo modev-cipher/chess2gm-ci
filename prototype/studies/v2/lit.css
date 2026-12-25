@@ -1,0 +1,175 @@
+/* chess2gm v2 mockups: the original "Lit Board" palette with one shared component set.
+   Amber (--you) is your own thinking, chalk blue (--coach) is the coach, neutral ink is system fact. */
+
+:root {
+  color-scheme: dark;
+  --room: #0d1015; --lamp: #1a1f28; --raised: #151920; --raised-2: #1c212a;
+  --line: #262c36; --line-2: #343b47;
+  --ink: #e4e0d8; --ink-2: #aeb0b5; --ink-3: #858a93; --on-you: #1a1406;
+  --you: #f0c36a; --you-ink: #f0c36a; --you-wash: rgba(240, 195, 106, 0.12); --you-wash-2: rgba(240, 195, 106, 0.22);
+  --coach: #94b8de; --coach-wash: rgba(148, 184, 222, 0.12);
+  --ok: #8fc79a; --ok-wash: rgba(143, 199, 154, 0.16); --error: #ee8a7b; --error-wash: rgba(238, 138, 123, 0.14);
+  --sq-l: #e3d0ae; --sq-d: #a87f58; --frame-a: #4b3727; --frame-b: #33251a; --frame-ink: rgba(236, 214, 176, 0.62);
+  --mark-trace: rgba(240, 195, 106, 0.38); --mark-coach: #4f8fd6;
+  --arrow-you: rgba(244, 190, 80, 0.9); --arrow-them: rgba(226, 229, 234, 0.75);
+  --board-shadow: 0 34px 70px -28px rgba(0, 0, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --glow: rgba(240, 195, 106, 0.07);
+  --ui: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+  --r-1: 6px; --r-2: 10px; --r-3: 14px; --r-4: 18px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --room: #e6e3dc; --lamp: #f4f2ed; --raised: #f7f5f1; --raised-2: #fffefb;
+  --line: #d5d0c6; --line-2: #c3bdb1;
+  --ink: #1b1a17; --ink-2: #57544d; --ink-3: #5e5a52;
+  --you: #e2a63a; --you-ink: #7a4f04; --you-wash: rgba(226, 166, 58, 0.14); --you-wash-2: rgba(226, 166, 58, 0.26);
+  --coach: #2f5f92; --coach-wash: rgba(47, 95, 146, 0.09);
+  --ok: #2b703d; --ok-wash: rgba(43, 112, 61, 0.12); --error: #a83c2c; --error-wash: rgba(168, 60, 44, 0.1);
+  --frame-a: #5a4230; --frame-b: #3f2e21;
+  --arrow-them: rgba(44, 52, 64, 0.72);
+  --board-shadow: 0 30px 60px -30px rgba(60, 40, 20, 0.55), 0 2px 5px rgba(60, 40, 20, 0.2);
+  --glow: rgba(255, 255, 255, 0.7);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100dvh; background: var(--room); color: var(--ink); font: 15px/1.5 var(--ui); -webkit-font-smoothing: antialiased; }
+body.lamp { background: radial-gradient(ellipse 55% 70% at 50% 42%, var(--lamp), transparent 72%) fixed, var(--room); }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.15; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+svg.i { width: 18px; height: 18px; flex: none; }
+
+/* ---------- App bar ---------- */
+.appbar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; padding: 0 20px; background: color-mix(in srgb, var(--room) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.wordmark { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 17px; text-decoration: none; letter-spacing: -0.02em; }
+.wordmark svg { width: 24px; height: 24px; }
+.wordmark b { color: var(--you-ink); }
+.nav { display: flex; gap: 2px; }
+.nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--ink-3); padding: 8px 14px; border-radius: var(--r-2); }
+.nav a[aria-current] { color: var(--ink); background: var(--raised-2); }
+.bar-end { justify-self: end; display: flex; gap: 8px; align-items: center; }
+
+/* ---------- Surfaces ---------- */
+.card { background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-4); padding: 22px; min-width: 0; }
+.card-h { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.card-h h2 { font-size: 15px; font-weight: 700; color: var(--ink-2); letter-spacing: 0; }
+.card-h .aside { margin-left: auto; font-size: 13px; color: var(--ink-3); }
+.well { background: var(--raised-2); border: 1px solid var(--line); border-radius: var(--r-3); }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--r-2); border: 1px solid var(--line-2); background: var(--raised-2); font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.btn:hover { border-color: var(--ink-3); }
+.btn.q { border-color: transparent; background: none; color: var(--ink-2); }
+.btn.q:hover { background: var(--raised-2); color: var(--ink); }
+.btn.sm { height: 34px; padding: 0 12px; font-size: 13px; }
+.btn.ico { width: 40px; padding: 0; }
+.btn.coach { color: var(--coach); border-color: color-mix(in srgb, var(--coach) 40%, transparent); background: var(--coach-wash); }
+.go { position: relative; height: 52px; padding: 0 26px; border: 0; border-radius: var(--r-3); background: var(--you); color: var(--on-you); font-weight: 800; font-size: 15px; letter-spacing: -0.01em; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--you) 55%, #000), 0 12px 28px -12px color-mix(in srgb, var(--you) 75%, transparent); transform: translateY(-2px); transition: transform 90ms var(--ease), box-shadow 90ms var(--ease); }
+.go:active { transform: translateY(2px); box-shadow: 0 0 0 color-mix(in srgb, var(--you) 55%, #000); }
+.go.ink { background: var(--ink); color: var(--room); box-shadow: 0 4px 0 color-mix(in srgb, var(--ink) 45%, #000); }
+.go svg { width: 18px; height: 18px; }
+
+/* ---------- Chips & keys ---------- */
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line-2); font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.chip.you { color: var(--you-ink); border-color: color-mix(in srgb, var(--you) 45%, transparent); background: var(--you-wash); }
+.chip.coach { color: var(--coach); border-color: color-mix(in srgb, var(--coach) 40%, transparent); background: var(--coach-wash); }
+.chip svg { width: 14px; height: 14px; }
+
+/* ---------- Segmented control (mode picker, switches) ---------- */
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-3); background: var(--raised-2); border: 1px solid var(--line); }
+.seg > * { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border: 0; border-radius: var(--r-2); background: none; font-size: 13px; font-weight: 700; color: var(--ink-3); text-decoration: none; white-space: nowrap; }
+.seg > [aria-current], .seg > [aria-pressed='true'] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 0 var(--line-2), 0 0 0 1px var(--line-2); }
+
+/* ---------- Mode glyph: how much light the screen gives you ---------- */
+.mg { flex: none; overflow: visible; }
+.mg .b { fill: var(--raised-2); stroke: var(--ink-3); stroke-width: 1.4; }
+.mg .d { fill: var(--ink-3); opacity: 0.55; }
+.mg .a { stroke: var(--you); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.mg .ah { fill: var(--you); }
+.mg .halo { fill: var(--you); }
+.mg.strict .b { stroke-dasharray: 3 2.4; fill: none; }
+.mg.strict .d { opacity: 0.2; }
+
+/* ---------- Mode tiles (Today picker, workbench badge) ---------- */
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mode-t { position: relative; display: grid; justify-items: center; gap: 8px; padding: 16px 8px 14px; border-radius: var(--r-3); border: 1px solid var(--line); background: var(--raised-2); text-align: center; }
+.mode-t b { font-size: 14px; }
+.mode-t small { font-size: 12px; color: var(--ink-3); line-height: 1.3; }
+.mode-t[aria-pressed='true'] { border-color: var(--you); box-shadow: 0 0 0 1px var(--you), 0 10px 30px -18px var(--you); background: color-mix(in srgb, var(--you) 6%, var(--raised-2)); }
+.mode-t .flag { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); }
+.steps { display: flex; align-items: center; gap: 3px; }
+.steps i { width: 14px; height: 4px; border-radius: 2px; background: var(--line-2); }
+.steps i.on { background: var(--you); }
+
+/* ---------- Stat (one number that means something) ---------- */
+.stat { display: grid; gap: 2px; }
+.stat .v { font: 500 34px/1 var(--mono); letter-spacing: -0.03em; color: var(--ink); }
+.stat .v small { font-size: 15px; color: var(--ink-3); margin-left: 4px; letter-spacing: 0; }
+.stat .l { font-size: 13px; color: var(--ink-3); }
+.up { display: inline-flex; align-items: center; gap: 3px; font: 600 12px var(--mono); color: var(--ok); background: var(--ok-wash); padding: 2px 7px; border-radius: 99px; width: max-content; }
+
+/* ---------- Tree glyph: the shape of your analysis ---------- */
+.tree { overflow: visible; display: block; }
+.tree .br { fill: none; stroke: var(--line-2); stroke-width: 2; stroke-linecap: round; }
+.tree .br.m { stroke: var(--you); stroke-width: 2.6; }
+.tree .n { fill: var(--raised); stroke: var(--ink-3); stroke-width: 1.5; }
+.tree .n.m { stroke: var(--you); }
+.tree .rt { fill: var(--ink-2); }
+.tree .lf { fill: var(--ink-3); }
+.tree .lf.m { fill: var(--you); }
+
+/* ---------- Move tokens ---------- */
+.fig { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.15em; background: currentColor; -webkit-mask: var(--fig) center / contain no-repeat; mask: var(--fig) center / contain no-repeat; }
+.tok { display: inline-flex; align-items: baseline; gap: 3px; padding: 3px 7px; border-radius: var(--r-1); font-weight: 700; font-size: 15px; color: var(--ink-2); white-space: nowrap; }
+.tok .n { font: 500 12px var(--mono); color: var(--ink-3); }
+.tok.cur { background: var(--you); color: var(--on-you); }
+.tok.cur .n { color: color-mix(in srgb, var(--on-you) 70%, transparent); }
+.tok.dim { color: var(--ink-3); font-weight: 500; }
+.tok.bd { background: var(--coach-wash); color: var(--coach); box-shadow: inset 0 0 0 1px var(--coach); }
+
+/* ---------- Board ---------- */
+.board { position: relative; width: 100%; aspect-ratio: 1; padding: 4.2%; border-radius: var(--r-3); background: linear-gradient(160deg, var(--frame-a), var(--frame-b)); box-shadow: var(--board-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.board .sq { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; height: 100%; border-radius: 3px; overflow: hidden; }
+.board .sq i { position: relative; background: var(--sq-d); }
+.board .sq i.l { background: var(--sq-l); }
+.board .sq img { position: absolute; inset: 3%; width: 94%; height: 94%; }
+.board .ov { position: absolute; left: 4.2%; top: 4.2%; width: 91.6%; height: 91.6%; overflow: visible; pointer-events: none; }
+.board .fl, .board .rk { position: absolute; display: grid; font: 500 10px var(--mono); color: var(--frame-ink); }
+.board .fl { left: 4.2%; right: 4.2%; bottom: 0; height: 4.2%; grid-template-columns: repeat(8, 1fr); place-items: center; }
+.board .rk { top: 4.2%; bottom: 4.2%; left: 0; width: 4.2%; grid-template-rows: repeat(8, 1fr); place-items: center; }
+.board.live { box-shadow: var(--board-shadow), 0 0 0 2px color-mix(in srgb, var(--coach) 75%, transparent); }
+.board.mind .sq { filter: saturate(0.85); }
+.ov .a.you line { stroke: var(--arrow-you); } .ov .a.you polygon { fill: var(--arrow-you); }
+.ov .a.them line { stroke: var(--arrow-them); } .ov .a.them polygon { fill: var(--arrow-them); }
+.ov .a line { stroke-width: 0.14; stroke-linecap: round; }
+.ov .reg { fill: none; stroke: var(--you); stroke-width: 0.08; }
+.ov .m-you { fill: var(--mark-trace); }
+.ov .m-ok { fill: var(--ok-wash); stroke: var(--ok); stroke-width: 0.07; }
+.ov .m-bad { fill: none; stroke: var(--error); stroke-width: 0.08; stroke-dasharray: 0.16 0.08; }
+.ov .m-coach { fill: color-mix(in srgb, var(--mark-coach) 30%, transparent); stroke: var(--mark-coach); stroke-width: 0.06; }
+.ov .dot { fill: var(--ok); }
+.ov .x { stroke: var(--error); stroke-width: 0.09; stroke-linecap: round; }
+
+/* ---------- Voice note: one short line, icon first ---------- */
+.note { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 14px 16px; border-radius: var(--r-3); background: var(--raised-2); border: 1px solid var(--line); }
+.note .ic { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-2); background: var(--you-wash); color: var(--you-ink); }
+.note .ic svg { width: 20px; height: 20px; }
+.note b { font-size: 16px; line-height: 1.3; }
+.note span { font-size: 13px; color: var(--ink-3); }
+.note.coach { border-color: color-mix(in srgb, var(--coach) 35%, transparent); background: var(--coach-wash); }
+.note.coach .ic { background: color-mix(in srgb, var(--coach) 18%, transparent); color: var(--coach); }
+
+/* ---------- Mockup switcher ---------- */
+.mock { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: grid; justify-items: end; gap: 4px; }
+.mock .tg { height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--raised); color: var(--ink-3); font-size: 12px; font-weight: 700; }
+.mock .pan { display: none; gap: 4px; padding: 6px; border-radius: var(--r-4); background: var(--raised); border: 1px solid var(--line-2); box-shadow: 0 20px 40px -20px #000; }
+.mock:hover .pan, .mock:focus-within .pan { display: grid; }
+.mock .seg { border: 0; background: none; padding: 0; }
+.mock .seg > * { height: 28px; font-size: 12px; padding: 0 10px; }
+.shots .mock { display: none; }
